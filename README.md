@@ -2,7 +2,7 @@
 
 **Spend spare AI capacity on verified, reusable results — not endless chat.**
 
-[繁體中文](README.zh-TW.md) · [Architecture](docs/architecture.md) · [Agent-Reach discovery](docs/agent-reach.md) · [Roadmap](docs/todo.md) · [Prompt template](prompts/template.md)
+[繁體中文](README.zh-TW.md) · [Architecture](docs/architecture.md) · [Agent-Reach discovery](docs/agent-reach.md) · [Roadmap](docs/todo.md) · [Prompt index](prompts/README.md) · [Prompt template](prompts/template.md)
 
 Burn Token to Build is an agent-first playbook for turning available model capacity into useful work while the owner is away. Define a bounded goal once, let agents execute independently, and return a tested artifact rather than a stream of intermediate reports.
 
@@ -23,6 +23,10 @@ Burn Token to Build is an agent-first playbook for turning available model capac
 5. Cross-platform capability detection and adapters to local coding agents and sandboxed execution.
 
 **Status:** documentation and prompt library only. No scheduler, platform adapter, Agent-Reach installation, crawling, autonomous runner, benchmark or execution gate has been implemented or tested here. Example prompts are instructions for an existing agent, not executable software.
+
+## Prompt library
+
+Every ready-to-copy prompt lives in its own Markdown file. Use the [master prompt index](prompts/README.md) to select by scope, outcome and prerequisites. The [Low](prompts/low/README.md), [Medium](prompts/medium/README.md) and [Heavy](prompts/heavy/README.md) indexes link straight to the full prompt; no need to load every file.
 
 ## Quick start
 

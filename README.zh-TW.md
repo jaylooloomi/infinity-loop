@@ -2,7 +2,7 @@
 
 **把剩餘 AI 額度變成可驗證、可複用的成果，而不是無止境的對話。**
 
-[English](README.md) · [架構](docs/architecture.md) · [Agent-Reach](docs/agent-reach.md) · [開發待辦](docs/todo.md) · [通用 Prompt](prompts/template.md)
+[English](README.md) · [架構](docs/architecture.md) · [Agent-Reach](docs/agent-reach.md) · [開發待辦](docs/todo.md) · [Prompt 索引](prompts/README.md) · [通用 Prompt](prompts/template.md)
 
 當人把注意力留給真正需要人的事情，Agent 可以在清楚的預算與授權內自主完成開發、測試、研究及改善，最後交付能驗收的成果。不要為了消耗額度而製造工作。
 
@@ -21,6 +21,10 @@
 - 最終交付成果、真實測試證據與限制；不要求人逐次閱讀例行工作報告。
 
 **目前狀態：** 本倉庫為 README、架構、規格及可複製 Prompt 的初版，尚無實作的排程器、跨平台 Runtime、Agent-Reach 安裝、爬取、驗收引擎或自動執行。Prompt 是供現有 Agent 使用的指令，非可執行程式。
+
+## Prompt 資料庫
+
+每一個可執行的長 Prompt 都有自己的 Markdown 檔案，不塞進 README。先從[總索引](prompts/README.md)依工作量、場景、產出及前置條件挑選，或直接看 [Low](prompts/low/README.md)、[Medium](prompts/medium/README.md)、[Heavy](prompts/heavy/README.md) 專屬索引，再打開對應的完整 Prompt 複製使用。
 
 ## 如何開始
 1. 閱讀 [AGENTS.md](AGENTS.md) 與 [架構](docs/architecture.md)。
