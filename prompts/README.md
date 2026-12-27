@@ -25,6 +25,8 @@
 | [H03 Game simulation](heavy/game-simulation.md) | A deterministic, locally testable game exists | Balance evidence and validated changes, not a fun claim |
 | [H04 Cross-platform integration](heavy/cross-platform-integration.md) | Supported adapters and test environments are known | Verified adapter improvements per platform |
 
+**Hard reserve / 硬性保留額度：all tiers must leave ≥10% of each applicable quota window unused.** Stop dispatch early enough to save checkpoints; if the remaining quota cannot be verified, stop. 全部等級都保留至少 10%，不能用完；不確定剩多少就停止。
+
 Use the actual available quota, time and costs rather than assuming each category consumes a fixed number of tokens. Choose the smallest task that delivers measurable value. Read the selected file in full, fill its variables, enforce its stopping and validation rules; do not execute all prompts just because this index exists.
 
 ## Adding a prompt / 新增

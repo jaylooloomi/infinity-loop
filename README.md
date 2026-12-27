@@ -8,7 +8,7 @@ Burn Token to Build is an agent-first playbook for turning available model capac
 
 ## Core values
 
-- **Outcomes over consumption.** Use tokens only when they produce measurable value. Idle capacity is an opportunity, not an obligation to consume it.
+- **Outcomes over consumption.** Use tokens only when they produce measurable value. Idle capacity is an opportunity, not an obligation to consume it. **Always leave at least 10% of each applicable quota window unused**; stop early enough to checkpoint. Unknown or unreliable remaining allowance means stop.
 - **Autonomy within a contract.** The owner sets the goal, repository, permissions, acceptance criteria and ceilings. The runner chooses reversible implementation steps and asks only for a necessary decision.
 - **Evidence before success.** A build, a deterministic check and an independent review are different things. Report what actually ran and what could not be verified.
 - **Cross-platform by design.** Work on Windows, macOS or Linux through an adapter capable of the required operation. Use local-only or hosted execution according to the owner's policy; no provider lock-in.

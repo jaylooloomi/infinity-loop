@@ -8,3 +8,5 @@
 | L02 | [Documentation verification / 文件驗證](doc-verification.md) | Existing docs and examples can be checked | Corrected examples, links, genuine verification |
 
 Open one complete Markdown file, set time/quota and target, and execute subject to [the agent contract](../../AGENTS.md). Low is relative scope, not a token estimate.
+
+**All tasks / 全部任務：** leave at least 10% of every applicable quota window unused. Stop before the reserve or when remaining quota cannot be verified.

@@ -10,3 +10,5 @@
 | H04 | [Cross-platform integration / 跨平台整合](cross-platform-integration.md) | Supported adapters and test environments | Verified improvements per target platform |
 
 Heavy is intended for substantial spare capacity; use bounded batches, isolated work, automatic validation and resumable checkpoints. Do not launch every entry at once, publish, deploy, incur additional fees or operate accounts without explicit authorization. [Agent contract](../../AGENTS.md) · [Agent-Reach guide](../../docs/agent-reach.md).
+
+**All tasks / 全部任務：** leave at least 10% of every applicable quota window unused. Stop before the reserve or when remaining quota cannot be verified.

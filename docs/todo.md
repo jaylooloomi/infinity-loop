@@ -14,6 +14,7 @@ All items below are pending unless noted otherwise. A documentation release is n
 - [ ] Isolated local work-unit execution and scoped rollback; no network or external actions by default.
 - [ ] Independent withheld test fixture harness and separate integration gate.
 - [ ] Test that time/budget/permission denial stops dispatch and retains partial results.
+- [ ] Test hard 10% quota reserve across overlapping provider windows, parallel in-flight units, retry and checkpoint costs; deny work on unknown/stale telemetry or unbounded consumption. Verify 10% is never crossed in deterministic fixtures.
 
 ## Phase 2 — orchestration (not started)
 - [ ] Task dependencies, separate worktree/file ownership, concurrency limit, bounded retries.
