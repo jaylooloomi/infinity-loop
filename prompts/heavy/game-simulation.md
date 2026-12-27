@@ -1,0 +1,5 @@
+# Heavy — optimize game rules or strategy in an offline sandbox
+
+> In [AUTHORIZED_EXISTING_GAME / OWNED SANDBOX] under [TIME/USAGE/RESERVE/COST/RETRY/MAX_PARALLEL], select a benign non-wagering game mechanic or parameter [GOAL]. Freeze baseline, deterministic seeds, scenario distribution, evaluation metrics and fixed bug/behavior gates; separate independent holdout owner. Compare [N] variants in isolated worktrees with matched seeds and sample counts. Measure defined outcomes (e.g. completion, balance, outcome distribution and performance) and inspect replays for exploit loops or invalid states. Do not infer real human fun, engagement or market validation from self-play; actual playtesting is separate and needs authorization. Keep tests baseline and withheld immutable, report uncertainty and failed cases, roll back only scoped changes. No online service, active user accounts, publication or deployment. Checkpoint and stop before limits; return simulator results and reproducible artifact, not claims of real gameplay validation.
+
+Follow [contract](../../AGENTS.md) and [template](../template.md).

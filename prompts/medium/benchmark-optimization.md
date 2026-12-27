@@ -1,0 +1,5 @@
+# Medium — optimize one benchmark with controlled evidence
+
+> In [AUTHORIZED_REPO/MODULE], optimize [METRIC] under [TIME/USAGE/RESERVE/COST/RETRY] limits. Freeze baseline SHA, data fixture, seed, environment, dependency versions, warm-up, sample count, statistic (median and p95 where relevant) and correctness threshold [THRESHOLD]. Keep withheld fixtures under an independent test owner. Run baseline and candidate in identical conditions; preserve representative failure cases, memory/correctness checks and full raw measurements. Test up to [N] bounded alternatives. Accept only fixed minimum improvement [TARGET] and no regression outside allowed bound [BOUND]. Reject noisy or inconclusive results and disclose uncertainty; no cherry-picking or using withheld test data for tuning. Revert only scoped candidate changes that fail. Report exact commands, distributions, artifacts, limitations, observed usage and checkpoint. No external deployment/paid resources/unknown code; stop before ceilings or denied access.
+
+Follow [contract](../../AGENTS.md) and [template](../template.md).
