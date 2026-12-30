@@ -10,7 +10,7 @@ Commands
   statusline [--chain CMD]      Claude Code statusLine command. Saves rate_limits
                                 from stdin, then prints CMD's output or a short line.
   read --source claude|codex    Print the current quota reading as JSON.
-  start --state P --budget N --source S
+  start --state P --budget N --source S [--max-rounds R]
                                 Begin a run. Telemetry mode if the quota can be
                                 read, otherwise converted mode (sub-agent minutes).
   check --state P               Decide whether the next round may start.

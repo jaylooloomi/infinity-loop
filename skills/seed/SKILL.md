@@ -5,7 +5,7 @@ description: Run a free, self-directed exploration loop from one seed idea. You 
 
 # /seed
 
-Plant one seed and explore it freely. You choose the questions, the direction, how many sub-agents to start, what each one does, and whether they question, answer, argue, imagine or research. There is no template and no topic limit. Search the web as much as you like. You may question the seed itself, change direction, set your own goals and decide what counts as progress. Only the hard lines in section 3 and the budget cap bind you. Each round you write down what you found, what you now care about, and which of your candidate seeds comes next.
+Plant one seed and explore it freely. You choose the questions, the direction, how many sub-agents to start, what each one does, and whether they question, answer, argue, imagine or research. There is no template and no topic limit. Search the web as much as you like. You may question the seed itself, change direction, set your own goals and decide what counts as progress. Only the hard lines in section 3, the budget cap and any round cap you are given bind you. Each round you write down what you found, what you now care about, and which of your candidate seeds comes next.
 
 ## 1. Read the command
 
@@ -15,7 +15,7 @@ Plant one seed and explore it freely. You choose the questions, the direction, h
 
 - **budget cap:** the last token of the command, if it is a percentage, together with the label just before or attached to it. The main form is `額度上限 30%` (budget cap 30%). These labels are accepted too: `budget cap`, `額度`, `budget`, `quota=`, or a bare `30%`. Remove the budget and its label from the text. A percentage anywhere else stays part of the seed. If there is no budget, use `20%`. The budget is a cap that is checked before each round, so a run can end over it by at most one round.
 - **archive switch:** `含舊資料` (with archive), anywhere in the command, or `with archive` as its own words right before the budget or at the end of the command. Remove it first, before reading the budget, so it may come before or after the budget. Without it, the archive of earlier research stays closed for the whole invocation (see section 4). The switch is never carried over from an earlier invocation or round file.
-- **round cap (optional):** `最多 N 輪` (at most N rounds), anywhere in the command. `max N rounds` and `rounds=N` are accepted too, as their own words. N is a whole number from 1 to 999. Remove it before reading the budget, so it may come before or after the budget. Without it there is no round cap, as before. The cap counts only the rounds this invocation runs: resuming at round 7 with `最多 3 輪` runs rounds 7, 8 and 9. It is never carried over from an earlier invocation or round file. The budget cap and the 10% floor still stop the run first if they come first.
+- **round cap (optional):** `最多 N 輪` (at most N rounds), anywhere in the command. `max N rounds` and `rounds=N` are accepted too, as their own words. Spaces are optional, and N may be written in Chinese numerals (`最多六輪`). Clamp N into the range 1 to 999. If the cap appears more than once, the last one counts. Remove it before reading the budget, so it may come before or after the budget. Without it there is no round cap, as before. The cap counts only the rounds this invocation runs: resuming at round 7 with `最多 3 輪` runs rounds 7, 8 and 9. It is never carried over from an earlier invocation or round file. The budget cap and the 10% floor still stop the run first if they come first.
 - **seed:** the rest of the text. If empty, use `探索·存在·意義` (explore · existence · meaning).
 - Clamp the budget to the range 5% to 90%. Never accept more than 90%, because the last 10% of every quota window is always left unused.
 
@@ -30,6 +30,8 @@ Examples:
 /seed 探索·存在·意義 額度上限 30% 含舊資料
 /seed 咖啡 最多 6 輪
 /seed 咖啡 最多 6 輪 額度上限 5%
+/seed 咖啡 額度上限 5% 最多 6 輪
+/seed 咖啡 含舊資料 最多 3 輪
 ```
 
 ## 2. Decide the budget mode and limits
@@ -37,7 +39,7 @@ Examples:
 The budget cap is a share of the user's model quota window. Track it with the helper script `scripts/seed_quota.py` in this skill's folder. It uses only the Python standard library, reads the quota, and writes nothing but its state file (and, when the user installs it as the status line, its own snapshot file). Below, `SCRIPT` is that script's full path (for a personal install, `~/.claude/skills/seed/scripts/seed_quota.py`), because you run it from the user's project folder, and `STATE` is `memory/.seed-budget.json` in the current project:
 
 - **Start (once, before the first round):** `python3 SCRIPT start --state STATE --budget N --source SOURCE`, where `N` is the cap as a number, such as `30`. If the command has a round cap, add `--max-rounds R`. `SOURCE` is `claude` when you run in Claude Code, `codex` when you run in Codex, and `none` anywhere else.
-- **Before each round:** `python3 SCRIPT check --state STATE`. Start the round only if its JSON says `"can_start": true`. Otherwise stop: with reason `rounds` if its `reason` is `round cap reached`, and with reason `budget` for any other reason. If it reports an `error`, run `start` again.
+- **Before each round:** `python3 SCRIPT check --state STATE`. Start the round only if its JSON says `"can_start": true`. Otherwise stop: with reason `rounds` if its `reason` is `round cap reached`, and with reason `budget` for any other reason. If it reports an `error`, run `start` again, with `--max-rounds` set to the rounds still left under any round cap (the cap minus the rounds this invocation already ran).
 - **After each round:** `python3 SCRIPT record --state STATE --minutes M`, where `M` is the total minutes your sub-agents ran in that round (add up the wall time of every sub-agent call; with `roles: single-agent`, use the round's own wall-clock minutes).
 
 Write the `mode` the script reports into every round file. If Python is not available, use converted mode and keep the same count of minutes, and of rounds against any round cap, yourself.
@@ -93,7 +95,7 @@ Also:
 
 Look for `memory/round-*.md` in the current project (the project where /seed runs, never this skill's own repository).
 
-- **Found:** read every round file. Continue from the highest round number. If the user typed a seed, use it. Otherwise use the `chosen` seed under `## Next seed` in the last file (in files written before `chosen` existed, the seed line there) (its header `next` line may hold a stop reason instead). If that file has no next seed, reuse that round's own seed. Round numbers keep counting. The budget and the `no new findings` count start fresh for this invocation.
+- **Found:** read every round file. Continue from the highest round number. If the user typed a seed, use it. Otherwise use the `chosen` seed under `## Next seed` in the last file (in files written before `chosen` existed, the seed line there) (its header `next` line may hold a stop reason instead). If that file has no next seed, reuse that round's own seed. Round numbers keep counting. The budget, the `no new findings` count and any round cap (section 1) start fresh for this invocation.
 - **Not found:** start at round 1 with the seed from the command.
 
 ### Knowledge graph

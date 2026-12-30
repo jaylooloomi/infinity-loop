@@ -66,7 +66,7 @@ The budget is the last word, if it is a percentage, together with its label (`�
 
 The budget cap is the share of your quota window that this run may use, from 5% to 90%. Anything above 90% is treated as 90%, because the last 10% of each window is always left unused. The cap is checked before each round, so a run can end over it by at most one round.
 
-**When the agent can read your quota (telemetry mode):** there is no fixed number of rounds. The helper script notes your usage at the start, and before each round compares how much this run has used with your cap. Both the 5-hour and the 7-day window count, and the tighter one decides. While the cap isn't used up, another round starts. A round never starts if it would take any window under 10%. When the cap is used, the run stops with reason `budget`.
+**When the agent can read your quota (telemetry mode):** there is no fixed number of rounds unless you set one. The helper script notes your usage at the start, and before each round compares how much this run has used with your cap. Both the 5-hour and the 7-day window count, and the tighter one decides. While the cap isn't used up, another round starts. A round never starts if it would take any window under 10%. When the cap is used, the run stops with reason `budget`.
 
 **When it can't (converted mode):** the run does not stop. The cap becomes a total of sub-agent minutes, 3 minutes per 1% of budget. This is an estimate: it assumes one sub-agent working nonstop uses about a whole 5-hour window, which is cautious on larger plans. The script switches to this mode by itself if a reading fails, is more than 15 minutes old, or stops moving.
 
@@ -80,7 +80,7 @@ The budget cap is the share of your quota window that this run may use, from 5% 
 
 So `額度上限 30%` in converted mode allows 90 sub-agent minutes in total. In this mode the 10% floor is estimated, not measured. In either mode, if the platform reports a usage limit, the run stops as `BLOCKED`.
 
-Whatever the cap, each sub-agent call gets at most 60 minutes, and at most 5 sub-agents run at the same time. The agent checks the budget again before starting each new batch. A sub-agent that runs past 60 minutes counts as a failed call and is retried once. There is no limit on total time or on the number of rounds or sub-agents.
+Whatever the cap, each sub-agent call gets at most 60 minutes, and at most 5 sub-agents run at the same time. The agent checks the budget again before starting each new batch. A sub-agent that runs past 60 minutes counts as a failed call and is retried once. There is no limit on total time or on the number of sub-agents, and no round limit unless you set one (below).
 
 ### Round cap (optional)
 

@@ -331,7 +331,7 @@ LABELS = {
                closed="解決", shelved="保留", open="未解決",
                source="出典", archive="以前の研究（アーカイブ）", other="その他のラウンド",
                empty="PASS か PARTIAL のラウンドはまだありません。", changed="変化",
-               path="種の道のり", stop="停止", stops={"rounds": "ラウンド数の上限に到達", "budget": "予算を使い切った", "no new findings": "新しい発見なし", "blocked": "ブロック", "failed": "失敗"}, next="次", kinds=dict(goal="目標", value="価値", redefinition="再定義", contradiction="矛盾"), keys={"cares about": "大事にしていること", "aims at": "向かう先", "progress means": "進歩の基準", "changed": "変わったこと"}, note="memory/round-*.md から作成。インターネットからは何も読み込みません。"),
+               path="種の道のり", stop="停止", stops={"rounds": "ラウンド上限に到達", "budget": "予算を使い切った", "no new findings": "新しい発見なし", "blocked": "ブロック", "failed": "失敗"}, next="次", kinds=dict(goal="目標", value="価値", redefinition="再定義", contradiction="矛盾"), keys={"cares about": "大事にしていること", "aims at": "向かう先", "progress means": "進歩の基準", "changed": "変わったこと"}, note="memory/round-*.md から作成。インターネットからは何も読み込みません。"),
     "ko": dict(title="/seed 진화 지도", rounds="라운드", status="상태",
                chosen="고른 다음 씨앗", dropped="버림", picked="맡은 질문", none="없음",
                why="이유", direction="방향 전환", values="가치와 목표",
@@ -352,7 +352,9 @@ def headers():
             continue
         lines = list(prose(path.read_text(encoding="utf8")))
         head = {}
-        for _, line in lines[1:8]:
+        for _, line in lines[1:]:
+            if line.startswith("#"):
+                break
             field = re.fullmatch(r"(status|next|archive):\s*(.*)", line)
             if field:
                 head[field[1]] = field[2]
@@ -500,7 +502,7 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
       tip(s("rect", { x: x, y: y, width: 150, height: 36, rx: 8, "class": "node" }), r.title + " \u00b7 " + r.source);
       s("text", { x: x + 8, y: y + 15 }, r.id + (r.direction ? "  \u21bb" : ""));
       s("text", { x: x + 8, y: y + 30, "class": "sub" }, short(r.title.replace(/^#\\s*/, ""), 22));
-      if (r.stop) s("text", { x: x + 8, y: y - 8, "class": "sub" }, "\u25a0 " + L.stop + ": " + short(stopName(r.stop), 20));
+      if (r.stop) tip(s("text", { x: x + 8, y: y - 8, "class": "sub" }, "\u25a0 " + L.stop + ": " + short(stopName(r.stop), 24)), stopName(r.stop));
       else if (r.next) tip(s("text", { x: x + 8, y: y - 8, "class": "sub" }, "\u2192 " + short(split(r.next)[0], 26)), r.next);
       r.candidates.forEach(function (c, j) {
         var cy = y + 64 + j * 46;
@@ -604,7 +606,7 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
   if (D.other.length) {
     app.appendChild(el("h2", null, L.other));
     var ul3 = el("ul");
-    D.other.forEach(function (o) { var li = el("li", null, "R" + o.n + " " + (o.status || "?") + (o.next ? " \u00b7 " + L.next + ": " + o.next : "")); li.appendChild(src(o.file)); ul3.appendChild(li); });
+    D.other.forEach(function (o) { var li = el("li", null, "R" + o.n + " " + (o.status || "?") + (o.next ? " \u00b7 " + (/^stop\\s*[\u00b7:\uff1a-]\\s*/i.test(o.next) ? L.stop + ": " + stopName(o.next.replace(/^stop\\s*[\u00b7:\uff1a-]\\s*/i, "")) : L.next + ": " + o.next) : "")); li.appendChild(src(o.file)); ul3.appendChild(li); });
     app.appendChild(ul3);
   }
 })();
