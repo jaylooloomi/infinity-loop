@@ -1,6 +1,8 @@
 # Prompt Index / 任務總索引
 
-[Project README](../README.md) · [繁體中文](../README.zh-TW.md) · [通用模板](template.md) · [安全與驗收規則](../AGENTS.md)
+> **Archived / 已封存（2026-12-30）.** These prompts are kept for reference and are no longer maintained. 以下 Prompt 僅保留參考，不再維護。
+
+[Project README](../../README.md) · [繁體中文](../../README.zh-TW.md) · [通用模板](template.md) · [安全與驗收規則](../../AGENTS.md)
 
 **Each task prompt is exactly one standalone Markdown file.** This index contains only selection guidance, never the full long prompt. 每個任務一份 Markdown；索引只導覽，不重複長指令。
 

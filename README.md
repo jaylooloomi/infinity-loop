@@ -2,7 +2,7 @@
 
 **Spend spare AI capacity on verified, reusable results — not endless chat.**
 
-[繁體中文](README.zh-TW.md) · [Architecture](docs/architecture.md) · [Agent-Reach discovery](docs/agent-reach.md) · [Roadmap](docs/todo.md) · [Prompt index](prompts/README.md) · [Prompt template](prompts/template.md)
+[繁體中文](README.zh-TW.md) · [Architecture](docs/architecture.md) · [Agent-Reach discovery](docs/agent-reach.md) · [Roadmap](docs/todo.md) · [Prompt index](archive/prompts/README.md) · [Prompt template](archive/prompts/template.md)
 
 Burn Token to Build is an agent-first playbook for turning available model capacity into useful work while the owner is away. Define a bounded goal once, let agents execute independently, and return a tested artifact rather than a stream of intermediate reports.
 
@@ -26,21 +26,23 @@ Burn Token to Build is an agent-first playbook for turning available model capac
 
 ## Prompt library
 
-Every ready-to-copy prompt lives in its own Markdown file. Use the [master prompt index](prompts/README.md) to select by scope, outcome and prerequisites. The [Low](prompts/low/README.md), [Medium](prompts/medium/README.md) and [Heavy](prompts/heavy/README.md) indexes link straight to the full prompt; no need to load every file.
+> **Archived (2026-12-30).** The 8 prompts (L01–L02, M01–M02, H01–H04), the template and their indexes moved unchanged to [`archive/prompts/`](archive/prompts/README.md). They are kept for reference and are no longer maintained.
+
+Every ready-to-copy prompt lives in its own Markdown file. Use the [master prompt index](archive/prompts/README.md) to select by scope, outcome and prerequisites. The [Low](archive/prompts/low/README.md), [Medium](archive/prompts/medium/README.md) and [Heavy](archive/prompts/heavy/README.md) indexes link straight to the full prompt; no need to load every file.
 
 ## Quick start
 
 1. Read [AGENTS.md](AGENTS.md) and [the architecture](docs/architecture.md).
-2. Choose a prompt from an appropriate scope below or fill the [template](prompts/template.md).
+2. Choose a prompt from an appropriate scope below or fill the [template](archive/prompts/template.md).
 3. Provide an explicit repository/workspace, maximum wall time, allowed tools, usage/cost ceiling, success criteria and the test entry point. A missing permission stays denied.
 4. Ask your coding agent to execute in an isolated workspace. It must establish a baseline, keep checkpoints, and preserve independent acceptance tests.
 5. Inspect the final artifact and evidence. Any release, external write, account access or paid service is a separate decision unless expressly authorized. No routine human review of interim reports is required.
 
 | Relative scope | Choose when | Ready-to-copy examples |
 | --- | --- | --- |
-| Low | Small bounded improvement | [Test coverage](prompts/low/test-coverage.md), [Documentation checks](prompts/low/doc-verification.md) |
-| Medium | Measured multi-step work | [Benchmark optimization](prompts/medium/benchmark-optimization.md), [Skill evolution](prompts/medium/skill-evolution.md) |
-| Heavy | Multiple parallel candidates or expensive validation | [Viral project discovery + prototypes](prompts/heavy/viral-projects.md), [Historical replay](prompts/heavy/historical-replay.md), [Game simulation](prompts/heavy/game-simulation.md), [Cross-platform integration](prompts/heavy/cross-platform-integration.md) |
+| Low | Small bounded improvement | [Test coverage](archive/prompts/low/test-coverage.md), [Documentation checks](archive/prompts/low/doc-verification.md) |
+| Medium | Measured multi-step work | [Benchmark optimization](archive/prompts/medium/benchmark-optimization.md), [Skill evolution](archive/prompts/medium/skill-evolution.md) |
+| Heavy | Multiple parallel candidates or expensive validation | [Viral project discovery + prototypes](archive/prompts/heavy/viral-projects.md), [Historical replay](archive/prompts/heavy/historical-replay.md), [Game simulation](archive/prompts/heavy/game-simulation.md), [Cross-platform integration](archive/prompts/heavy/cross-platform-integration.md) |
 
 Low/medium/heavy express relative scope, not measured token quotas, guaranteed costs or expected duration. Larger is not intrinsically better.
 
