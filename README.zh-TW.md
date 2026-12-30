@@ -2,7 +2,7 @@
 
 **把剩餘 AI 額度變成可驗證、可複用的成果，而不是無止境的對話。**
 
-[English](README.md) · [架構](docs/architecture.md) · [Agent-Reach](docs/agent-reach.md) · [開發待辦](docs/todo.md) · [Prompt 索引](prompts/README.md) · [通用 Prompt](prompts/template.md)
+[English](README.md) · [架構](docs/architecture.md) · [Agent-Reach](docs/agent-reach.md) · [開發待辦](docs/todo.md) · [Prompt 索引](archive/prompts/README.md) · [通用 Prompt](archive/prompts/template.md)
 
 當人把注意力留給真正需要人的事情，Agent 可以在清楚的預算與授權內自主完成開發、測試、研究及改善，最後交付能驗收的成果。不要為了消耗額度而製造工作。
 
@@ -24,20 +24,22 @@
 
 ## Prompt 資料庫
 
-每一個可執行的長 Prompt 都有自己的 Markdown 檔案，不塞進 README。先從[總索引](prompts/README.md)依工作量、場景、產出及前置條件挑選，或直接看 [Low](prompts/low/README.md)、[Medium](prompts/medium/README.md)、[Heavy](prompts/heavy/README.md) 專屬索引，再打開對應的完整 Prompt 複製使用。
+> **已封存（2026-12-30）。** 8 份 Prompt（L01–L02、M01–M02、H01–H04）、通用模板與索引已原封不動移到 [`archive/prompts/`](archive/prompts/README.md)，保留參考，不再維護。
+
+每一個可執行的長 Prompt 都有自己的 Markdown 檔案，不塞進 README。先從[總索引](archive/prompts/README.md)依工作量、場景、產出及前置條件挑選，或直接看 [Low](archive/prompts/low/README.md)、[Medium](archive/prompts/medium/README.md)、[Heavy](archive/prompts/heavy/README.md) 專屬索引，再打開對應的完整 Prompt 複製使用。
 
 ## 如何開始
 1. 閱讀 [AGENTS.md](AGENTS.md) 與 [架構](docs/architecture.md)。
-2. 選取下方一項，或填寫 [通用 Prompt](prompts/template.md)。
+2. 選取下方一項，或填寫 [通用 Prompt](archive/prompts/template.md)。
 3. 指定工作區、允許工具、時限、使用量及成本上限、可測驗收條件。
 4. 讓 Agent 在隔離工作區執行；先固定基準、獨立測試及安全邊界。
 5. 完成後只看可用成果、驗收證據、失敗原因及續跑位置。部署、公開、對外寫入、付費或登入依明確授權，不默認允許。
 
 | 工作量（相對） | 使用情境 | 可複製範本 |
 | --- | --- | --- |
-| Low | 小範圍、低風險 | [測試覆蓋](prompts/low/test-coverage.md)、[文件驗證](prompts/low/doc-verification.md) |
-| Medium | 需要比較實測與迭代 | [效能優化](prompts/medium/benchmark-optimization.md)、[Skill 演進](prompts/medium/skill-evolution.md) |
-| Heavy | 多來源／獨立任務／大量驗收 | [熱門 Reddit 專案發現與原型](prompts/heavy/viral-projects.md)、[歷史回放](prompts/heavy/historical-replay.md)、[遊戲模擬](prompts/heavy/game-simulation.md)、[跨平台整合](prompts/heavy/cross-platform-integration.md) |
+| Low | 小範圍、低風險 | [測試覆蓋](archive/prompts/low/test-coverage.md)、[文件驗證](archive/prompts/low/doc-verification.md) |
+| Medium | 需要比較實測與迭代 | [效能優化](archive/prompts/medium/benchmark-optimization.md)、[Skill 演進](archive/prompts/medium/skill-evolution.md) |
+| Heavy | 多來源／獨立任務／大量驗收 | [熱門 Reddit 專案發現與原型](archive/prompts/heavy/viral-projects.md)、[歷史回放](archive/prompts/heavy/historical-replay.md)、[遊戲模擬](archive/prompts/heavy/game-simulation.md)、[跨平台整合](archive/prompts/heavy/cross-platform-integration.md) |
 
 分級是相對工作範圍，不是已測量的 Token 保證。Agent-Reach 為可選依賴，詳細來源、通路與限制見[說明](docs/agent-reach.md)。
 

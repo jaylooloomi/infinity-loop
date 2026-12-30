@@ -10,4 +10,4 @@ Copy the text below into an authorized coding agent. Replace each bracketed valu
 >
 > Execute reversible changes. Run the actual entry point and tests, capture exact commands and real results; use a separate validation gate. Failed gate means failed/partial/blocked, not success. Revert only your own scoped changes if necessary. Never change baseline or tests to manufacture passes. Integrate only where explicitly permitted. Do not publish. Return one final artifact/commit or research package, baseline vs candidate evidence, provenance/license notes, observed budget/elapsed or unknown, unresolved limitations and a resume checkpoint. Don't make me read routine progress reports; ask only when a genuine necessary decision or permission blocks safe progress.
 
-See [AGENTS.md](../AGENTS.md).
+See [AGENTS.md](../../AGENTS.md).

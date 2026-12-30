@@ -4,4 +4,4 @@
 >
 > Within [AUTHORIZED_SKILL_PATH] and [TIME/USAGE/RESERVE/COST/RETRY] limits, improve one existing skill's behavior on [TASK TYPE]. Use only authorized anonymized or synthetic examples; no private chats, credentials or hidden system instructions. Freeze baseline skill revision, exact rubric, visible development set and independent withheld scenario set, owned by a separate verifier. For each failure group, propose one concrete instruction or example change and document how it should help. Evaluate baseline and candidate on identical conditions, using deterministic checks where possible; model ratings are secondary and must be marked as such. Accept only predeclared improvements [MINIMUM] without new critical failures. Do not tune on held-out cases, change evaluation criteria or replace tests to win. Save the scoped skill change, examples, failures, version notes and results. Stop at ceilings; if no improvement, preserve original and provide a checkpoint. Do not install globally or share externally without authorization.
 
-Follow [contract](../../AGENTS.md) and [template](../template.md).
+Follow [contract](../../../AGENTS.md) and [template](../template.md).

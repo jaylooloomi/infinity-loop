@@ -12,4 +12,4 @@
 >
 > Final package: ranked evidence ledger including excluded rows/reasons, up to ten eligible results (actual count), license/attribution ledger, individual artifacts/diffs, deterministic validation verdicts, no fabricated impact/user adoption, budget and limits, next safe resume step. No routine progress spam.
 
-Related: [Agent-Reach boundary](../../docs/agent-reach.md), [contract](../../AGENTS.md), [template](../template.md).
+Related: [Agent-Reach boundary](../../../docs/agent-reach.md), [contract](../../../AGENTS.md), [template](../template.md).
