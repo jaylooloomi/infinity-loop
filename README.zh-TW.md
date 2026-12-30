@@ -1,6 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="200" alt="infinity-loop logo"></p>
-
-<h1 align="center">infinity-loop</h1>
+<h1 align="center"><img src="assets/infinity-loop-zh-TW.jpg" width="100%" alt="Infinity Loop — 有限的生命，無限的探索。"></h1>
 
 <p align="center"><b>種下一顆種子，讓 Agent 一輪又一輪地提問、回答、反駁。</b></p>
 

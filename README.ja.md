@@ -1,6 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="200" alt="infinity-loop logo"></p>
-
-<h1 align="center">infinity-loop</h1>
+<h1 align="center"><img src="assets/infinity-loop-ja.jpg" width="100%" alt="Infinity Loop — 限りある命、果てなき探求。"></h1>
 
 <p align="center"><b>種をひとつ植えて、エージェントに何度も問い、答え、反論させる。</b></p>
 
