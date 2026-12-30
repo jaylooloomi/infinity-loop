@@ -62,6 +62,28 @@ There is no fixed number of rounds: `/seed` keeps going until the cap is used, c
 
 Budgets are clamped to 5% to 90%.
 
+## What can I use it for?
+
+Use a seed when the next question depends on the evidence you uncover. After installation, try one command in the project where you want to keep the notes. Use separate project folders for independent research threads.
+
+| Decision | Try this |
+| --- | --- |
+| Choose a product to build | `/seed Who pays to analyze e-commerce returns? Find purchases, free alternatives and counterexamples. Design a cheap test. budget cap 10%` |
+| Review competitors | `/seed Compare export restrictions across three note-taking apps. Date each source and explain when switching gets expensive.` |
+| Plan an engineering experiment | `/seed When does offline search need a vector index? Compare conflicting benchmarks and design a reproducible test.` |
+| Choose a skill to learn | `/seed I know spreadsheets and have five hours a week. Compare SQL and Python for analytics and propose a two-week portfolio project.` |
+| Test your understanding | `/seed Does a stronger correlation imply stronger causation? Give me a counterexample I can check by hand each round.` |
+
+**Research INFINITY's own commercial value**
+
+```text
+/seed Who would pay for ongoing research with INFINITY? Find existing workflows, purchase evidence, substitutes and reasons to walk away. Separate transactions, asking prices and assumptions. Propose a test we can start for free.
+```
+
+Inspect Findings, Sources and Open questions in `memory/round-N.md`. Check what each source actually supports. In the same project, run `/seed` to resume from Next seed or steer with `/seed Do the earlier purchasing examples apply to small companies? Look for counterexamples.` Each invocation has its own budget. Ongoing monitoring needs separate scheduling.
+
+Use public information only. A price page shows an asking price. A purchase shows demand for that particular offer. A paid pilot helps test demand for yours.
+
 ## 🔁 One round
 
 ```mermaid
