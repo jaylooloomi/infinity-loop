@@ -44,6 +44,8 @@ cp -r infinity-loop/skills/seed ~/.claude/skills/
 
 씨앗을 빼면 "探索·存在·意義", 예산을 빼면 20%가 됩니다. 실제 사용량을 `/seed`가 읽게 하려면 [튜토리얼](docs/tutorial.ko.md)대로 상태 표시줄 스크립트를 한 번 설치하세요.
 
+2라운드부터는 이 프로젝트 자체 라운드를 모은 [로컬 지식 그래프](docs/graph.ko.md)를 검색하고, 다 쓰면 갱신합니다. 1라운드는 씨앗에서만 시작합니다. 이전 연구 297건은 명령에 `含舊資料`를 넣을 때만 엽니다. 추가 API는 필요 없습니다.
+
 ## 🎚️ 예산
 
 정해진 라운드 수는 없고, `/seed`는 상한을 다 쓸 때까지 계속합니다. 라운드마다 시작 전에 확인하므로 넘더라도 최대 한 라운드 분량입니다. 어떤 쿼터 창도 남은 양을 10% 아래로 만들지 않습니다.
@@ -94,7 +96,9 @@ flowchart LR
 | --- | --- |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | 스킬 본체 |
 | [`skills/seed/scripts/seed_quota.py`](skills/seed/scripts/seed_quota.py) | 쿼터를 읽고 예산 상한을 추적하는 스크립트 |
+| [`skills/seed/scripts/seed_graph.py`](skills/seed/scripts/seed_graph.py) | 자기 라운드의 로컬 지식 그래프(요청 시 이전 연구 포함) |
 | [`docs/tutorial.ko.md`](docs/tutorial.ko.md) | 단계별 튜토리얼 |
+| [`docs/graph.ko.md`](docs/graph.ko.md) | 지식 그래프 작동 방식 |
 | [`research/raw/`](research/raw/README.md) | 이전 연구 결과와 대화 기록 원문 (개인정보 가림) |
 
 라이선스는 아직 정하지 않았습니다.
