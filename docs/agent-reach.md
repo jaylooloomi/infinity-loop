@@ -24,5 +24,3 @@ For a ten-project request, define recent as the preceding 7 days, expand to the 
 - For an additive integration, record the exact upstream revision, license/notice requirements, changes made, independent tests, and the separate merits of the extension. Respect license obligations and attribution; if this private project's licensing intent is unspecified, do not assume compatibility for redistribution.
 - Never run an untrusted repo's setup script, lifecycle hooks or binaries merely to inspect it. Source review and pinned dependencies plus a restricted, secret-free sandbox are required before explicitly authorized execution. No install or real scraping has been performed here.
 - Build only approved benign scope with per-candidate sandbox and frozen independent checks. Do not use actual accounts, private data, paid API calls or publish externally by default.
-
-See the [heavy discovery playbook](../archive/prompts/heavy/viral-projects.md).

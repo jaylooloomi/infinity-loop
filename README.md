@@ -92,7 +92,5 @@ Run `/seed` again in the same project to continue from the last round.
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | The skill itself |
 | [`docs/tutorial.md`](docs/tutorial.md) | Step-by-step tutorial |
 | [`research/raw/`](research/raw/README.md) | Raw earlier research and conversation logs, verbatim with personal data redacted |
-| [`archive/prompts/`](archive/prompts/README.md) | Archived prompts from the earlier Burn Token to Build design, kept for reference |
-| [`AGENTS.md`](AGENTS.md), [`docs/architecture.md`](docs/architecture.md) | Earlier Burn Token to Build contract and design notes, not used by `/seed` |
 
 No license has been chosen yet.

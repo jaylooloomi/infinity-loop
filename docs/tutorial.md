@@ -23,7 +23,7 @@ cp -r /path/to/infinity-loop/skills/seed .claude/skills/
 
 Restart Claude Code or open a new session, then type `/` and look for `seed`.
 
-**Other agents:** give the agent the contents of `SKILL.md` as its instructions. It works best with a tool for starting sub-agents. Without one, the skill runs the roles one after another and marks each round `mode: single-agent`, because the critic is then not truly blind.
+**Other agents:** give the agent the contents of `SKILL.md` as its instructions. It works best with a tool for starting sub-agents. Without one, the skill runs the roles one after another and marks each round `roles: single-agent`, because the critic is then not truly blind.
 
 ## 2. Run it the first time
 
@@ -41,7 +41,7 @@ With nothing after it, the seed is `探索·存在·意義` and the budget is `2
 /seed what makes work feel worth doing budget 10%
 ```
 
-The budget is the last token that looks like a percentage. Everything else is the seed.
+The budget is the last word, if it is a percentage, together with its label (`額度`, `budget`, `quota=`). Both are removed, and everything else is the seed.
 
 ## 3. Set the budget
 
@@ -132,7 +132,7 @@ Before each new round, and right away when a round ends FAILED or BLOCKED, it ch
 
 - `blocked`: a quota limit, the time limit or a permission stopped a round;
 - `failed`: a round ended FAILED;
-- `budget`: the next round would not fit the budget or the 10% floor, or the table's round limit is reached;
+- `budget`: the next round would not fit the budget or the 10% floor, or, in converted mode, the table's round limit is reached;
 - `no new findings`: two rounds in a row in this run found nothing new;
 - `max rounds`: 5 rounds in this run.
 

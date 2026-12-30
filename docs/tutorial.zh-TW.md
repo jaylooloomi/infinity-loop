@@ -23,7 +23,7 @@ cp -r /path/to/infinity-loop/skills/seed .claude/skills/
 
 重開 Claude Code 或開新的 session，打 `/` 就會看到 `seed`。
 
-**其他 Agent：** 把 `SKILL.md` 的內容當成它的指令。最好有能開子 Agent 的工具。沒有的話，skill 會把各角色依序跑一遍，並在每輪標 `mode: single-agent`，因為這樣反駁者就不算真的看不到答案。
+**其他 Agent：** 把 `SKILL.md` 的內容當成它的指令。最好有能開子 Agent 的工具。沒有的話，skill 會把各角色依序跑一遍，並在每輪標 `roles: single-agent`，因為這樣反駁者就不算真的看不到答案。
 
 ## 2. 第一次執行
 
@@ -41,7 +41,7 @@ cp -r /path/to/infinity-loop/skills/seed .claude/skills/
 /seed what makes work feel worth doing budget 10%
 ```
 
-最後一個看起來像百分比的字就是額度，其餘都是種子。
+指令最後如果是百分比，它和前面的標籤（`額度`、`budget`、`quota=`）就是額度，兩者都會拿掉，其餘才是種子。
 
 ## 3. 設定額度
 
@@ -132,7 +132,7 @@ next: 被遺忘的善行還算不算有意義
 
 - `blocked`：某一輪被額度上限、時間上限或權限擋下；
 - `failed`：某一輪以 FAILED 結束；
-- `budget`：下一輪塞不進額度或 10% 底線，或已經到表上的輪數上限；
+- `budget`：下一輪塞不進額度或 10% 底線，或在換算模式下已經到表上的輪數上限；
 - `no new findings`：這次執行裡連兩輪都沒有新發現；
 - `max rounds`：這次已經跑了 5 輪。
 

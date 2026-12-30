@@ -92,7 +92,5 @@ flowchart LR
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | skill 本體 |
 | [`docs/tutorial.zh-TW.md`](docs/tutorial.zh-TW.md) | 一步一步的教學 |
 | [`research/raw/`](research/raw/README.md) | 先前的研究成果和對話紀錄原文，個資已遮蔽 |
-| [`archive/prompts/`](archive/prompts/README.md) | 舊版 Burn Token to Build 的提示詞，已封存，保留參考 |
-| [`AGENTS.md`](AGENTS.md)、[`docs/architecture.md`](docs/architecture.md) | 舊版 Burn Token to Build 的合約與設計筆記，`/seed` 不會用到 |
 
 授權方式尚未決定。

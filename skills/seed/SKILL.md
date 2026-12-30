@@ -144,7 +144,7 @@ Before each new round, and at once whenever a round ends FAILED or BLOCKED, stop
 
 1. `blocked`: a quota limit, the time limit or a permission stopped the round;
 2. `failed`: the round ended FAILED;
-3. `budget`: the next round would not fit the budget or the 10% floor (telemetry mode), or the row's max rounds is reached;
+3. `budget`: the next round would not fit the budget or the 10% floor (telemetry mode), or, in converted mode, the row's max rounds is reached;
 4. `no new findings`: two rounds in a row in this invocation had no new finding;
 5. `max rounds`: 5 rounds in this invocation.
 

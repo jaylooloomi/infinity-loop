@@ -92,7 +92,5 @@ flowchart LR
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | 스킬 본체 |
 | [`docs/tutorial.ko.md`](docs/tutorial.ko.md) | 단계별 튜토리얼 |
 | [`research/raw/`](research/raw/README.md) | 이전 연구 결과와 대화 기록 원문 (개인정보 가림) |
-| [`archive/prompts/`](archive/prompts/README.md) | 이전 Burn Token to Build 프롬프트 (보관, 참고용) |
-| [`AGENTS.md`](AGENTS.md), [`docs/architecture.md`](docs/architecture.md) | 이전 Burn Token to Build 계약과 설계 메모. `/seed`에서는 쓰지 않습니다 |
 
 라이선스는 아직 정하지 않았습니다.
