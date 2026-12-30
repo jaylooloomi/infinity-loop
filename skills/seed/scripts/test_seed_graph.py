@@ -163,6 +163,7 @@ class InstalledTests(unittest.TestCase):
         self.assertEqual(nodes["R1"]["next"], "時間 · why: open")
         self.assertEqual(nodes["R1"]["candidates"], ["記憶 · dropped because later"])
         self.assertEqual(nodes["R2"]["values"]["progress means"], "a changed question")
+        self.assertEqual(nodes["R2"]["values"]["changed"], "cares about · why: R2-V1")
         self.assertEqual([nodes[k]["kind"] for k in ("R2-V1", "R2-G1", "R2-D1")],
                          ["value", "goal", "redefinition"])
         self.assertEqual(nodes["R2"]["direction_changed"], "direction changed because R2-D1")

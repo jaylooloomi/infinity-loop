@@ -35,7 +35,7 @@ The budget cap is a share of the user's model quota window. Track it with the he
 
 - **Start (once, before the first round):** `python3 SCRIPT start --state STATE --budget N --source SOURCE`, where `N` is the cap as a number, such as `30`. `SOURCE` is `claude` when you run in Claude Code, `codex` when you run in Codex, and `none` anywhere else.
 - **Before each round:** `python3 SCRIPT check --state STATE`. Start the round only if its JSON says `"can_start": true`. Otherwise stop with reason `budget`. If it reports an `error`, run `start` again.
-- **After each round:** `python3 SCRIPT record --state STATE --minutes M`, where `M` is the total minutes your sub-agents ran in that round (add up the wall time of every sub-agent call).
+- **After each round:** `python3 SCRIPT record --state STATE --minutes M`, where `M` is the total minutes your sub-agents ran in that round (add up the wall time of every sub-agent call; with `roles: single-agent`, use the round's own wall-clock minutes).
 
 Write the `mode` the script reports into every round file. If Python is not available, use converted mode and keep the same count of minutes yourself.
 
@@ -90,7 +90,7 @@ Also:
 
 Look for `memory/round-*.md` in the current project (the project where /seed runs, never this skill's own repository).
 
-- **Found:** read every round file. Continue from the highest round number. If the user typed a seed, use it. Otherwise use the `chosen` seed under `## Next seed` in the last file (its header `next` line may hold a stop reason instead). If that file has no next seed, reuse that round's own seed. Round numbers keep counting. The budget and the `no new findings` count start fresh for this invocation.
+- **Found:** read every round file. Continue from the highest round number. If the user typed a seed, use it. Otherwise use the `chosen` seed under `## Next seed` in the last file (in files written before `chosen` existed, the seed line there) (its header `next` line may hold a stop reason instead). If that file has no next seed, reuse that round's own seed. Round numbers keep counting. The budget and the `no new findings` count start fresh for this invocation.
 - **Not found:** start at round 1 with the seed from the command.
 
 ### Knowledge graph
@@ -111,10 +111,10 @@ Decide everything about the round yourself, and search the web whenever it helps
 
 Four rules keep the loop from spinning in place. They don't limit what you think about, or what you decide matters:
 
-1. **Sayings that change nothing don't count.** Aphorisms, analogies and quotable lines go under `## Sayings`, if you want to keep them, and never count as new. A statement of what you now value or aim at is different: when it changes what you will do, write it as a value (`RN-V`) or goal (`RN-G`) item, and let later rounds act on it. If no later round ever acts on it, a later round may move it to `## Sayings`. No round has to state a meaning or a lesson.
-2. **Questions can't pile up.** Every question stays open until a later round closes it (answered, `closed by RN-F2`) or shelves it (`shelved: <reason>`). From round 2 on, a round may open no more new questions than it closes or shelves. Round 1 may open up to 3, to get started. Before you write the file, shelve or drop extra questions until the count fits. A round that closes or shelves nothing can still pass with a new contradiction. Shelve a question only with a real reason written next to it, and a shelved question never counts as new. **Change of direction:** if you decide the earlier open questions no longer fit what this exploration has become, write one line under `## Open questions`: `all earlier open questions shelved: direction changed because <reason>`. That shelves every earlier open question at once, and counts as shelving each of them for this rule.
+1. **Sayings that change nothing don't count.** Aphorisms, analogies and quotable lines go under `## Sayings`, if you want to keep them, and never count as new. A statement of what you now value or aim at is different: when it changes what you will do, write it as a value (`RN-V`) or goal (`RN-G`) item, and let later rounds act on it. If no later round ever acts on it, a later round may list it under its own `## Sayings`. No round has to state a meaning or a lesson.
+2. **Questions can't pile up.** Every question stays open until a later round closes it (answered, `closed by RN-F2`) or shelves it (`shelved: <reason>`). From round 2 on, a round may open no more new questions than it closes or shelves. Round 1 may open up to 3, to get started. Before you write the file, shelve or drop extra questions until the count fits. A round that closes or shelves nothing can still pass with a new contradiction, goal, value or redefinition. Shelve a question only with a real reason written next to it, and a shelved question never counts as new. **Change of direction:** if you decide the earlier open questions no longer fit what this exploration has become, write one line under `## Open questions`: `all earlier open questions shelved: direction changed because <reason>`. That shelves every earlier open question at once, and counts as shelving each of them for this rule. A round that changes direction may also open up to 3 new questions, like round 1.
 3. **A checker reads the record.** Before you write the round file (and before your final summary to the user), start one checker sub-agent. Give it your draft `## Findings` and summary and the raw notes they came from (sub-agent outputs and pages read). It reports any number, count, name or definition in the summary that doesn't match the raw record, such as a best score written up as a total. Fix every mismatch before you write the file. Without a sub-agent tool, do this check yourself as a separate pass.
-4. **Look at what others left.** At the start of each round from round 2 on, read the open questions that earlier rounds and their sub-agents left (`## Open questions` in the last round file). In `## Picked up`, write either the question this round takes on (`picked up R2-Q3`) or `none · why: <reason>`. After two rounds in a row with `none`, the next round must pick up one open question, if any are open. Round 1 writes `none · why: round 1`, and a round that changed direction (rule 2) writes `none · why: direction changed`. Neither counts toward the two in a row. The count carries over between invocations, because it is read from the round files. You still choose which one, and what you do with it.
+4. **Look at what others left.** At the start of each round from round 2 on, read the open questions that earlier rounds and their sub-agents left (`## Open questions` in the last round file). In `## Picked up`, write either the question this round takes on (`picked up R2-Q3`) or `none · why: <reason>`. After two rounds in a row with `none`, the next round must pick up one open question, if any are open. Round 1 writes `none · why: round 1`, and a round that changed direction (rule 2) writes `none · why: direction changed`. Neither counts toward the two in a row. A round that this rule requires to pick up a question can't change direction in that same round. The count carries over between invocations, because it is read from the round files. You still choose which one, and what you do with it.
 
 ## 6. Write memory/round-N.md
 
@@ -128,7 +128,7 @@ budget: cap 30% · mode telemetry | converted · used 6% (or: sub-agent minutes 
 roles: sub-agents | single-agent
 archive: off | on
 time: 2026-12-30 22:40 to 23:05
-next: <next seed>  (or: stop · <reason>)
+next: <the chosen seed>  (or: stop · <reason>)
 
 (anything you want: questions, answers, arguments, stories, notes)
 
@@ -170,7 +170,7 @@ chosen: <the seed> · why: …
 
 **Every round ends with at least one new question, contradiction, goal, value or redefinition** (`RN-Q`, `RN-C`, `RN-G`, `RN-V` or `RN-D`) in `## Findings`, on any subject. It shows whether the loop is still moving or circling back to empty generalities. `## Values & goals` is written every round, even when nothing changed, so anyone can follow how what you care about changes over time.
 
-**What counts as new:** an item (finding, question or contradiction) is new only if no item in an earlier round says the same thing. Read all earlier round files for this check. For each item, name the closest earlier item (or `none`) and say in one line what differs. Restating, renaming or making an earlier item more general is not new, and neither is a saying (rule 1 in section 5). The one exception is a redefinition (`D`): an item that says what a term, exploring itself or progress meant before and what it means now is new even when it renames or generalizes, as long as it changes what you will do next.
+**What counts as new:** an item (finding, question, contradiction, goal, value or redefinition) is new only if no item in an earlier round says the same thing. Read all earlier round files for this check. For each item, name the closest earlier item (or `none`) and say in one line what differs. Restating, renaming or making an earlier item more general is not new, and neither is a saying (rule 1 in section 5). The one exception is a redefinition (`D`): an item that says what a term, exploring itself or progress meant before and what it means now is new even when it renames or generalizes, as long as it changes what you will do next.
 
 **Status:**
 
@@ -181,6 +181,8 @@ chosen: <the seed> · why: …
 
 Keep the `## Next seed` section even when the run stops, so the next invocation can pick it up.
 
+**Never edit an earlier round file.** The only exceptions are the last file's `next` line and its `## Check` note for the stop rule. Corrections, and moving an earlier value to `## Sayings`, go in the current round's file.
+
 ## 7. Stop
 
 Before each new round, and at once whenever a round ends FAILED or BLOCKED, stop if any of these holds. Write the first one that holds, in this order, into the last file's `next` line as `stop · <reason>`:
@@ -188,6 +190,6 @@ Before each new round, and at once whenever a round ends FAILED or BLOCKED, stop
 1. `blocked`: a quota limit or a permission stopped the round;
 2. `failed`: the round ended FAILED;
 3. `budget`: the helper script's check says no new round may start (the cap is used, the 10% floor would be crossed, or the converted-mode minutes are used);
-4. `no new findings`: two rounds in a row in this invocation ended PARTIAL, and they made no progress by the `progress means` line in the round file just before them either. Judge by that earlier line, never by one written afterwards. If by that measure they did make progress, say so in the second one's `## Check` and go on. If there is no earlier measure, two PARTIAL rounds stop the run. Whatever your own measure says, the other three stops still end the run, including the budget cap and the 10% floor.
+4. `no new findings`: two rounds in a row in this invocation ended PARTIAL, and neither made progress by the `progress means` line in the round file just before the first of them. Judge by that earlier line, never by one written afterwards. If by that measure they did make progress, say so in the second one's `## Check` and go on. If there is no earlier measure, two PARTIAL rounds stop the run. Whatever your own measure says, the other three stops still end the run, including the budget cap and the 10% floor.
 
 Then reply to the user with a short summary: rounds run, statuses, the findings that moved the most, and how to continue (`/seed` again in the same project).

@@ -150,7 +150,10 @@ def rounds(tag=False):
             if section.lower().startswith("## values"):
                 field = FIELD.fullmatch(line)
                 if field:
-                    root.setdefault("values", {})[field[1].strip()] = field[2].strip()
+                    name = field[1].strip()
+                    if name.lower().startswith("changed since"):
+                        name = "changed"
+                    root.setdefault("values", {})[name] = field[2].strip()
                 continue
             if section.lower().startswith("## next seed"):
                 field = FIELD.fullmatch(line)

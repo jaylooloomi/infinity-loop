@@ -91,7 +91,7 @@ flowchart LR
   C -- no --> X[Stop]
 ```
 
-Each round gets a status: **PASS** (at least one new question or contradiction), **PARTIAL** (nothing new), **FAILED** (the round couldn't finish), **BLOCKED** (stopped by a quota limit or permission).
+Each round gets a status: **PASS** (at least one new question, contradiction, goal, value or redefinition), **PARTIAL** (nothing new), **FAILED** (the round couldn't finish), **BLOCKED** (stopped by a quota limit or permission).
 
 Run `/seed` again in the same project to continue from the last round.
 
