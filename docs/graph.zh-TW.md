@@ -35,7 +35,7 @@ python3 "$GRAPH" sync --archive
 
 ## 它讀什麼
 
-- **輪次檔：** 標題後第一行是 `status: PASS` 或 `status: PARTIAL` 的檔。讀 F、Q、C 項目、`closest earlier`、`related: raw:…` 引用、結案和擱置的題，以及 `## Picked up`（`picked up R1-Q2` 或 `none · why: …`）。
+- **輪次檔：** 標題後第一行是 `status: PASS` 或 `status: PARTIAL` 的檔。讀 F、Q、C 項目、`closest earlier`、`related: raw:…` 引用（只有開了舊資料才保留）、結案和擱置的題，以及 `## Picked up`（`picked up R1-Q2` 或 `none · why: …`）。
 - **舊資料（開關打開才讀）：** [`sources.txt`](../skills/seed/data/sources.txt) 裡每份文件一個節點，另外擷取 `[FACT]` 這類標籤行和編號問題。對話和快照只索引標題，程式不執行。舊資料的標籤是原作者的說法，這個工具沒有驗證。
 - 圖譜只幫忙找線索。Markdown 輪次檔才是準，/seed 的其他規則全部照舊。
 

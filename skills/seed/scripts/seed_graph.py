@@ -15,8 +15,8 @@ BUNDLE = DATA / "archive.jsonl"
 MEMORY = Path("memory")
 CACHE = MEMORY / ".seed-graph.json"
 FORMAT = "seed-graph-v2"
-PICK = re.compile(r"(?:- )?picked up\s+(.+)", re.I)
-NONE = re.compile(r"(?:- )?none\s*·\s*why:\s*(.*)", re.I)
+PICK = re.compile(r"(?:[-*] )?picked up\s*:?\s*(.+)", re.I)
+NONE = re.compile(r"(?:[-*] )?none\s*[·・•—–-]\s*why:\s*(.*)", re.I)
 ITEM = r"R[0-9]+-[FQC][0-9]+"
 TOPICS = {
     "ring": ("kac", "標記環", "正號數", "ring"),
@@ -141,14 +141,21 @@ def rounds():
             if line.startswith("#"):
                 section = line
                 continue
-            if section == "## Picked up":
+            if section.lower().startswith("## picked up"):
+                if "picked_up" in root:  # the first valid line wins
+                    continue
                 pick = PICK.fullmatch(line)
                 none = NONE.fullmatch(line)
                 if pick:
-                    for ref in re.findall(ITEM, pick[1]):
-                        if "-Q" in ref and ref in nodes and not ref.startswith(key + "-"):
-                            root["links"].append(("picked_up", ref))
-                            root.setdefault("picked_up", []).append(ref)
+                    refs = list(dict.fromkeys(
+                        r for r in re.findall(ITEM, pick[1])
+                        if "-Q" in r and r in nodes and not r.startswith(key + "-")))
+                    if refs:
+                        root["picked_up"] = refs
+                        root["links"].extend(("picked_up", r) for r in refs)
+                    else:
+                        root["picked_up"] = "invalid"
+                        root["picked_up_raw"] = pick[1].strip()
                 elif none:
                     root["picked_up"] = "none"
                     root["picked_up_why"] = none[1].strip()

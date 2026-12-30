@@ -35,7 +35,7 @@ python3 "$GRAPH" sync --archive
 
 ## 읽는 것
 
-- **라운드 파일:** 제목 다음 줄이 `status: PASS` 또는 `status: PARTIAL`인 파일. F·Q·C 항목, `closest earlier`, `related: raw:…` 인용, 닫히거나 보류된 질문, `## Picked up`(`picked up R1-Q2` 또는 `none · why: …`)을 읽습니다.
+- **라운드 파일:** 제목 다음 줄이 `status: PASS` 또는 `status: PARTIAL`인 파일. F·Q·C 항목, `closest earlier`, `related: raw:…` 인용(스위치를 켰을 때만 유지), 닫히거나 보류된 질문, `## Picked up`(`picked up R1-Q2` 또는 `none · why: …`)을 읽습니다.
 - **이전 연구(스위치를 켰을 때만):** [`sources.txt`](../skills/seed/data/sources.txt)의 문서마다 노드 하나, 그리고 `[FACT]` 같은 태그 줄과 번호 붙은 질문. 대화와 스냅숏은 제목만 색인하고 스크립트는 실행하지 않습니다. 라벨은 원저자의 주장이며 이 도구가 검증하지 않았습니다.
 - 그래프는 단서 찾기를 돕는 것뿐입니다. 기준은 Markdown 라운드 파일이며 /seed의 다른 규칙은 모두 그대로입니다.
 

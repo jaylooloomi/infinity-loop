@@ -132,6 +132,18 @@ class InstalledTests(unittest.TestCase):
         self.assertEqual(nodes["R1-Q2"]["state"], "closed")
         back = {x["id"]: x.get("via") for x in self.cli("query", "R1-Q2")}
         self.assertEqual(back["R2"], "incoming:picked_up")
+        self.write(3, "- R3-F1 x · closest earlier: none\n## Picked up\nnone · why: busy\npicked up R1-Q1\n")
+        self.write(4, "- R4-F1 y · closest earlier: none\n## Picked up\n- Picked up: R1-Q1, R1-Q1, R3-F1\n")
+        self.write(5, "- R5-F1 z · closest earlier: none\n## Picked up\npicked up R9-Q9\n")
+        self.write(6, "- R6-F1 w · closest earlier: none\n## Picked up\nnone・why: nothing fits\n")
+        self.cli("sync")
+        nodes = {n["id"]: n for n in json.loads(self.cache.read_text(encoding="utf8"))["nodes"]}
+        self.assertEqual(nodes["R3"]["picked_up"], "none")
+        self.assertNotIn(["picked_up", "R1-Q1"], nodes["R3"]["links"])
+        self.assertEqual(nodes["R4"]["picked_up"], ["R1-Q1"])
+        self.assertEqual(nodes["R4"]["links"].count(["picked_up", "R1-Q1"]), 1)
+        self.assertEqual((nodes["R5"]["picked_up"], nodes["R5"]["picked_up_raw"]), ("invalid", "R9-Q9"))
+        self.assertEqual(nodes["R6"]["picked_up_why"], "nothing fits")
 
     def test_foreign_cache(self):
         self.memory.mkdir()

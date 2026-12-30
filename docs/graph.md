@@ -35,7 +35,7 @@ A query reads the latest round files directly, even if the export is out of date
 
 ## What it reads
 
-- **Round files:** files whose first line after the title is `status: PASS` or `status: PARTIAL`. It reads the F, Q and C items, `closest earlier`, `related: raw:…` citations, closed and shelved questions, and `## Picked up` (`picked up R1-Q2` or `none · why: …`).
+- **Round files:** files whose first line after the title is `status: PASS` or `status: PARTIAL`. It reads the F, Q and C items, `closest earlier`, `related: raw:…` citations (kept only with the archive switch), closed and shelved questions, and `## Picked up` (`picked up R1-Q2` or `none · why: …`).
 - **Archive (switch only):** one node per document in [`sources.txt`](../skills/seed/data/sources.txt), plus tagged lines such as `[FACT]` and numbered questions. Conversations and snapshots are indexed by title only. Scripts are never run. Archive labels are their authors' claims, unchecked by this tool.
 - The graph only helps find leads. The Markdown round files stay authoritative, and every other /seed rule still holds.
 

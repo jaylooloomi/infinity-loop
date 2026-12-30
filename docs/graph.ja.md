@@ -35,7 +35,7 @@ python3 "$GRAPH" sync --archive
 
 ## 読むもの
 
-- **ラウンドファイル：** タイトルの次の行が `status: PASS` か `status: PARTIAL` のファイル。F・Q・C 項目、`closest earlier`、`related: raw:…` の引用、解決済み・保留の問い、`## Picked up`（`picked up R1-Q2` または `none · why: …`）を読みます。
+- **ラウンドファイル：** タイトルの次の行が `status: PASS` か `status: PARTIAL` のファイル。F・Q・C 項目、`closest earlier`、`related: raw:…` の引用（スイッチを入れたときだけ保持）、解決済み・保留の問い、`## Picked up`（`picked up R1-Q2` または `none · why: …`）を読みます。
 - **以前の研究（スイッチを入れたときだけ）：** [`sources.txt`](../skills/seed/data/sources.txt) の文書ごとに 1 ノード、さらに `[FACT]` などのタグ行と番号付きの問い。会話とスナップショットはタイトルだけを索引し、スクリプトは実行しません。ラベルは原著者の主張で、このツールは検証していません。
 - グラフは手がかり探しの補助です。正しいのは Markdown のラウンドファイルで、/seed のほかのルールはすべてそのままです。
 
