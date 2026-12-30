@@ -1,5 +1,3 @@
-<h1 align="center"><img src="assets/infinity-loop-en.jpg" width="100%" alt="Infinity Loop — Finite Life. Infinite Exploration."></h1>
-
 <p align="center"><b>Plant one seed. Let agents ask, answer and argue, round after round.</b></p>
 
 <p align="center">
@@ -11,6 +9,8 @@
 </p>
 
 <p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+
+<h1 align="center"><img src="assets/infinity-loop-en.jpg" width="100%" alt="Infinity Loop — Finite Life. Infinite Exploration."></h1>
 
 ---
 
