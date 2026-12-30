@@ -210,12 +210,27 @@ class InstalledTests(unittest.TestCase):
         self.assertTrue(data["archive"])
         self.assertEqual(data["rounds"][1]["cites"][0]["id"], "raw:discoveries-R06#L2")
 
+    def test_full_width_colons(self):
+        self.write(1, "- R1-Q1 a · closest earlier: none\n- R1-C1 x vs y · closest earlier: none\n"
+                      "## Values & goals\n- cares about：時間\n## Next seed\nchosen：記憶 · why：試試\n"
+                      "- candidate：死亡 · dropped because 以後\n")
+        self.write(2, "- R2-F1 b · closest earlier: none\n## Picked up\nnone · why：沒適合的\n"
+                      "## Open questions\n- all earlier open questions shelved：換方向\n")
+        self.cli("sync")
+        _, data = self.page_data()
+        r1, r2 = data["rounds"]
+        self.assertEqual((r1["values"]["cares about"], r1["next"]), ("時間", "記憶 · why：試試"))
+        self.assertEqual(r1["candidates"], ["死亡 · dropped because 以後"])
+        self.assertEqual([i["kind"] for i in r1["items"]], ["contradiction"])
+        self.assertEqual((r2["picked"], r2["picked_why"], r2["direction"]), ("none", "沒適合的", "換方向"))
+
     def test_foreign_evolution_page(self):
         self.memory.mkdir()
         page = self.memory / "evolution.html"
         page.write_text("<p>mine</p>", encoding="utf8")
         self.cli("sync", fail=True)
         self.assertEqual(page.read_text(encoding="utf8"), "<p>mine</p>")
+        self.assertFalse(self.cache.exists())
 
     def test_foreign_cache(self):
         self.memory.mkdir()

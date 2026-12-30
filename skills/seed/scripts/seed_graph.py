@@ -15,13 +15,13 @@ BUNDLE = DATA / "archive.jsonl"
 MEMORY = Path("memory")
 CACHE = MEMORY / ".seed-graph.json"
 FORMAT = "seed-graph-v2"
-PICK = re.compile(r"(?:[-*] )?picked up\s*:?\s*(.+)", re.I)
-NONE = re.compile(r"(?:[-*] )?none\s*[·・•—–-]\s*why:\s*(.*)", re.I)
+PICK = re.compile(r"(?:[-*] )?picked up\s*[:：]?\s*(.+)", re.I)
+NONE = re.compile(r"(?:[-*] )?none\s*[·・•—–-]\s*why\s*[:：]\s*(.*)", re.I)
 ITEM = r"R[0-9]+-[FQCGVD][0-9]+"
 KINDS = {"F": "finding", "Q": "question", "C": "contradiction",
          "G": "goal", "V": "value", "D": "redefinition"}
-SHELVE_ALL = re.compile(r"(?:[-*] )?all earlier open questions shelved:\s*(.+)", re.I)
-FIELD = re.compile(r"(?:[-*] )?([^:]{1,40}):\s*(.*)")
+SHELVE_ALL = re.compile(r"(?:[-*] )?all earlier open questions shelved\s*[:：]\s*(.+)", re.I)
+FIELD = re.compile(r"(?:[-*] )?([^:：]{1,40})[:：]\s*(.*)")
 TOPICS = {
     "ring": ("kac", "標記環", "正號數", "ring"),
     "memory": ("記憶", "遺忘", "memory"),
@@ -308,38 +308,38 @@ def search(nodes, query, limit):
 EVOLUTION = MEMORY / "evolution.html"
 MARK = "<!-- seed-evolution v1 -->"
 LABELS = {
-    "en": dict(title="/seed evolution map", rounds="Rounds", seed="Seed", status="Status",
+    "en": dict(title="/seed evolution map", rounds="Rounds", status="Status",
                chosen="Chosen next", dropped="Dropped", picked="Picked up", none="none",
                why="why", direction="Direction changed", values="Values & goals",
-               items="New goals, values and redefinitions", questions="Questions",
-               opened="opened in", closed="closed by", shelved="shelved in", open="open",
+               items="New goals, values, redefinitions and contradictions", questions="Questions",
+               closed="closed by", shelved="shelved in", open="open",
                source="source", archive="Earlier research (archive)", other="Other rounds",
-               empty="No PASS or PARTIAL rounds yet.", changed="changed", same="same as before",
-               path="Path of seeds", note="Built from memory/round-*.md. Nothing here is loaded from the internet."),
-    "zh-TW": dict(title="/seed 演化圖", rounds="輪次", seed="種子", status="狀態",
+               empty="No PASS or PARTIAL rounds yet.", changed="changed",
+               path="Path of seeds", next="next", kinds=dict(goal="goal", value="value", redefinition="redefinition", contradiction="contradiction"), keys={"cares about": "cares about", "aims at": "aims at", "progress means": "progress means", "changed": "changed"}, note="Built from memory/round-*.md. Nothing here is loaded from the internet."),
+    "zh-TW": dict(title="/seed 演化圖", rounds="輪次", status="狀態",
                   chosen="選了", dropped="放棄", picked="接題", none="沒接",
                   why="原因", direction="換方向", values="價值與目標",
-                  items="新目標、新價值、重新定義", questions="問題",
-                  opened="開於", closed="結案於", shelved="擱置於", open="未結案",
+                  items="新目標、價值、重新定義與矛盾", questions="問題",
+                  closed="結案於", shelved="擱置於", open="未結案",
                   source="來源", archive="舊研究（含舊資料）", other="其他輪次",
-                  empty="還沒有 PASS 或 PARTIAL 的輪次。", changed="有變", same="同上一輪",
-                  path="種子路徑", note="由 memory/round-*.md 產生，沒有從網路載入任何東西。"),
-    "ja": dict(title="/seed 進化マップ", rounds="ラウンド", seed="種", status="ステータス",
+                  empty="還沒有 PASS 或 PARTIAL 的輪次。", changed="有變",
+                  path="種子路徑", next="下一顆", kinds=dict(goal="目標", value="價值", redefinition="重新定義", contradiction="矛盾"), keys={"cares about": "在乎", "aims at": "想往哪走", "progress means": "進展標準", "changed": "改了什麼"}, note="由 memory/round-*.md 產生，沒有從網路載入任何東西。"),
+    "ja": dict(title="/seed 進化マップ", rounds="ラウンド", status="ステータス",
                chosen="選んだ次の種", dropped="見送り", picked="引き受け", none="なし",
                why="理由", direction="方向転換", values="価値と目標",
-               items="新しい目標・価値・再定義", questions="問い",
-               opened="開始", closed="解決", shelved="保留", open="未解決",
+               items="新しい目標・価値・再定義・矛盾", questions="問い",
+               closed="解決", shelved="保留", open="未解決",
                source="出典", archive="以前の研究（アーカイブ）", other="その他のラウンド",
-               empty="PASS か PARTIAL のラウンドはまだありません。", changed="変化", same="前と同じ",
-               path="種の道のり", note="memory/round-*.md から作成。インターネットからは何も読み込みません。"),
-    "ko": dict(title="/seed 진화 지도", rounds="라운드", seed="씨앗", status="상태",
+               empty="PASS か PARTIAL のラウンドはまだありません。", changed="変化",
+               path="種の道のり", next="次", kinds=dict(goal="目標", value="価値", redefinition="再定義", contradiction="矛盾"), keys={"cares about": "大事にしていること", "aims at": "向かう先", "progress means": "進歩の基準", "changed": "変わったこと"}, note="memory/round-*.md から作成。インターネットからは何も読み込みません。"),
+    "ko": dict(title="/seed 진화 지도", rounds="라운드", status="상태",
                chosen="고른 다음 씨앗", dropped="버림", picked="맡은 질문", none="없음",
                why="이유", direction="방향 전환", values="가치와 목표",
-               items="새 목표·가치·재정의", questions="질문",
-               opened="연 곳", closed="닫은 곳", shelved="보류한 곳", open="열림",
+               items="새 목표·가치·재정의·모순", questions="질문",
+               closed="닫은 곳", shelved="보류한 곳", open="열림",
                source="출처", archive="이전 연구(아카이브)", other="기타 라운드",
-               empty="아직 PASS나 PARTIAL 라운드가 없습니다.", changed="바뀜", same="이전과 같음",
-               path="씨앗의 경로", note="memory/round-*.md에서 만들었습니다. 인터넷에서 불러오는 것은 없습니다."),
+               empty="아직 PASS나 PARTIAL 라운드가 없습니다.", changed="바뀜",
+               path="씨앗의 경로", next="다음", kinds=dict(goal="목표", value="가치", redefinition="재정의", contradiction="모순"), keys={"cares about": "중요하게 여기는 것", "aims at": "가려는 곳", "progress means": "진전 기준", "changed": "바뀐 것"}, note="memory/round-*.md에서 만들었습니다. 인터넷에서 불러오는 것은 없습니다."),
 }
 
 
@@ -382,18 +382,27 @@ def evolution(nodes, lang="en", with_archive=False):
             picked=r.get("picked_up"), picked_why=r.get("picked_up_why"), picked_raw=r.get("picked_up_raw"),
             direction=r.get("direction_changed"),
             items=[dict(id=n["id"], kind=n["kind"], text=n["text"], line=n["line"]) for n in items
-                   if n["kind"] in ("goal", "value", "redefinition")],
+                   if n["kind"] in ("goal", "value", "redefinition", "contradiction")],
             cites=cites))
     for n in project:
         if n["kind"] == "question":
             data["questions"].append(dict(id=n["id"], text=n["text"], state=n.get("state"),
-                                          by=n.get("by"), reason=n.get("reason"),
+                                          by=n.get("by"), by_text=by_id.get(n.get("by"), {}).get("text"),
+                                          reason=n.get("reason"),
                                           where=n.get("state_source"), source=n["source"], line=n["line"]))
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     return PAGE.replace("__LANG__", lang if lang in LABELS else "en").replace("__DATA__", blob)
 
 
+def check_page():
+    if EVOLUTION.is_symlink():
+        raise ValueError(f"refusing symlink: {EVOLUTION}")
+    if EVOLUTION.exists() and MARK not in EVOLUTION.read_text(encoding="utf8", errors="replace")[:200]:
+        raise ValueError("refusing to overwrite an evolution.html this tool did not write")
+
+
 def save_page(text):
+    check_page()
     if EVOLUTION.is_symlink():
         raise ValueError(f"refusing symlink: {EVOLUTION}")
     if EVOLUTION.exists() and MARK not in EVOLUTION.read_text(encoding="utf8", errors="replace")[:200]:
@@ -407,7 +416,7 @@ PAGE = "<!DOCTYPE html>\n" + MARK + """
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
-<title>/seed evolution</title>
+<title>/seed</title>
 <style>
 :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a64; --line:#d9d6cc; --card:#ffffff; --accent:#5b4bd6; --warn:#b5651d; --ok:#1f7a4d; }
 @media (prefers-color-scheme: dark) { :root { --bg:#16161a; --fg:#ecebe6; --muted:#a3a29b; --line:#34343a; --card:#1f1f25; --accent:#9d8fff; --warn:#e0a060; --ok:#5fc28f; } }
@@ -433,6 +442,8 @@ ul { margin:6px 0; padding-left:20px; } li { margin:2px 0; }
 table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-bottom:1px solid var(--line); text-align:left; padding:6px 8px; vertical-align:top; }
 .src { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; color:var(--muted); }
 .arch { border-left:3px solid var(--warn); padding-left:8px; }
+.card, td, li, dd, p { overflow-wrap:anywhere; }
+.path svg .gap { fill:var(--bg); stroke:var(--muted); stroke-dasharray:3 3; }
 </style>
 </head>
 <body>
@@ -446,6 +457,9 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; }
   function src(file, line) { return el("span", "src", " " + L.source + ": " + file + (line ? ":" + line : "")); }
   function split(s) { if (!s) return ["", ""]; var i = s.indexOf(" \u00b7 "); return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i + 3)]; }
+  function reason(s, prefix) { return String(s || "").replace(prefix, "").trim(); }
+  function key(k) { return (L.keys && L.keys[k]) || k; }
+  document.title = L.title;
   app.appendChild(el("h1", null, L.title));
   app.appendChild(el("div", "muted", L.note));
   if (!D.rounds.length) { app.appendChild(el("p", null, L.empty)); }
@@ -454,22 +468,36 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
   if (D.rounds.length) {
     app.appendChild(el("h2", null, L.path));
     var box = el("div", "path"), NS = "http://www.w3.org/2000/svg", W = 190, maxC = 0;
+    var seq = D.rounds.map(function (r) { return { n: +r.id.slice(1), r: r }; })
+      .concat(D.other.map(function (o) { return { n: o.n, o: o }; }))
+      .sort(function (a, b) { return a.n - b.n; });
     D.rounds.forEach(function (r) { maxC = Math.max(maxC, r.candidates.length); });
-    var svg = document.createElementNS(NS, "svg"), width = 40 + W * D.rounds.length, height = 110 + 46 * maxC;
+    var svg = document.createElementNS(NS, "svg"), width = 40 + W * seq.length, height = 110 + 46 * maxC;
     svg.setAttribute("width", width); svg.setAttribute("height", height); svg.setAttribute("role", "img");
     function s(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; }
-    function short(t, n) { t = String(t || ""); return t.length > n ? t.slice(0, n - 1) + "\u2026" : t; }
-    D.rounds.forEach(function (r, i) {
-      var x = 30 + i * W, y = 40;
-      if (i) s("path", { d: "M" + (x - W + 150) + " " + (y + 18) + " L" + x + " " + (y + 18), "class": "chosen" });
-      s("rect", { x: x, y: y, width: 150, height: 36, rx: 8, "class": "node" });
+    function short(t, n) {
+      t = String(t || ""); var a = Array.from(t), w = 0;
+      for (var i = 0; i < a.length; i++) { w += /[^\\x00-\\u024f]/.test(a[i]) ? 2 : 1; if (w > n) return a.slice(0, i).join("") + "\u2026"; }
+      return t;
+    }
+    function tip(node, text) { var t = document.createElementNS(NS, "title"); t.textContent = text; node.appendChild(t); return node; }
+    seq.forEach(function (it, i) {
+      var x = 30 + i * W, y = 40, r = it.r;
+      if (i) s("path", { d: "M" + (x - W + 150) + " " + (y + 18) + " L" + x + " " + (y + 18), "class": seq[i - 1].r ? "chosen" : "drop" });
+      if (!r) {
+        tip(s("rect", { x: x, y: y, width: 150, height: 36, rx: 8, "class": "gap" }), it.o.file);
+        s("text", { x: x + 8, y: y + 15 }, "R" + it.n);
+        s("text", { x: x + 8, y: y + 30, "class": "sub" }, it.o.status || "?");
+        return;
+      }
+      tip(s("rect", { x: x, y: y, width: 150, height: 36, rx: 8, "class": "node" }), r.title + " \u00b7 " + r.source);
       s("text", { x: x + 8, y: y + 15 }, r.id + (r.direction ? "  \u21bb" : ""));
       s("text", { x: x + 8, y: y + 30, "class": "sub" }, short(r.title.replace(/^#\\s*/, ""), 22));
-      if (r.next) s("text", { x: x + 8, y: y - 8, "class": "sub" }, "\u2192 " + short(split(r.next)[0], 24));
+      if (r.next) tip(s("text", { x: x + 8, y: y - 8, "class": "sub" }, "\u2192 " + short(split(r.next)[0], 26)), r.next);
       r.candidates.forEach(function (c, j) {
         var cy = y + 64 + j * 46;
         s("path", { d: "M" + (x + 20) + " " + (y + 36) + " L" + (x + 20) + " " + cy, "class": "drop" });
-        s("rect", { x: x + 30, y: cy - 14, width: 140, height: 28, rx: 6, "class": "cand" });
+        tip(s("rect", { x: x + 30, y: cy - 14, width: 140, height: 28, rx: 6, "class": "cand" }), c);
         s("text", { x: x + 38, y: cy + 4, "class": "sub" }, "\u2715 " + short(split(c)[0], 20));
       });
     });
@@ -487,7 +515,7 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
     vt.appendChild(vh);
     vkeys.forEach(function (k) {
       var tr = el("tr"), last;
-      tr.appendChild(el("th", null, k));
+      tr.appendChild(el("th", null, key(k)));
       D.rounds.forEach(function (r, i) {
         var v = r.values[k], td = el("td", null, v == null ? "" : v);
         if (k !== "changed" && i && v != null && last != null && v !== last) td.className = "chg";
@@ -517,12 +545,12 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
       keys.forEach(function (k) {
         var v = r.values[k], dd = el("dd", null, v);
         if (k !== "changed" && prev[k] !== undefined && prev[k] !== v) { dd.appendChild(el("span", "chg", "  (" + L.changed + ")")); }
-        dl.appendChild(el("dt", null, k)); dl.appendChild(dd);
+        dl.appendChild(el("dt", null, key(k))); dl.appendChild(dd);
       });
       c.appendChild(dl);
       keys.forEach(function (k) { prev[k] = r.values[k]; });
     }
-    if (r.direction) c.appendChild(el("p", null, L.direction + ": " + r.direction));
+    if (r.direction) c.appendChild(el("p", null, L.direction + " \u00b7 " + L.why + ": " + reason(r.direction, /^direction changed because\\s*/i)));
     var p = el("p");
     if (Array.isArray(r.picked)) p.textContent = L.picked + ": " + r.picked.join(", ");
     else if (r.picked === "none") p.textContent = L.picked + ": " + L.none + (r.picked_why ? " \u00b7 " + L.why + ": " + r.picked_why : "");
@@ -531,13 +559,13 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
     if (r.items.length) {
       c.appendChild(el("div", "muted", L.items));
       var ul = el("ul");
-      r.items.forEach(function (it) { var li = el("li", null, it.id + " (" + it.kind + ") " + it.text.split(" \u00b7 closest earlier")[0]); ul.appendChild(li); });
+      r.items.forEach(function (it) { var li = el("li", null, it.id + " (" + ((L.kinds && L.kinds[it.kind]) || it.kind) + ") " + it.text.split(" \u00b7 closest earlier")[0]); li.appendChild(src(r.source, it.line)); ul.appendChild(li); });
       c.appendChild(ul);
     }
     if (r.next || r.candidates.length) {
       var ul2 = el("ul");
-      if (r.next) ul2.appendChild(el("li", null, L.chosen + ": " + r.next));
-      r.candidates.forEach(function (x) { ul2.appendChild(el("li", "muted", L.dropped + ": " + x)); });
+      if (r.next) { var nx = split(r.next); ul2.appendChild(el("li", null, L.chosen + ": " + nx[0] + (nx[1] ? " \u00b7 " + L.why + ": " + reason(nx[1], /^why\\s*[:：]\\s*/i) : ""))); }
+      r.candidates.forEach(function (x) { var cx = split(x); ul2.appendChild(el("li", "muted", L.dropped + ": " + cx[0] + (cx[1] ? " \u00b7 " + L.why + ": " + reason(cx[1], /^dropped because\\s*/i) : ""))); });
       c.appendChild(ul2);
     }
     if (D.archive && r.cites.length) {
@@ -557,7 +585,7 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
     D.questions.forEach(function (q) {
       var tr = el("tr");
       tr.appendChild(el("td", null, q.id + " " + q.text.split(" \u00b7 closest earlier")[0]));
-      var st = q.state === "closed" ? L.closed + " " + q.by : q.state === "shelved" ? L.shelved + " " + (q.where || "") + (q.reason ? " \u00b7 " + q.reason : "") : L.open;
+      var st = q.state === "closed" ? L.closed + " " + q.by + (q.by_text ? " \u00b7 " + q.by_text.split(" \u00b7 closest earlier")[0] : "") : q.state === "shelved" ? L.shelved + " " + (q.where || "") + (q.reason ? " \u00b7 " + q.reason : "") : L.open;
       tr.appendChild(el("td", null, st));
       var td = el("td"); td.appendChild(src(q.source, q.line)); tr.appendChild(td);
       t.appendChild(tr);
@@ -567,7 +595,7 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
   if (D.other.length) {
     app.appendChild(el("h2", null, L.other));
     var ul3 = el("ul");
-    D.other.forEach(function (o) { var li = el("li", null, "R" + o.n + " " + (o.status || "?") + (o.next ? " \u00b7 next: " + o.next : "")); li.appendChild(src(o.file)); ul3.appendChild(li); });
+    D.other.forEach(function (o) { var li = el("li", null, "R" + o.n + " " + (o.status || "?") + (o.next ? " \u00b7 " + L.next + ": " + o.next : "")); li.appendChild(src(o.file)); ul3.appendChild(li); });
     app.appendChild(ul3);
   }
 })();
@@ -599,8 +627,10 @@ def main():
             if args.command == "query":
                 print(encode(search(nodes, args.term or input(), args.limit)))
                 return
+            page = evolution(nodes, args.lang, args.archive)
+            check_page()
             save(CACHE, encode(dict(format=FORMAT, archive=args.archive, nodes=nodes)) + "\n")
-            save_page(evolution(nodes, args.lang, args.archive))
+            save_page(page)
         print(encode(dict(nodes=len(nodes), edges=sum(len(n["links"]) for n in nodes))))
     except (OSError, ValueError, EOFError) as exc:
         parser.error(str(exc))
