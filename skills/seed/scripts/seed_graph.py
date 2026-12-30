@@ -315,7 +315,7 @@ LABELS = {
                closed="closed by", shelved="shelved in", open="open",
                source="source", archive="Earlier research (archive)", other="Other rounds",
                empty="No PASS or PARTIAL rounds yet.", changed="changed",
-               path="Path of seeds", next="next", kinds=dict(goal="goal", value="value", redefinition="redefinition", contradiction="contradiction"), keys={"cares about": "cares about", "aims at": "aims at", "progress means": "progress means", "changed": "changed"}, note="Built from memory/round-*.md. Nothing here is loaded from the internet."),
+               path="Path of seeds", stop="Stopped", stops={"rounds": "round cap reached", "budget": "budget used", "no new findings": "no new findings", "blocked": "blocked", "failed": "failed"}, next="next", kinds=dict(goal="goal", value="value", redefinition="redefinition", contradiction="contradiction"), keys={"cares about": "cares about", "aims at": "aims at", "progress means": "progress means", "changed": "changed"}, note="Built from memory/round-*.md. Nothing here is loaded from the internet."),
     "zh-TW": dict(title="/seed 演化圖", rounds="輪次", status="狀態",
                   chosen="選了", dropped="放棄", picked="接題", none="沒接",
                   why="原因", direction="換方向", values="價值與目標",
@@ -323,7 +323,7 @@ LABELS = {
                   closed="結案於", shelved="擱置於", open="未結案",
                   source="來源", archive="舊研究（含舊資料）", other="其他輪次",
                   empty="還沒有 PASS 或 PARTIAL 的輪次。", changed="有變",
-                  path="種子路徑", next="下一顆", kinds=dict(goal="目標", value="價值", redefinition="重新定義", contradiction="矛盾"), keys={"cares about": "在乎", "aims at": "想往哪走", "progress means": "進展標準", "changed": "改了什麼"}, note="由 memory/round-*.md 產生，沒有從網路載入任何東西。"),
+                  path="種子路徑", stop="停止", stops={"rounds": "達到輪數上限", "budget": "額度用完", "no new findings": "沒有新發現", "blocked": "被擋下", "failed": "失敗"}, next="下一顆", kinds=dict(goal="目標", value="價值", redefinition="重新定義", contradiction="矛盾"), keys={"cares about": "在乎", "aims at": "想往哪走", "progress means": "進展標準", "changed": "改了什麼"}, note="由 memory/round-*.md 產生，沒有從網路載入任何東西。"),
     "ja": dict(title="/seed 進化マップ", rounds="ラウンド", status="ステータス",
                chosen="選んだ次の種", dropped="見送り", picked="引き受け", none="なし",
                why="理由", direction="方向転換", values="価値と目標",
@@ -331,7 +331,7 @@ LABELS = {
                closed="解決", shelved="保留", open="未解決",
                source="出典", archive="以前の研究（アーカイブ）", other="その他のラウンド",
                empty="PASS か PARTIAL のラウンドはまだありません。", changed="変化",
-               path="種の道のり", next="次", kinds=dict(goal="目標", value="価値", redefinition="再定義", contradiction="矛盾"), keys={"cares about": "大事にしていること", "aims at": "向かう先", "progress means": "進歩の基準", "changed": "変わったこと"}, note="memory/round-*.md から作成。インターネットからは何も読み込みません。"),
+               path="種の道のり", stop="停止", stops={"rounds": "ラウンド上限に到達", "budget": "予算を使い切った", "no new findings": "新しい発見なし", "blocked": "ブロック", "failed": "失敗"}, next="次", kinds=dict(goal="目標", value="価値", redefinition="再定義", contradiction="矛盾"), keys={"cares about": "大事にしていること", "aims at": "向かう先", "progress means": "進歩の基準", "changed": "変わったこと"}, note="memory/round-*.md から作成。インターネットからは何も読み込みません。"),
     "ko": dict(title="/seed 진화 지도", rounds="라운드", status="상태",
                chosen="고른 다음 씨앗", dropped="버림", picked="맡은 질문", none="없음",
                why="이유", direction="방향 전환", values="가치와 목표",
@@ -339,7 +339,7 @@ LABELS = {
                closed="닫은 곳", shelved="보류한 곳", open="열림",
                source="출처", archive="이전 연구(아카이브)", other="기타 라운드",
                empty="아직 PASS나 PARTIAL 라운드가 없습니다.", changed="바뀜",
-               path="씨앗의 경로", next="다음", kinds=dict(goal="목표", value="가치", redefinition="재정의", contradiction="모순"), keys={"cares about": "중요하게 여기는 것", "aims at": "가려는 곳", "progress means": "진전 기준", "changed": "바뀐 것"}, note="memory/round-*.md에서 만들었습니다. 인터넷에서 불러오는 것은 없습니다."),
+               path="씨앗의 경로", stop="멈춤", stops={"rounds": "라운드 상한 도달", "budget": "예산 소진", "no new findings": "새 발견 없음", "blocked": "막힘", "failed": "실패"}, next="다음", kinds=dict(goal="목표", value="가치", redefinition="재정의", contradiction="모순"), keys={"cares about": "중요하게 여기는 것", "aims at": "가려는 곳", "progress means": "진전 기준", "changed": "바뀐 것"}, note="memory/round-*.md에서 만들었습니다. 인터넷에서 불러오는 것은 없습니다."),
 }
 
 
@@ -352,7 +352,9 @@ def headers():
             continue
         lines = list(prose(path.read_text(encoding="utf8")))
         head = {}
-        for _, line in lines[1:8]:
+        for _, line in lines[1:]:
+            if line.startswith("#"):
+                break
             field = re.fullmatch(r"(status|next|archive):\s*(.*)", line)
             if field:
                 head[field[1]] = field[2]
@@ -364,8 +366,14 @@ def evolution(nodes, lang="en", with_archive=False):
     by_id = {n["id"]: n for n in nodes}
     project = [n for n in nodes if re.fullmatch(r"R\d+(-[FQCGVD]\d+)?", n["id"])]
     rounds_ = sorted((n for n in project if n["kind"] == "round"), key=lambda n: int(n["id"][1:]))
+    heads = headers()
+    stops = {}
+    for h in heads:
+        stop = re.match(r"stop\s*[·・:：-]\s*(.+)", h.get("next", ""), re.I)
+        if stop:
+            stops[h["n"]] = stop[1].strip()
     data = dict(labels=LABELS.get(lang, LABELS["en"]), archive=with_archive, rounds=[], questions=[],
-                other=[h for h in headers() if h.get("status", "").split()[:1] not in (["PASS"], ["PARTIAL"])])
+                other=[h for h in heads if h.get("status", "").split()[:1] not in (["PASS"], ["PARTIAL"])])
     for r in rounds_:
         key = r["id"]
         items = [n for n in project if n["id"].startswith(key + "-")]
@@ -380,7 +388,7 @@ def evolution(nodes, lang="en", with_archive=False):
             id=key, title=r["text"], status=r.get("status"), source=r["source"], line=r["line"],
             values=r.get("values", {}), next=r.get("next"), candidates=r.get("candidates", []),
             picked=r.get("picked_up"), picked_why=r.get("picked_up_why"), picked_raw=r.get("picked_up_raw"),
-            direction=r.get("direction_changed"),
+            direction=r.get("direction_changed"), stop=stops.get(int(key[1:])),
             items=[dict(id=n["id"], kind=n["kind"], text=n["text"], line=n["line"]) for n in items
                    if n["kind"] in ("goal", "value", "redefinition", "contradiction")],
             cites=cites))
@@ -459,6 +467,7 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
   function split(s) { if (!s) return ["", ""]; var i = s.indexOf(" \u00b7 "); return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i + 3)]; }
   function reason(s, prefix) { return String(s || "").replace(prefix, "").trim(); }
   function key(k) { return (L.keys && L.keys[k]) || k; }
+  function stopName(x) { var k = String(x || "").toLowerCase(); return (L.stops && L.stops[k]) || x; }
   document.title = L.title;
   app.appendChild(el("h1", null, L.title));
   app.appendChild(el("div", "muted", L.note));
@@ -493,7 +502,8 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
       tip(s("rect", { x: x, y: y, width: 150, height: 36, rx: 8, "class": "node" }), r.title + " \u00b7 " + r.source);
       s("text", { x: x + 8, y: y + 15 }, r.id + (r.direction ? "  \u21bb" : ""));
       s("text", { x: x + 8, y: y + 30, "class": "sub" }, short(r.title.replace(/^#\\s*/, ""), 22));
-      if (r.next) tip(s("text", { x: x + 8, y: y - 8, "class": "sub" }, "\u2192 " + short(split(r.next)[0], 26)), r.next);
+      if (r.stop) tip(s("text", { x: x + 8, y: y - 8, "class": "sub" }, "\u25a0 " + L.stop + ": " + short(stopName(r.stop), 24)), stopName(r.stop));
+      else if (r.next) tip(s("text", { x: x + 8, y: y - 8, "class": "sub" }, "\u2192 " + short(split(r.next)[0], 26)), r.next);
       r.candidates.forEach(function (c, j) {
         var cy = y + 64 + j * 46;
         s("path", { d: "M" + (x + 20) + " " + (y + 36) + " L" + (x + 20) + " " + cy, "class": "drop" });
@@ -536,6 +546,7 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
     var tags = el("div");
     tags.appendChild(el("span", "tag" + (r.status === "PASS" ? " ok" : ""), L.status + ": " + r.status));
     if (r.direction) tags.appendChild(el("span", "tag dir", L.direction));
+    if (r.stop) tags.appendChild(el("span", "tag dir", L.stop + ": " + stopName(r.stop)));
     c.appendChild(tags);
     c.appendChild(src(r.source, r.line));
     var keys = Object.keys(r.values);
@@ -595,7 +606,7 @@ table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border-
   if (D.other.length) {
     app.appendChild(el("h2", null, L.other));
     var ul3 = el("ul");
-    D.other.forEach(function (o) { var li = el("li", null, "R" + o.n + " " + (o.status || "?") + (o.next ? " \u00b7 " + L.next + ": " + o.next : "")); li.appendChild(src(o.file)); ul3.appendChild(li); });
+    D.other.forEach(function (o) { var li = el("li", null, "R" + o.n + " " + (o.status || "?") + (o.next ? " \u00b7 " + (/^stop\\s*[\u00b7:\uff1a-]\\s*/i.test(o.next) ? L.stop + ": " + stopName(o.next.replace(/^stop\\s*[\u00b7:\uff1a-]\\s*/i, "")) : L.next + ": " + o.next) : "")); li.appendChild(src(o.file)); ul3.appendChild(li); });
     app.appendChild(ul3);
   }
 })();

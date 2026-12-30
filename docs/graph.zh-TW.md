@@ -35,7 +35,7 @@ python3 "$GRAPH" sync --archive
 
 ## 演化圖
 
-`sync` 也會寫 `memory/evolution.html`，一份不連任何外部資源的離線頁面。用 `--lang zh-TW`、`ja`、`ko` 或 `en` 選標籤語言。內容有種子路徑和被放棄的候選、`## Values & goals` 怎麼變、目標、價值和重新定義、被接、擱置和結案的題、換方向，以及每一項的來源檔。不是它寫的 `evolution.html` 不會被覆寫。
+`sync` 也會寫 `memory/evolution.html`，一份不連任何外部資源的離線頁面。用 `--lang zh-TW`、`ja`、`ko` 或 `en` 選標籤語言。內容有種子路徑和被放棄的候選、`## Values & goals` 怎麼變、目標、價值和重新定義、被接、擱置和結案的題、換方向，以及每一項的來源檔。執行為什麼停（例如達到輪數上限）會標在最後一輪。不是它寫的 `evolution.html` 不會被覆寫。
 
 ## 它讀什麼
 

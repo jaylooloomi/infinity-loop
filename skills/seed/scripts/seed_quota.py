@@ -10,7 +10,7 @@ Commands
   statusline [--chain CMD]      Claude Code statusLine command. Saves rate_limits
                                 from stdin, then prints CMD's output or a short line.
   read --source claude|codex    Print the current quota reading as JSON.
-  start --state P --budget N --source S
+  start --state P --budget N --source S [--max-rounds R]
                                 Begin a run. Telemetry mode if the quota can be
                                 read, otherwise converted mode (sub-agent minutes).
   check --state P               Decide whether the next round may start.
@@ -195,11 +195,19 @@ def to_converted(state, reason):
         state["minutes_allowed"] = state["budget"] * MINUTES_PER_PERCENT
 
 
+def rounds_cap(v):
+    n = int(str(v).strip())
+    if not 1 <= n <= 999:
+        raise argparse.ArgumentTypeError("max rounds must be 1 to 999")
+    return n
+
+
 def cmd_start(a):
     budget = max(MIN_BUDGET, min(MAX_BUDGET, float(a.budget)))
     windows, why = read(a.source)
     state = {"budget": budget, "source": a.source, "started_at": time.time(),
-             "windows": {}, "rounds": [], "minutes_used": 0.0}
+             "windows": {}, "rounds": [], "minutes_used": 0.0,
+             "max_rounds": getattr(a, "max_rounds", None)}
     state["mode"] = "telemetry" if windows else "pending"
     if windows:
         update_windows(state, windows)
@@ -211,7 +219,7 @@ def cmd_start(a):
 
 def report(state, extra=None):
     out = {"mode": state["mode"], "budget": state["budget"], "rounds": len(state["rounds"]),
-           "minutes_used": state["minutes_used"]}
+           "max_rounds": state.get("max_rounds"), "minutes_used": state["minutes_used"]}
     if state["mode"] == "telemetry":
         out["windows"] = {k: {"used_since_start": v.get("used_since_start", 0.0),
                               "left": round(100.0 - v["last"], 3)}
@@ -256,6 +264,9 @@ def cmd_check(a):
         ok = state["minutes_used"] + so_far < state["minutes_allowed"]
         extra = {"can_start": ok, "reason": "minutes left" if ok else "budget used",
                  "minutes_this_round": so_far}
+    cap = state.get("max_rounds")
+    if extra["can_start"] and cap and len(state["rounds"]) >= cap:
+        extra.update(can_start=False, reason="round cap reached")
     write_json_atomic(a.state, state)
     return report(state, extra)
 
@@ -326,6 +337,8 @@ def main(argv=None):
     s = sub.add_parser("start"); s.add_argument("--state", required=True)
     s.add_argument("--budget", required=True, type=lambda v: float(str(v).strip().rstrip("%")))
     s.add_argument("--source", required=True, choices=["claude", "codex", "none"])
+    s.add_argument("--max-rounds", type=rounds_cap, default=None,
+                   help="optional: stop after this many rounds in this invocation")
     s = sub.add_parser("check"); s.add_argument("--state", required=True)
     s.add_argument("--minutes-so-far", type=float, default=0.0,
                    help="sub-agent minutes already used in the current round")

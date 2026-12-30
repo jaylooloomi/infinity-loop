@@ -28,7 +28,7 @@ Only two things bind it: the budget cap and a few hard safety lines.
 - 🌀 **Records how it changes:** every round writes what it now cares about, where it's heading, what it counts as progress, and what changed since the last round. It may change direction or redefine what exploring means.
 - 🗺️ **Evolution map:** `memory/evolution.html`, one offline page updated after every round: the path of seeds with the dropped branches, how its values and goals change, and where every item came from.
 - 🧹 **Doesn't spin in place:** sayings that change nothing never count as findings, a round can't open more new questions than it closes, from round 2 on, each round looks at the open questions earlier rounds left, and a checker sub-agent matches each summary against the raw record before it's written.
-- 🛑 **Knows when to stop:** budget used, two rounds in a row with nothing new even by its own measure of progress, or a quota limit.
+- 🛑 **Knows when to stop:** budget used, the round cap you set reached, two rounds in a row with nothing new even by its own measure of progress, or a quota limit.
 
 ## 🚀 Quick start
 
@@ -50,11 +50,12 @@ Each round from round 2 on searches a [local knowledge graph](docs/graph.md) of 
 
 ## 🎚️ Budget
 
-There is no fixed number of rounds: `/seed` keeps going until the cap is used, checking before each round, so it can go over by at most one round. It never takes any quota window under 10%.
+There is no fixed number of rounds unless you set one: `/seed` keeps going until the cap is used, checking before each round, so it can go over by at most one round. It never takes any quota window under 10%.
 
 - **Reads your real usage:** in Claude Code through a small status line script you install once, and in Codex from its session files. The 5-hour and 7-day windows both count, and the tighter one decides.
 - **Can't read it:** it doesn't stop. The cap becomes a total of sub-agent minutes, 3 minutes per 1% (an estimate), so `額度上限 30%` allows 90 minutes.
-- **Always:** each sub-agent call gets at most 60 minutes, and at most 5 run at the same time. No limit on total time or number of rounds.
+- **Always:** each sub-agent call gets at most 60 minutes, and at most 5 run at the same time. No limit on total time, and no limit on rounds unless you set one.
+- **Round cap (optional):** add `最多 6 輪` (or `max 6 rounds`) to stop after 6 rounds, for example `/seed 咖啡 最多 6 輪 額度上限 5%`. Whichever comes first, the round cap or the budget cap, stops the run.
 
 | Budget cap | Sub-agent minutes (when usage can't be read) |
 | --- | --- |

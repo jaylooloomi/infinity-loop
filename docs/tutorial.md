@@ -66,7 +66,7 @@ The budget is the last word, if it is a percentage, together with its label (`�
 
 The budget cap is the share of your quota window that this run may use, from 5% to 90%. Anything above 90% is treated as 90%, because the last 10% of each window is always left unused. The cap is checked before each round, so a run can end over it by at most one round.
 
-**When the agent can read your quota (telemetry mode):** there is no fixed number of rounds. The helper script notes your usage at the start, and before each round compares how much this run has used with your cap. Both the 5-hour and the 7-day window count, and the tighter one decides. While the cap isn't used up, another round starts. A round never starts if it would take any window under 10%. When the cap is used, the run stops with reason `budget`.
+**When the agent can read your quota (telemetry mode):** there is no fixed number of rounds unless you set one. The helper script notes your usage at the start, and before each round compares how much this run has used with your cap. Both the 5-hour and the 7-day window count, and the tighter one decides. While the cap isn't used up, another round starts. A round never starts if it would take any window under 10%. When the cap is used, the run stops with reason `budget`.
 
 **When it can't (converted mode):** the run does not stop. The cap becomes a total of sub-agent minutes, 3 minutes per 1% of budget. This is an estimate: it assumes one sub-agent working nonstop uses about a whole 5-hour window, which is cautious on larger plans. The script switches to this mode by itself if a reading fails, is more than 15 minutes old, or stops moving.
 
@@ -80,7 +80,17 @@ The budget cap is the share of your quota window that this run may use, from 5% 
 
 So `額度上限 30%` in converted mode allows 90 sub-agent minutes in total. In this mode the 10% floor is estimated, not measured. In either mode, if the platform reports a usage limit, the run stops as `BLOCKED`.
 
-Whatever the cap, each sub-agent call gets at most 60 minutes, and at most 5 sub-agents run at the same time. The agent checks the budget again before starting each new batch. A sub-agent that runs past 60 minutes counts as a failed call and is retried once. There is no limit on total time or on the number of rounds or sub-agents.
+Whatever the cap, each sub-agent call gets at most 60 minutes, and at most 5 sub-agents run at the same time. The agent checks the budget again before starting each new batch. A sub-agent that runs past 60 minutes counts as a failed call and is retried once. There is no limit on total time or on the number of sub-agents, and no round limit unless you set one (below).
+
+### Round cap (optional)
+
+There is no round cap unless you add one. `最多 6 輪` (or `max 6 rounds`, or `rounds=6`) stops the run after 6 rounds, which is handy for a short experiment. It works with or without a budget cap; without one, the default 20% still applies, and whichever comes first stops the run:
+
+```
+/seed 咖啡 最多 6 輪 額度上限 5%
+```
+
+The cap counts only the rounds of this run. Resuming at round 7 with `最多 3 輪` runs rounds 7 to 9.
 
 ### Earlier research is off by default
 
@@ -110,6 +120,7 @@ Each round is one file. Most of it is free-form, but the header, `## Findings`, 
 
 status: PASS
 budget: cap 30% · mode converted · sub-agent minutes 45 of 90
+rounds: 2 of 6 this run
 roles: sub-agents
 archive: off
 time: 2026-12-30 22:40 to 23:05
@@ -186,9 +197,10 @@ Before each new round, and right away when a round ends FAILED or BLOCKED, it ch
 - `blocked`: a quota limit or a permission stopped a round;
 - `failed`: a round ended FAILED;
 - `budget`: the cap is used, the next round would cross the 10% floor, or, in converted mode, the sub-agent minutes are used;
+- `rounds`: the round cap you set is reached;
 - `no new findings`: two rounds in a row in this run ended PARTIAL, and they made no progress by the agent's own `progress means` line, written before those rounds, either.
 
-If more than one holds, it writes the first one in this list. Its own measure can keep it going past two PARTIAL rounds, but never past the budget, the 10% floor or a quota limit. Then it sends you a short summary: rounds run, their statuses, the findings that moved most, and how to continue.
+If more than one holds, it writes the first one in this list. Its own measure can keep it going past two PARTIAL rounds, but never past the budget, the 10% floor, a round cap you set or a quota limit. Then it sends you a short summary: rounds run, their statuses, the findings that moved most, and how to continue.
 
 ## 9. Hard lines
 
