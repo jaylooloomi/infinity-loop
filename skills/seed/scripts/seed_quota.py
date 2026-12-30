@@ -153,6 +153,8 @@ def read(source, now=None):
         return read_claude(now)
     if source == "codex":
         return read_codex(now)
+    if source == "none":
+        return None, "no quota source in this runtime"
     return None, "unknown source"
 
 
@@ -168,7 +170,8 @@ def load(path):
             state = json.load(f)
     except (OSError, ValueError) as e:
         raise StateError(f"cannot read state file {path}: run start first ({e.__class__.__name__})")
-    if not isinstance(state, dict) or "mode" not in state:
+    need = ("mode", "budget", "source", "windows", "rounds", "minutes_used")
+    if not isinstance(state, dict) or any(k not in state for k in need):
         raise StateError(f"state file {path} is malformed: run start again")
     return state
 
@@ -321,7 +324,7 @@ def main(argv=None):
     s = sub.add_parser("statusline"); s.add_argument("--chain")
     s = sub.add_parser("read"); s.add_argument("--source", required=True, choices=["claude", "codex"])
     s = sub.add_parser("start"); s.add_argument("--state", required=True)
-    s.add_argument("--budget", required=True, type=float)
+    s.add_argument("--budget", required=True, type=lambda v: float(str(v).strip().rstrip("%")))
     s.add_argument("--source", required=True, choices=["claude", "codex", "none"])
     s = sub.add_parser("check"); s.add_argument("--state", required=True)
     s.add_argument("--minutes-so-far", type=float, default=0.0,

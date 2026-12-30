@@ -28,9 +28,9 @@ Examples:
 
 ## 2. Decide the budget mode and limits
 
-The budget cap is a share of the user's model quota window. Track it with the helper script `scripts/seed_quota.py` in this skill's folder. It uses only the Python standard library, reads the quota, and writes nothing but its state file. Below, `SCRIPT` is that script's full path (for a personal install, `~/.claude/skills/seed/scripts/seed_quota.py`), because you run it from the user's project folder, and `STATE` is `memory/.seed-budget.json` in the current project:
+The budget cap is a share of the user's model quota window. Track it with the helper script `scripts/seed_quota.py` in this skill's folder. It uses only the Python standard library, reads the quota, and writes nothing but its state file (and, when the user installs it as the status line, its own snapshot file). Below, `SCRIPT` is that script's full path (for a personal install, `~/.claude/skills/seed/scripts/seed_quota.py`), because you run it from the user's project folder, and `STATE` is `memory/.seed-budget.json` in the current project:
 
-- **Start (once, before the first round):** `python3 SCRIPT start --state STATE --budget N --source SOURCE`. `SOURCE` is `claude` when you run in Claude Code, `codex` when you run in Codex, and `none` anywhere else.
+- **Start (once, before the first round):** `python3 SCRIPT start --state STATE --budget N --source SOURCE`, where `N` is the cap as a number, such as `30`. `SOURCE` is `claude` when you run in Claude Code, `codex` when you run in Codex, and `none` anywhere else.
 - **Before each round:** `python3 SCRIPT check --state STATE`. Start the round only if its JSON says `"can_start": true`. Otherwise stop with reason `budget`. If it reports an `error`, run `start` again.
 - **After each round:** `python3 SCRIPT record --state STATE --minutes M`, where `M` is the total minutes your sub-agents ran in that round (add up the wall time of every sub-agent call).
 
