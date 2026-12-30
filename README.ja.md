@@ -1,4 +1,22 @@
-<p align="center"><b>種をひとつ植えて、エージェントに何度も問い、答え、反論させる。</b></p>
+# 🌍 World Formula
+
+### Discover the formulas behind everything.
+
+**探索世界，萃取規律，濃縮智慧。**
+
+> Millions of observations. Thousands of principles. One quest to understand how the world works.
+
+百萬種觀察，千萬條規律，只為理解世界如何運作。
+
+![World Formula 世界公式｜人類與玻璃球中的 AI 相望，書頁在星雲中匯聚成光](assets/world-formula.png)
+
+<p align="center"><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a></p>
+
+World Formula は、AI と人が多分野の経験から規則性を見つけ、検証し、再利用できる形で残すための原理集です。上の数字は目標です。
+
+[12 分野の仮説](README.md#principles) · [研究計画](research/laws/README.md) · [過去の研究](research/raw/README.md)
+
+## Seed で探索する
 
 <p align="center">
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude_Code-skill-D97757">
@@ -8,11 +26,7 @@
   <img alt="status experimental" src="https://img.shields.io/badge/status-experimental-lightgrey">
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a></p>
-
-<h1 align="center"><img src="assets/infinity-loop-ja.jpg" width="100%" alt="Infinity Loop — 限りある命、果てなき探求。"></h1>
-
-infinity-loop はエージェント用スキル `/seed` ひとつだけのリポジトリです。「探索·存在·意義」のような種と予算の上限を渡すと、あとはエージェントが自由に探索します。何を問うか、どこへ向かうか、サブエージェントをいくつ起動して何を任せるかを自分で決め、ウェブ検索もできます。各ラウンドは少なくとも 1 つの新しい問い、矛盾、目標、価値、再定義で終わり、候補の種からひとつが次の種になります。各ラウンドはプロジェクトの `memory/round-N.md` に書き出されます。
+「探索·存在·意義」のような種と予算の上限を渡すと、あとはエージェントが自由に探索します。何を問うか、どこへ向かうか、サブエージェントをいくつ起動して何を任せるかを自分で決め、ウェブ検索もできます。各ラウンドは少なくとも 1 つの新しい問い、矛盾、目標、価値、再定義で終わり、候補の種からひとつが次の種になります。各ラウンドはプロジェクトの `memory/round-N.md` に書き出されます。
 
 縛るのは 2 つだけ、予算の上限といくつかの安全上の絶対ルールです。
 
@@ -33,9 +47,9 @@ infinity-loop はエージェント用スキル `/seed` ひとつだけのリポ
 ## 🚀 クイックスタート
 
 ```bash
-git clone https://github.com/jaylooloomi/infinity-loop
+git clone https://github.com/jaylooloomi/world-formula
 mkdir -p ~/.claude/skills
-cp -r infinity-loop/skills/seed ~/.claude/skills/
+cp -r world-formula/skills/seed ~/.claude/skills/
 ```
 
 次に Claude Code で、メモを残したいプロジェクトを開いて入力します。

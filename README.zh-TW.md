@@ -1,4 +1,69 @@
-<p align="center"><b>種下一顆種子，讓 Agent 一輪又一輪地提問、回答、反駁。</b></p>
+# 🌍 World Formula
+
+### Discover the formulas behind everything.
+
+**探索世界，萃取規律，濃縮智慧。**
+
+> Millions of observations. Thousands of principles. One quest to understand how the world works.
+
+百萬種觀察，千萬條規律，只為理解世界如何運作。
+
+![World Formula 世界公式｜人類與玻璃球中的 AI 相望，書頁在星雲中匯聚成光](assets/world-formula.png)
+
+<p align="center"><a href="README.md">English</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+
+**World Formula 世界公式** 是一座正在建立的多領域原理庫。我們用 AI 探索人類累積的案例，找出反覆出現的規律，再用新案例檢驗它們。目標是讓下一位學習者能直接試用前人的方法，也知道何時該放棄它。
+
+上方的數字描繪長期願景。下表列出目前要檢驗的候選公式。
+
+[多領域索引](#principles) · [研究方向](research/laws/README.md) · [開始使用 Seed](#seed) · [歷史研究](research/raw/README.md)
+
+<a id="principles"></a>
+
+## 多領域底層原理索引
+
+一條公式可以是一句口訣、一個條件判斷、一段程式，或一個數學模型。它只要能在明確的範圍內幫人解決問題，就值得研究。
+
+**以下 12 條均為候選假設。** 指標是預定的衡量方式，應用欄是可能的用途。每一組步驟的必要性、順序與實際效益都待驗證。
+
+| ID | 領域 | 候選公式 | 可驗證指標 | 潛在應用 |
+|---|---|---|---|---|
+| P01 | 人際互動 | 問、虧、鬧、曖昧、真心、收尾 | 雙方互動意願、滿意度 | 溝通練習 |
+| P02 | 銷售 | 找需、放大價值、消疑、成交 | 成交率 | 業務訓練 |
+| P03 | 短影音 | 鉤子、懸念、推進、反轉、回報 | 完播率、分享率 | 腳本測試 |
+| P04 | 創業 | 找痛、驗痛、解痛、收費、複製 | 付費率、留存率 | 需求驗證 |
+| P05 | 學習 | 理解、提取、犯錯、修正、間隔 | 延遲測驗正確率 | 複習排程 |
+| P06 | 寫作 | 衝突、期待、阻礙、轉折、釋放 | 閱讀完成率 | 故事編輯 |
+| P07 | 遊戲設計 | 目標、挑戰、回饋、成長、循環 | 玩家留存率 | 關卡設計 |
+| P08 | 廣告 | 注意、共鳴、證據、行動 | 轉換率 | 文案測試 |
+| P09 | 程式除錯 | 重現、隔離、定位、修復、回歸 | 修復時間、成功率 | 開發工具 |
+| P10 | AI Agent | 分解、執行、驗證、修正、記憶 | 任務成功率、成本 | 工作流程設計 |
+| P11 | 科學研究 | 異常、假設、區辨、實驗、更新 | 未見資料預測準確率 | 實驗設計 |
+| P12 | 產品設計 | 需求、阻力、簡化、回饋、迭代 | 任務完成率 | 使用體驗改善 |
+
+P01 只適用於雙方樂於互動的情境。調侃與曖昧都可省略，對方不舒服或拒絕時就停止。
+
+### 怎麼知道一條公式有用？
+
+以 P05 為例，先固定教材和總練習時間，隨機分組比較「讀完再讀」和「合上書回想、對照修正、隔天再試」。一週後用未見題目測驗。即使後者表現較好，也需要逐一移除步驟，才能找出哪些操作帶來改善。
+
+我們希望每條原理都能追溯到**來源、適用條件、對照結果、失效案例與修訂紀錄**。保留無效結果，讓下一輪探索能從反例開始。
+
+## 專案架構與研究方向
+
+| 層次 | 現在可以使用的內容 |
+|---|---|
+| 探索 | [Seed](skills/seed/SKILL.md) 從一個概念出發，自主選題並把每輪發現寫入專案的 `memory/round-N.md` |
+| 記憶 | [本機知識圖譜](docs/graph.zh-TW.md) 從第二輪開始查詢既有紀錄並更新關聯 |
+| 萃取 | [認知指令集](research/cognitive-instruction-set/README.md) 與 [八個操作](research/cognitive-instruction-set/eight-operations.md) 探索如何把經驗壓縮為可重用的方法 |
+| 驗證 | [實驗紀錄](research/cognitive-instruction-set/experiment-08.md) 與 [Find the Rules 研究規劃](research/laws/README.md) 說明對照方法和待驗問題 |
+| 保存 | [INFINITY 研究檔案](research/raw/README.md) 保留原先的研究脈絡，供讀者回查 |
+
+研究從**單一場景**開始，先測方法能否幫助新手或 AI，再尋找同一領域內的例外。若相似結構出現在另一領域，先固定原公式，再以當地資料測試能否遷移。跨域相似性本身無法證明因果。
+
+<a id="seed"></a>
+
+## 用 Seed 自主探索
 
 <p align="center">
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude_Code-skill-D97757">
@@ -8,11 +73,7 @@
   <img alt="status experimental" src="https://img.shields.io/badge/status-experimental-lightgrey">
 </p>
 
-<p align="center"><a href="README.md">English</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
-
-<h1 align="center"><img src="assets/infinity-loop-zh-TW.jpg" width="100%" alt="Infinity Loop — 有限的生命，無限的探索。"></h1>
-
-infinity-loop 只有一個 Agent skill：`/seed`。你給它一顆種子，例如「探索·存在·意義」，再加一個額度上限。接下來它自由探索：問什麼、往哪走、開幾個子 Agent、每個做什麼，都由它自己決定，也可以上網搜尋。每輪結束至少交出一個新問題、矛盾、目標、價值或重新定義，再從候選種子裡挑一個當下一輪的種子，每一輪都寫進你專案裡的 `memory/round-N.md`。
+你給它一顆種子，例如「探索·存在·意義」，再加一個額度上限。接下來它自由探索：問什麼、往哪走、開幾個子 Agent、每個做什麼，都由它自己決定，也可以上網搜尋。每輪結束至少交出一個新問題、矛盾、目標、價值或重新定義，再從候選種子裡挑一個當下一輪的種子，每一輪都寫進你專案裡的 `memory/round-N.md`。
 
 只有兩件事會約束它：額度上限，以及幾條安全硬底線。
 
@@ -33,9 +94,9 @@ infinity-loop 只有一個 Agent skill：`/seed`。你給它一顆種子，例�
 ## 🚀 快速開始
 
 ```bash
-git clone https://github.com/jaylooloomi/infinity-loop
+git clone https://github.com/jaylooloomi/world-formula
 mkdir -p ~/.claude/skills
-cp -r infinity-loop/skills/seed ~/.claude/skills/
+cp -r world-formula/skills/seed ~/.claude/skills/
 ```
 
 接著在 Claude Code 裡，打開你想保存筆記的專案，輸入：

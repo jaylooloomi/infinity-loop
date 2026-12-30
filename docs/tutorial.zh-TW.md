@@ -9,16 +9,16 @@
 **Claude Code，所有專案都能用：**
 
 ```bash
-git clone https://github.com/jaylooloomi/infinity-loop
+git clone https://github.com/jaylooloomi/world-formula
 mkdir -p ~/.claude/skills
-cp -r infinity-loop/skills/seed ~/.claude/skills/
+cp -r world-formula/skills/seed ~/.claude/skills/
 ```
 
 **Claude Code，只給某一個專案用：** 改成複製到那個專案裡。
 
 ```bash
 mkdir -p .claude/skills
-cp -r /path/to/infinity-loop/skills/seed .claude/skills/
+cp -r /path/to/world-formula/skills/seed .claude/skills/
 ```
 
 重開 Claude Code 或開新的 session，打 `/` 就會看到 `seed`。

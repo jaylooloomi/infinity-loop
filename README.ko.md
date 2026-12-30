@@ -1,4 +1,22 @@
-<p align="center"><b>씨앗 하나를 심고, 에이전트가 라운드마다 묻고 답하고 반박하게 하세요.</b></p>
+# 🌍 World Formula
+
+### Discover the formulas behind everything.
+
+**探索世界，萃取規律，濃縮智慧。**
+
+> Millions of observations. Thousands of principles. One quest to understand how the world works.
+
+百萬種觀察，千萬條規律，只為理解世界如何運作。
+
+![World Formula 世界公式｜人類與玻璃球中的 AI 相望，書頁在星雲中匯聚成光](assets/world-formula.png)
+
+<p align="center"><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></p>
+
+World Formula는 사람과 AI가 여러 분야의 경험에서 규칙을 찾고 검증해 다시 활용할 수 있도록 기록하는 원리 모음입니다. 위 숫자는 장기적인 목표입니다.
+
+[12개 분야의 가설](README.md#principles) · [연구 계획](research/laws/README.md) · [이전 연구](research/raw/README.md)
+
+## Seed로 탐구하기
 
 <p align="center">
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude_Code-skill-D97757">
@@ -8,11 +26,7 @@
   <img alt="status experimental" src="https://img.shields.io/badge/status-experimental-lightgrey">
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></p>
-
-<h1 align="center"><img src="assets/infinity-loop-ko.jpg" width="100%" alt="Infinity Loop — 유한한 삶, 무한한 탐구."></h1>
-
-infinity-loop는 에이전트 스킬 `/seed` 하나만 담은 저장소입니다. "探索·存在·意義(탐색·존재·의미)" 같은 씨앗과 예산 상한을 주면, 그다음은 에이전트가 자유롭게 탐색합니다. 무엇을 물을지, 어디로 갈지, 서브 에이전트를 몇 개 띄워 무엇을 맡길지 스스로 정하고, 웹 검색도 할 수 있습니다. 라운드마다 적어도 하나의 새 질문, 모순, 목표, 가치, 재정의로 끝나고, 후보 씨앗 중 하나가 다음 씨앗이 됩니다. 모든 라운드는 프로젝트의 `memory/round-N.md`에 기록됩니다.
+"探索·存在·意義(탐색·존재·의미)" 같은 씨앗과 예산 상한을 주면, 그다음은 에이전트가 자유롭게 탐색합니다. 무엇을 물을지, 어디로 갈지, 서브 에이전트를 몇 개 띄워 무엇을 맡길지 스스로 정하고, 웹 검색도 할 수 있습니다. 라운드마다 적어도 하나의 새 질문, 모순, 목표, 가치, 재정의로 끝나고, 후보 씨앗 중 하나가 다음 씨앗이 됩니다. 모든 라운드는 프로젝트의 `memory/round-N.md`에 기록됩니다.
 
 묶어 두는 건 두 가지뿐입니다. 예산 상한과 몇 가지 안전 원칙입니다.
 
@@ -33,9 +47,9 @@ infinity-loop는 에이전트 스킬 `/seed` 하나만 담은 저장소입니다
 ## 🚀 빠른 시작
 
 ```bash
-git clone https://github.com/jaylooloomi/infinity-loop
+git clone https://github.com/jaylooloomi/world-formula
 mkdir -p ~/.claude/skills
-cp -r infinity-loop/skills/seed ~/.claude/skills/
+cp -r world-formula/skills/seed ~/.claude/skills/
 ```
 
 그다음 Claude Code에서 기록을 남길 프로젝트를 열고 입력하세요.

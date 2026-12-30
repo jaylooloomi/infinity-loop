@@ -1,4 +1,67 @@
-<p align="center"><b>Plant one seed. Let agents ask, answer and argue, round after round.</b></p>
+# 🌍 World Formula
+
+### Discover the formulas behind everything.
+
+**探索世界，萃取規律，濃縮智慧。**
+
+> Millions of observations. Thousands of principles. One quest to understand how the world works.
+
+百萬種觀察，千萬條規律，只為理解世界如何運作。
+
+![World Formula 世界公式｜人類與玻璃球中的 AI 相望，書頁在星雲中匯聚成光](assets/world-formula.png)
+
+<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+
+**World Formula 世界公式** is a library of reusable principles in progress. AI agents explore records of human experience. We look for patterns, compress them into methods people can try, and test where they fail. The numbers above express our ambition.
+
+[Principles](#principles) · [Research plan](research/laws/README.md) · [Run Seed](#seed) · [INFINITY archive](research/raw/README.md)
+
+<a id="principles"></a>
+
+## Principles across domains
+
+A formula can be a mnemonic, a conditional rule, an algorithm or a mathematical model. A method that works in one well-defined setting is worth documenting.
+
+These **12 candidates** are hypotheses. The proposed steps, their order and their benefits need testing. The final column describes what we would measure.
+
+| ID | Domain | Candidate formula | Measure |
+|---|---|---|---|
+| P01 | Social interaction | Ask → tease gently → play → flirt → speak honestly → agree on next steps | Mutual interest and satisfaction |
+| P02 | Sales | Identify a need → show value → address doubts → close | Close rate |
+| P03 | Short video | Hook → suspense → progression → twist → payoff | Completions and shares |
+| P04 | Startups | Find a pain point → validate → solve → charge → repeat | Paid conversion and retention |
+| P05 | Learning | Understand → recall → make mistakes → correct → space practice | Delayed recall |
+| P06 | Writing | Conflict → expectation → obstacle → turn → release | Completion rate |
+| P07 | Game design | Set a goal → challenge → give feedback → grow → repeat | Player retention |
+| P08 | Advertising | Attention → relevance → evidence → action | Conversion rate |
+| P09 | Debugging | Reproduce → isolate → locate → fix → run regression tests | Time to fix and success rate |
+| P10 | AI agents | Decompose → execute → verify → revise → remember | Success rate and cost |
+| P11 | Science | Notice an anomaly → hypothesize → distinguish → test → update | Accuracy on unseen data |
+| P12 | Product design | Identify needs → locate friction → simplify → gather feedback → iterate | Task completion |
+
+P01 assumes mutual interest. Teasing and flirting are optional. Stop if the other person declines or feels uncomfortable.
+
+### How would we test a principle?
+
+For P05, randomly assign learners to reread a lesson or recall it from memory, check mistakes and try again the next day. Hold material and total study time constant. Test both groups a week later with fresh questions. If the sequence helps, remove one step at a time to find out which parts matter.
+
+For each principle we aim to record the sources, conditions, comparisons, counterexamples and revisions. A failed prediction gives the next researcher a starting point.
+
+## Architecture and research
+
+| Layer | What you can use today |
+|---|---|
+| Exploration | [Seed](skills/seed/SKILL.md) follows new questions and saves each round in `memory/round-N.md`. |
+| Memory | The [local graph](docs/graph.md) retrieves and links previous rounds from round two onward. |
+| Distillation | The [instruction set](research/cognitive-instruction-set/README.md) and [eight operations](research/cognitive-instruction-set/eight-operations.md) explore compact ways to represent methods. |
+| Evaluation | Read the [experiment notes](research/cognitive-instruction-set/experiment-08.md) and [Find the Rules roadmap](research/laws/README.md) for controls and open questions. |
+| History | The [INFINITY archive](research/raw/README.md) preserves the earlier research. |
+
+First test whether the method helps a person or an AI in one setting. Search for exceptions within that domain. Then freeze the formula and evaluate it on fresh cases in another field. Similar patterns alone cannot establish causation.
+
+<a id="seed"></a>
+
+## Seed exploration
 
 <p align="center">
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude_Code-skill-D97757">
@@ -8,11 +71,7 @@
   <img alt="status experimental" src="https://img.shields.io/badge/status-experimental-lightgrey">
 </p>
 
-<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
-
-<h1 align="center"><img src="assets/infinity-loop-en.jpg" width="100%" alt="Infinity Loop — Finite Life. Infinite Exploration."></h1>
-
-infinity-loop is one agent skill, `/seed`. You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning), and a budget cap. From there the agent explores freely: it picks the questions and the direction, decides how many sub-agents to start and what each one does, and can search the web. Each round ends with at least one new question, contradiction, goal, value or redefinition, one of its candidate seeds becomes the next seed, and every round is written to `memory/round-N.md` in your project.
+You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning), and a budget cap. From there the agent explores freely: it picks the questions and the direction, decides how many sub-agents to start and what each one does, and can search the web. Each round ends with at least one new question, contradiction, goal, value or redefinition, one of its candidate seeds becomes the next seed, and every round is written to `memory/round-N.md` in your project.
 
 Only two things bind it: the budget cap and a few hard safety lines.
 
@@ -33,9 +92,9 @@ Only two things bind it: the budget cap and a few hard safety lines.
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/jaylooloomi/infinity-loop
+git clone https://github.com/jaylooloomi/world-formula
 mkdir -p ~/.claude/skills
-cp -r infinity-loop/skills/seed ~/.claude/skills/
+cp -r world-formula/skills/seed ~/.claude/skills/
 ```
 
 Then, in Claude Code, inside the project where you want the notes kept:

@@ -9,16 +9,16 @@ This walks you from install to reading your first rounds. The skill's full rules
 **Claude Code, for all your projects:**
 
 ```bash
-git clone https://github.com/jaylooloomi/infinity-loop
+git clone https://github.com/jaylooloomi/world-formula
 mkdir -p ~/.claude/skills
-cp -r infinity-loop/skills/seed ~/.claude/skills/
+cp -r world-formula/skills/seed ~/.claude/skills/
 ```
 
 **Claude Code, for one project only:** copy the folder into that project instead.
 
 ```bash
 mkdir -p .claude/skills
-cp -r /path/to/infinity-loop/skills/seed .claude/skills/
+cp -r /path/to/world-formula/skills/seed .claude/skills/
 ```
 
 Restart Claude Code or open a new session, then type `/` and look for `seed`.
