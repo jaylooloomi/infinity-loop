@@ -44,6 +44,8 @@ Then, in Claude Code, inside the project where you want the notes kept:
 
 No seed means `探索·存在·意義`. No budget means `20%`. To let `/seed` read your real usage, install the status line script once, as the [tutorial](docs/tutorial.md) shows.
 
+Each round searches the [V2 local knowledge graph](docs/graph.md) across 157 archived documents and your saved rounds, then refreshes it locally. No additional API is needed.
+
 ## 🎚️ Budget
 
 There is no fixed number of rounds: `/seed` keeps going until the cap is used, checking before each round, so it can go over by at most one round. It never takes any quota window under 10%.

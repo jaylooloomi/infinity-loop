@@ -44,6 +44,8 @@ cp -r infinity-loop/skills/seed ~/.claude/skills/
 
 沒給種子就用「探索·存在·意義」，沒給額度就用 20%。想讓 `/seed` 讀到你真正的用量，照[教學](docs/tutorial.zh-TW.md)裝一次 status line 腳本就好。
 
+每輪會查詢並更新 [V2 本機知識圖譜](docs/graph.md)，串聯 157 份歷史資料與專案輪次，無需額外 API。
+
 ## 🎚️ 額度
 
 沒有固定輪數：`/seed` 會一直跑，直到用完上限。每輪開始前才檢查，所以最多超出一輪的用量。任何一個額度窗口都不會被用到剩不到 10%。
