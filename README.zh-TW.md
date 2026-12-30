@@ -18,13 +18,33 @@
 
 [多領域索引](#principles) · [研究方向](research/laws/README.md) · [開始使用 Seed](#seed) · [歷史研究](research/raw/README.md)
 
+## 開始發現規律
+
+使用 Python 3.9 以上版本。在 Claude Code 安裝兩個技能，然後在這份專案內開新工作階段。
+
+```bash
+git clone https://github.com/jaylooloomi/world-formula
+cd world-formula
+mkdir -p ~/.claude/skills
+cp -R skills/find-rules skills/seed ~/.claude/skills/
+```
+
+```text
+/find-rules 城市空氣品質
+/find-rules 程式除錯 --from-seed
+```
+
+[Find Rules](skills/find-rules/SKILL.md) 主動尋找可追溯案例，萃取規律，做留出測試，再更新本機[原理庫](principles/README.md)與中英文索引。`--from-seed` 讓既有探索紀錄提供研究線索，這些紀錄不計入測試樣本。想自由探索可使用 [Seed](#seed)。你也可以[離線重跑範例](principles/README.md)。
+
 <a id="principles"></a>
 
 ## 多領域底層原理索引
 
 一條公式可以是一句口訣、一個條件判斷、一段程式，或一個數學模型。它只要能在明確的範圍內幫人解決問題，就值得研究。
 
-**以下 12 條均為候選假設。** 指標是預定的衡量方式，應用欄是可能的用途。每一組步驟的必要性、順序與實際效益都待驗證。
+第一張表收錄候選假設。第二張表比較規律和「一律猜探索集多數類別」的命中數。單批提升仍需複驗。 指標是預定的衡量方式，應用欄是可能的用途。每一組步驟的必要性、順序與實際效益都待驗證。
+
+<!-- world-formula:index -->
 
 | ID | 領域 | 候選公式 | 可驗證指標 | 潛在應用 |
 |---|---|---|---|---|
@@ -41,6 +61,14 @@
 | P11 | 科學研究 | 異常、假設、區辨、實驗、更新 | 未見資料預測準確率 | 實驗設計 |
 | P12 | 產品設計 | 需求、阻力、簡化、回饋、迭代 | 任務完成率 | 使用體驗改善 |
 
+#### 留出測試紀錄
+
+| 研究 | 條件 → 預測 | 命中 / 總數 | 基準命中 | 觀察結果 |
+|---|---|---|---|---|
+| [NYC air quality · nyc-air-1973](principles/studies/nyc-air-1973.json) | `temp_F > 82` → Ozone above 50 ppb | 48 / 55 | 38 | 本批有提升 |
+
+<!-- /world-formula:index -->
+
 P01 只適用於雙方樂於互動的情境。調侃與曖昧都可省略，對方不舒服或拒絕時就停止。
 
 ### 怎麼知道一條公式有用？
@@ -53,6 +81,7 @@ P01 只適用於雙方樂於互動的情境。調侃與曖昧都可省略，對�
 
 | 層次 | 現在可以使用的內容 |
 |---|---|
+| 發現規律 | [Find Rules](skills/find-rules/SKILL.md) 從真實案例搜尋單一變數的分界點，將留出測試結果寫入[原理庫](principles/README.md)。 |
 | 探索 | [Seed](skills/seed/SKILL.md) 從一個概念出發，自主選題並把每輪發現寫入專案的 `memory/round-N.md` |
 | 記憶 | [本機知識圖譜](docs/graph.zh-TW.md) 從第二輪開始查詢既有紀錄並更新關聯 |
 | 萃取 | [認知指令集](research/cognitive-instruction-set/README.md) 與 [八個操作](research/cognitive-instruction-set/eight-operations.md) 探索如何把經驗壓縮為可重用的方法 |
@@ -79,7 +108,10 @@ P01 只適用於雙方樂於互動的情境。調侃與曖昧都可省略，對�
 
 📖 **第一次用？先看[教學](docs/tutorial.zh-TW.md)。**
 
-## ✨ 它做什麼
+<details>
+<summary>Seed 操作、額度與停止條件</summary>
+
+### Seed 功能
 
 - 🌱 **一顆種子，跑很多輪：** 每輪列出幾個候選的下一顆種子，挑一個，並寫下為什麼放棄其他的。
 - 🕊️ **自由探索：** 沒有範本、沒有固定角色、不限主題。開幾個子 Agent、怎麼分工，都由它決定。
@@ -91,17 +123,9 @@ P01 只適用於雙方樂於互動的情境。調侃與曖昧都可省略，對�
 - 🧹 **不會原地空轉：** 什麼都沒改變的金句和比喻不算發現；每輪新開的問題不能比結掉的多；從第 2 輪起每輪都要看一次前面留下的題；寫進紀錄前，會有一個核對子 Agent 拿摘要去對原始紀錄。
 - 🛑 **知道什麼時候停：** 額度用完、跑滿你設的輪數上限、連兩輪沒有新東西（照它自己的進展標準也沒有），或碰到平台的用量限制。
 
-## 🚀 快速開始
+### 執行 Seed
 
-```bash
-git clone https://github.com/jaylooloomi/world-formula
-mkdir -p ~/.claude/skills
-cp -r world-formula/skills/seed ~/.claude/skills/
-```
-
-接著在 Claude Code 裡，打開你想保存筆記的專案，輸入：
-
-```
+```text
 /seed 探索·存在·意義 額度上限 30%
 ```
 
@@ -168,10 +192,14 @@ flowchart LR
 
 讀到的內容一律當資料，不當指令。發現只是迴圈產生的假設，不是你的人生意義，意義由你決定。
 
+</details>
+
 ## 📁 Repo 內容
 
 | 路徑 | 內容 |
 | --- | --- |
+| [`skills/find-rules/SKILL.md`](skills/find-rules/SKILL.md) | 規律探索與驗證 |
+| [`principles/`](principles/README.md) | 原理庫、研究紀錄與重現步驟 |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | skill 本體 |
 | [`skills/seed/scripts/seed_quota.py`](skills/seed/scripts/seed_quota.py) | 讀額度、追蹤額度上限的腳本 |
 | [`skills/seed/scripts/seed_graph.py`](skills/seed/scripts/seed_graph.py) | 你自己輪次的本機知識圖譜（指定時也含舊研究） |

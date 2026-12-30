@@ -14,7 +14,9 @@
 
 World Formula는 사람과 AI가 여러 분야의 경험에서 규칙을 찾고 검증해 다시 활용할 수 있도록 기록하는 원리 모음입니다. 위 숫자는 장기적인 목표입니다.
 
-[12개 분야의 가설](README.md#principles) · [연구 계획](research/laws/README.md) · [이전 연구](research/raw/README.md)
+[분야별 가설](README.md#principles) · [연구 계획](research/laws/README.md) · [이전 연구](research/raw/README.md)
+
+저장소에서 `/find-rules 도시 대기질`을 실행해 [규칙을 탐색하고 검증](skills/find-rules/SKILL.md)합니다. 기존 Seed 기록을 단서로 쓰려면 `--from-seed`를 추가합니다.
 
 ## Seed로 탐구하기
 
@@ -49,7 +51,7 @@ World Formula는 사람과 AI가 여러 분야의 경험에서 규칙을 찾고 
 ```bash
 git clone https://github.com/jaylooloomi/world-formula
 mkdir -p ~/.claude/skills
-cp -r world-formula/skills/seed ~/.claude/skills/
+cp -r world-formula/skills/find-rules world-formula/skills/seed ~/.claude/skills/
 ```
 
 그다음 Claude Code에서 기록을 남길 프로젝트를 열고 입력하세요.

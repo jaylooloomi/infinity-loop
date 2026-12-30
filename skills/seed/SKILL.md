@@ -202,3 +202,7 @@ Before each new round, and at once whenever a round ends FAILED or BLOCKED, stop
 5. `no new findings`: two rounds in a row in this invocation ended PARTIAL, and neither made progress by the `progress means` line in the round file just before the first of them. Judge by that earlier line, never by one written afterwards. If by that measure they did make progress, say so in the second one's `## Check` and go on. If there is no earlier measure, two PARTIAL rounds stop the run. Whatever your own measure says, the other stops still end the run, including the budget cap, the 10% floor and any round cap.
 
 Then reply to the user with a short summary: rounds run, statuses, the findings that moved the most, what changed in `## Values & goals`, that the evolution map is at `memory/evolution.html`, and how to continue (`/seed` again in the same project).
+
+## Optional follow-up in World Formula
+
+If a round suggests a measurable regularity, include a falsifiable question and a public source lead in its normal findings. In the final summary suggest `/find-rules <domain> --from-seed` when the companion skill is installed. That separate invocation queries the local graph for leads and tests independent records. Never run a library write from a Seed round. All existing budget, archive and memory restrictions still apply.

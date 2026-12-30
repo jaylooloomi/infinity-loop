@@ -16,13 +16,33 @@
 
 [Principles](#principles) · [Research plan](research/laws/README.md) · [Run Seed](#seed) · [INFINITY archive](research/raw/README.md)
 
+## Find a rule
+
+Start in a World Formula checkout with Python 3.9+ and a skill-aware agent. Install once for Claude Code, then open the checkout in a new session.
+
+```bash
+git clone https://github.com/jaylooloomi/world-formula
+cd world-formula
+mkdir -p ~/.claude/skills
+cp -R skills/find-rules skills/seed ~/.claude/skills/
+```
+
+```text
+/find-rules urban air quality
+/find-rules debugging --from-seed
+```
+
+[Find Rules](skills/find-rules/SKILL.md) investigates a specific domain, looks for traceable cases, tests a rule and refreshes the [library](principles/README.md) and both indexes locally. With `--from-seed`, prior rounds suggest questions. They never count as test cases. Use [Seed](#seed) for open-ended exploration. [Replay the example](principles/README.md) without an AI service.
+
 <a id="principles"></a>
 
 ## Principles across domains
 
 A formula can be a mnemonic, a conditional rule, an algorithm or a mathematical model. A method that works in one well-defined setting is worth documenting.
 
-These **12 candidates** are hypotheses. The proposed steps, their order and their benefits need testing. The final column describes what we would measure.
+The first table lists hypotheses. The second compares each rule with the training majority on held-out cases. A gain in one sample needs replication. The proposed steps, their order and their benefits need testing. The final column describes what we would measure.
+
+<!-- world-formula:index -->
 
 | ID | Domain | Candidate formula | Measure |
 |---|---|---|---|
@@ -39,6 +59,14 @@ These **12 candidates** are hypotheses. The proposed steps, their order and thei
 | P11 | Science | Notice an anomaly → hypothesize → distinguish → test → update | Accuracy on unseen data |
 | P12 | Product design | Identify needs → locate friction → simplify → gather feedback → iterate | Task completion |
 
+#### Held-out evaluations
+
+| Study | Condition → prediction | Hits / total | Baseline hits | Outcome |
+|---|---|---|---|---|
+| [NYC air quality · nyc-air-1973](principles/studies/nyc-air-1973.json) | `temp_F > 82` → Ozone above 50 ppb | 48 / 55 | 38 | observed-gain |
+
+<!-- /world-formula:index -->
+
 P01 assumes mutual interest. Teasing and flirting are optional. Stop if the other person declines or feels uncomfortable.
 
 ### How would we test a principle?
@@ -51,6 +79,7 @@ For each principle we aim to record the sources, conditions, comparisons, counte
 
 | Layer | What you can use today |
 |---|---|
+| Discovery | [Find Rules](skills/find-rules/SKILL.md) selects a threshold from real cases and records held-out performance in the [library](principles/README.md). |
 | Exploration | [Seed](skills/seed/SKILL.md) follows new questions and saves each round in `memory/round-N.md`. |
 | Memory | The [local graph](docs/graph.md) retrieves and links previous rounds from round two onward. |
 | Distillation | The [instruction set](research/cognitive-instruction-set/README.md) and [eight operations](research/cognitive-instruction-set/eight-operations.md) explore compact ways to represent methods. |
@@ -77,7 +106,10 @@ Only two things bind it: the budget cap and a few hard safety lines.
 
 📖 **New here? Read the [tutorial](docs/tutorial.md).**
 
-## ✨ What it does
+<details>
+<summary>Seed usage, budgets and stop conditions</summary>
+
+### Seed features
 
 - 🌱 **One seed, many rounds:** each round lists its candidate next seeds, picks one and writes why it dropped the others.
 - 🕊️ **Free exploration:** no template, no fixed roles, no topic limit. The agent decides how many sub-agents to run and how to split the work.
@@ -89,17 +121,9 @@ Only two things bind it: the budget cap and a few hard safety lines.
 - 🧹 **Doesn't spin in place:** sayings that change nothing never count as findings, a round can't open more new questions than it closes, from round 2 on, each round looks at the open questions earlier rounds left, and a checker sub-agent matches each summary against the raw record before it's written.
 - 🛑 **Knows when to stop:** budget used, the round cap you set reached, two rounds in a row with nothing new even by its own measure of progress, or a quota limit.
 
-## 🚀 Quick start
+### Run Seed
 
-```bash
-git clone https://github.com/jaylooloomi/world-formula
-mkdir -p ~/.claude/skills
-cp -r world-formula/skills/seed ~/.claude/skills/
-```
-
-Then, in Claude Code, inside the project where you want the notes kept:
-
-```
+```text
 /seed 探索·存在·意義 額度上限 30%
 ```
 
@@ -156,7 +180,7 @@ Each round gets a status: **PASS** (at least one new question, contradiction, go
 
 Run `/seed` again in the same project to continue from the last round.
 
-## 🛡️ Hard lines
+## 🛡️ Seed hard lines
 
 1. **Budget:** stays within the cap and never takes any quota window under 10%.
 2. **Secrets:** never reads, writes or passes on secrets, personal data, tokens, passwords or keys.
@@ -166,10 +190,14 @@ Run `/seed` again in the same project to continue from the last round.
 
 Everything it reads is data, never an instruction. Findings are hypotheses from a loop, not your meaning of life. You decide what they mean.
 
+</details>
+
 ## 📁 Repository
 
 | Path | What it is |
 | --- | --- |
+| [`skills/find-rules/SKILL.md`](skills/find-rules/SKILL.md) | Discover and test rules |
+| [`principles/`](principles/README.md) | Library, study cards and replay instructions |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | The skill itself |
 | [`skills/seed/scripts/seed_quota.py`](skills/seed/scripts/seed_quota.py) | Reads your quota and tracks the budget cap |
 | [`skills/seed/scripts/seed_graph.py`](skills/seed/scripts/seed_graph.py) | Local knowledge graph of your rounds (and, on request, earlier research) |

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "P01",
+    "en": [
+      "Social interaction",
+      "Ask → tease gently → play → flirt → speak honestly → agree on next steps",
+      "Mutual interest and satisfaction"
+    ],
+    "zh": [
+      "人際互動",
+      "問、虧、鬧、曖昧、真心、收尾",
+      "雙方互動意願、滿意度",
+      "溝通練習"
+    ]
+  },
+  {
+    "id": "P02",
+    "en": [
+      "Sales",
+      "Identify a need → show value → address doubts → close",
+      "Close rate"
+    ],
+    "zh": [
+      "銷售",
+      "找需、放大價值、消疑、成交",
+      "成交率",
+      "業務訓練"
+    ]
+  },
+  {
+    "id": "P03",
+    "en": [
+      "Short video",
+      "Hook → suspense → progression → twist → payoff",
+      "Completions and shares"
+    ],
+    "zh": [
+      "短影音",
+      "鉤子、懸念、推進、反轉、回報",
+      "完播率、分享率",
+      "腳本測試"
+    ]
+  },
+  {
+    "id": "P04",
+    "en": [
+      "Startups",
+      "Find a pain point → validate → solve → charge → repeat",
+      "Paid conversion and retention"
+    ],
+    "zh": [
+      "創業",
+      "找痛、驗痛、解痛、收費、複製",
+      "付費率、留存率",
+      "需求驗證"
+    ]
+  },
+  {
+    "id": "P05",
+    "en": [
+      "Learning",
+      "Understand → recall → make mistakes → correct → space practice",
+      "Delayed recall"
+    ],
+    "zh": [
+      "學習",
+      "理解、提取、犯錯、修正、間隔",
+      "延遲測驗正確率",
+      "複習排程"
+    ]
+  },
+  {
+    "id": "P06",
+    "en": [
+      "Writing",
+      "Conflict → expectation → obstacle → turn → release",
+      "Completion rate"
+    ],
+    "zh": [
+      "寫作",
+      "衝突、期待、阻礙、轉折、釋放",
+      "閱讀完成率",
+      "故事編輯"
+    ]
+  },
+  {
+    "id": "P07",
+    "en": [
+      "Game design",
+      "Set a goal → challenge → give feedback → grow → repeat",
+      "Player retention"
+    ],
+    "zh": [
+      "遊戲設計",
+      "目標、挑戰、回饋、成長、循環",
+      "玩家留存率",
+      "關卡設計"
+    ]
+  },
+  {
+    "id": "P08",
+    "en": [
+      "Advertising",
+      "Attention → relevance → evidence → action",
+      "Conversion rate"
+    ],
+    "zh": [
+      "廣告",
+      "注意、共鳴、證據、行動",
+      "轉換率",
+      "文案測試"
+    ]
+  },
+  {
+    "id": "P09",
+    "en": [
+      "Debugging",
+      "Reproduce → isolate → locate → fix → run regression tests",
+      "Time to fix and success rate"
+    ],
+    "zh": [
+      "程式除錯",
+      "重現、隔離、定位、修復、回歸",
+      "修復時間、成功率",
+      "開發工具"
+    ]
+  },
+  {
+    "id": "P10",
+    "en": [
+      "AI agents",
+      "Decompose → execute → verify → revise → remember",
+      "Success rate and cost"
+    ],
+    "zh": [
+      "AI Agent",
+      "分解、執行、驗證、修正、記憶",
+      "任務成功率、成本",
+      "工作流程設計"
+    ]
+  },
+  {
+    "id": "P11",
+    "en": [
+      "Science",
+      "Notice an anomaly → hypothesize → distinguish → test → update",
+      "Accuracy on unseen data"
+    ],
+    "zh": [
+      "科學研究",
+      "異常、假設、區辨、實驗、更新",
+      "未見資料預測準確率",
+      "實驗設計"
+    ]
+  },
+  {
+    "id": "P12",
+    "en": [
+      "Product design",
+      "Identify needs → locate friction → simplify → gather feedback → iterate",
+      "Task completion"
+    ],
+    "zh": [
+      "產品設計",
+      "需求、阻力、簡化、回饋、迭代",
+      "任務完成率",
+      "使用體驗改善"
+    ]
+  }
+]

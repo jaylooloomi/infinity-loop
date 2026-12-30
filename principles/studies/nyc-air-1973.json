@@ -1,0 +1,51 @@
+{
+  "domain": "NYC air quality",
+  "target": "Ozone above 50 ppb",
+  "scope": "New York, May–September 1973. Same-day association only.",
+  "limits": "Missing ozone days excluded. Months differ, days are correlated. No causal or advance forecast claim.",
+  "method": "R airquality. May–July for discovery, August–September held out. Compare wind and temperature. 50 ppb is an exploratory cutoff, not a health standard.",
+  "sources": {
+    "ny": "https://github.com/vincentarelbundock/Rdatasets/blob/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/airquality.csv"
+  },
+  "data_sha256": "e1e33e40a6c1ab22af4236d639d82d191a4353943c027210a72108e43f2c948d",
+  "rule": {
+    "feature": "temp_F",
+    "op": ">",
+    "threshold": 82,
+    "hits": 55,
+    "candidates": 76,
+    "baseline": 0,
+    "n": 61,
+    "baseline_hits": 44
+  },
+  "holdout": {
+    "n": 55,
+    "hits": 48,
+    "baseline_hits": 38,
+    "wins": 14,
+    "losses": 4,
+    "examples": [
+      [
+        "ny",
+        "97"
+      ],
+      [
+        "ny",
+        "104"
+      ],
+      [
+        "ny",
+        "106"
+      ],
+      [
+        "ny",
+        "109"
+      ],
+      [
+        "ny",
+        "117"
+      ]
+    ],
+    "status": "observed-gain"
+  }
+}
