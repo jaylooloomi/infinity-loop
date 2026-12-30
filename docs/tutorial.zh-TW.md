@@ -86,15 +86,16 @@ cp -r /path/to/infinity-loop/skills/seed .claude/skills/
 
 全部由 Agent 自己決定：問什麼、從哪些角度切、開幾個子 Agent、每個做什麼、什麼時候上網查。沒有範本，也沒有固定角色。每輪唯一一定要交的，是至少一個新問題或一個矛盾，讓你看得出它有沒有在前進。
 
-另外有三條規則防它原地空轉，但不限制它想什麼：
+另外有四條規則防它原地空轉，但不限制它想什麼：
 
 - **金句不算數：** 哲學金句、比喻和名言放在 `## Sayings`，永遠不算發現。沒有任何一輪需要硬寫出「意義」。
 - **問題不能越堆越多：** 從第 2 輪開始，每輪新開的問題不能比這輪結掉或擱置的多。第 1 輪最多可以開 3 個，讓它起步。
+- **看看別人留下的題：** 從第 2 輪開始，每輪都要看一次前幾輪留下、還沒結案的題，在 `## Picked up` 寫下接了哪一題，或這輪不接的原因。連兩輪都不接，下一輪就一定要接一題。
 - **核對子 Agent：** 每個 round 檔和最後的總結寫出來之前，都會有一個核對子 Agent 拿摘要去對原始紀錄，數字、數量或定義對不上，就要先改好。
 
 ## 5. 看懂 memory/round-N.md
 
-每輪一個檔案。大部分內容格式自由，但開頭、`## Findings`、`## Open questions`、`## Check`、`## Sources` 和 `## Next seed` 一定會有：
+每輪一個檔案。大部分內容格式自由，但開頭、`## Findings`、`## Picked up`、`## Open questions`、`## Check`、`## Sources` 和 `## Next seed` 一定會有：
 
 ```markdown
 # Round 2: 意義是否需要被記住
@@ -111,6 +112,9 @@ next: 被遺忘的善行還算不算有意義
 - R2-F1 意義可能不靠被記住，而靠當下改變了誰 · closest earlier: R1-F2, differs because R1-F2 只談個人感受
 - R2-Q1 被遺忘的善行還算不算有意義？ · closest earlier: none
 - R2-C1 R2-F1 vs R1-F3: … · closest earlier: none
+
+## Picked up
+picked up R1-Q2
 
 ## Open questions
 - R1-Q2 closed by R2-F1
@@ -129,6 +133,7 @@ checker: summary matches the raw record
 快速看法：
 
 - **Findings** 放這輪的發現（`F`）、新問題（`Q`）和矛盾（`C`）。看 `closest earlier` 那段，就知道它為什麼算新的。
+- **Picked up** 寫這輪接了哪一題前面留下的題，或為什麼不接。
 - **Open questions** 把還沒答的問題一路帶下去，也寫出這輪結掉或擱置了哪些。
 - **Check** 是核對子 Agent 的結果。
 - **Sources** 列出這輪用到的每一個網頁，你可以自己去查。

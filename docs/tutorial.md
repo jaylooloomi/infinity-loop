@@ -86,15 +86,16 @@ Whatever the cap, each sub-agent call gets at most 60 minutes, and at most 5 sub
 
 The agent decides everything: what to ask, which angles to try, how many sub-agents to start, what each one does, and when to search the web. There is no template and no fixed set of roles. The only thing every round must produce is at least one new question or contradiction, so you can see whether the loop is moving.
 
-Three rules keep it from spinning in place, without limiting what it thinks about:
+Four rules keep it from spinning in place, without limiting what it thinks about:
 
 - **Sayings don't count:** aphorisms, analogies and quotable lines go under `## Sayings` and never count as findings. No round has to state a meaning.
 - **Questions can't pile up:** from round 2 on, a round can open no more new questions than it closes or shelves. Round 1 may open up to 3.
+- **Look at what others left:** from round 2 on, each round reads the open questions earlier rounds left and writes under `## Picked up` which one it takes on, or why it takes none. After two rounds in a row with none, the next round must pick one.
 - **A checker reads the record:** before each round file and the final summary are written, a checker sub-agent compares the summary with the raw notes, and any mismatched number, count or definition is fixed first.
 
 ## 5. Read memory/round-N.md
 
-Each round is one file. Most of it is free-form, but the header, `## Findings`, `## Open questions`, `## Check`, `## Sources` and `## Next seed` are always there:
+Each round is one file. Most of it is free-form, but the header, `## Findings`, `## Picked up`, `## Open questions`, `## Check`, `## Sources` and `## Next seed` are always there:
 
 ```markdown
 # Round 2: 意義是否需要被記住
@@ -111,6 +112,9 @@ next: 被遺忘的善行還算不算有意義
 - R2-F1 意義可能不靠被記住，而靠當下改變了誰 · closest earlier: R1-F2, differs because R1-F2 只談個人感受
 - R2-Q1 被遺忘的善行還算不算有意義？ · closest earlier: none
 - R2-C1 R2-F1 vs R1-F3: … · closest earlier: none
+
+## Picked up
+picked up R1-Q2
 
 ## Open questions
 - R1-Q2 closed by R2-F1
@@ -129,6 +133,7 @@ checker: summary matches the raw record
 How to read it quickly:
 
 - **Findings** holds what the round found (`F`), new questions (`Q`) and contradictions (`C`). The `closest earlier` part shows why each one counts as new.
+- **Picked up** shows which earlier question this round took on, or why it took none.
 - **Open questions** carries every unanswered question forward, and shows which ones this round closed or shelved.
 - **Check** shows the checker's result.
 - **Sources** lists every web page the round used, so you can check it.
