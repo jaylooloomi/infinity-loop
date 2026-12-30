@@ -22,6 +22,10 @@
 
 **目前狀態：** 本倉庫為 README、架構、規格及可複製 Prompt 的初版，尚無實作的排程器、跨平台 Runtime、Agent-Reach 安裝、爬取、驗收引擎或自動執行。Prompt 是供現有 Agent 使用的指令，非可執行程式。
 
+## 研究素材
+
+先前的研究成果和對話紀錄原文放在 [`research/raw/`](research/raw/README.md)，放檔前請先看裡面的規則。
+
 ## Prompt 資料庫
 
 > **已封存（2026-12-30）。** 8 份 Prompt（L01–L02、M01–M02、H01–H04）、通用模板與索引已原封不動移到 [`archive/prompts/`](archive/prompts/README.md)，保留參考，不再維護。
