@@ -1,6 +1,6 @@
 ---
 name: seed
-description: Run a self-questioning exploration loop from one seed idea. Sub-agents ask, answer and argue in separate roles, round after round, and each round is written to memory/round-N.md in the current project. Use when the user types /seed, optionally with a seed and a quota budget such as "/seed 探索·存在·意義 額度 30%".
+description: Run a self-questioning exploration loop from one seed idea. Sub-agents ask, answer and argue in separate roles, round after round, and each round is written to memory/round-N.md in the current project. Use when the user types /seed, optionally with a seed and a quota budget cap such as "/seed 探索·存在·意義 額度上限 30%".
 ---
 
 # /seed
@@ -13,7 +13,7 @@ Plant one seed. Each round, separate sub-agents ask questions, answer them and a
 /seed [seed] [budget]
 ```
 
-- **budget:** the last token of the command, if it is a percentage, together with the label just before or attached to it: `30%`, `額度 30%`, `budget 30%`, `quota=30%`. Remove the budget and its label from the text. A percentage anywhere else stays part of the seed. If there is no budget, use `20%`.
+- **budget cap:** the last token of the command, if it is a percentage, together with the label just before or attached to it. The main form is `額度上限 30%` (budget cap 30%). These labels are accepted too: `budget cap`, `額度`, `budget`, `quota=`, or a bare `30%`. Remove the budget and its label from the text. A percentage anywhere else stays part of the seed. If there is no budget, use `20%`. The budget is a cap that is checked before each round, so a run can end over it by at most one round.
 - **seed:** the rest of the text. If empty, use `探索·存在·意義` (explore · existence · meaning).
 - Clamp the budget to the range 5% to 90%. Never accept more than 90%, because the last 10% of every quota window is always left unused.
 
@@ -22,39 +22,39 @@ Examples:
 ```
 /seed
 /seed 30%
-/seed 探索·存在·意義 額度 30%
-/seed what makes work feel worth doing budget 10%
+/seed 探索·存在·意義 額度上限 30%
+/seed what makes work feel worth doing budget cap 10%
 ```
 
 ## 2. Decide the budget mode and limits
 
 The budget is a share of the user's model quota window. Decide once, before the first round of this invocation, which mode applies, and write the mode into every round file.
 
-Every mode uses this table. Pick the row for the largest budget that does not exceed the request:
+Every mode uses this table. Pick the row for the largest budget that does not exceed the request. The sub-agents column applies in every mode; the max rounds column applies only in converted mode:
 
-| Budget | Max rounds | Sub-agents per round | Max time per round |
-| --- | --- | --- | --- |
-| 5% | 1 | 3 | 15 min |
-| 10% | 2 | 3 | 20 min |
-| 20% (default) | 3 | 4 | 30 min |
-| 40% | 4 | 5 | 45 min |
-| 60% to 90% | 5 | 5 | 60 min |
+| Budget | Max rounds (converted mode) | Sub-agents per round |
+| --- | --- | --- |
+| 5% | 1 | 3 |
+| 10% | 2 | 3 |
+| 20% (default) | 4 | 4 |
+| 40% | 8 | 5 |
+| 60% to 90% | 12 | 5 |
 
 **Telemetry mode.** Use it only when the runtime gives you a reliable, current reading of the remaining quota for the window (for example a usage tool or status reading you can call again later). Then:
 
-- Use the row's sub-agents and time per round. Max rounds is 5; the quota decides when to stop before that.
-- `start_left` = remaining share of the window when the run starts.
-- `stop_at` = the higher of `start_left − budget` and `10%`.
-- Before each round, read the quota again and estimate the round's cost from the rounds already run in this invocation (for the first round, assume the budget divided by the row's max rounds). Start the round only if `left − estimate ≥ stop_at`. Otherwise stop with reason `budget`.
-- If a later reading fails, switch to converted mode for the rest of the run, record the switch, and count the rounds already run against the row's max rounds.
+- Use the row's sub-agents per round. There is no fixed round count and no total time limit: the run keeps going until the budget is used.
+- `start_left` = remaining share of the window when the run starts. `used` = `start_left − left`.
+- Before each round, read the quota again. If `used ≥ budget`, stop with reason `budget`. Otherwise the round may start, so a run can end slightly over its budget, by at most the cost of its last round. That small overrun is accepted.
+- The 10% floor is never crossed for that overrun. Estimate the next round's cost from the rounds already run in this invocation (for the first round, assume 5% of the window). Start the round only if `left − estimate ≥ 10%`. Otherwise stop with reason `budget`.
+- If a later reading fails, or the reading has not moved after two rounds, switch to converted mode for the rest of the run, record the switch, and count the rounds already run against the row's max rounds.
 
-**Converted mode.** Use it whenever you cannot read the remaining quota reliably. Do not stop because the reading is missing. Use the row's max rounds, sub-agents and time per round as hard limits. In this mode the 10% floor is approximated by the limits, not measured, and running /seed again starts fresh limits, so several runs in a row can go below the floor. Say `mode converted` in each round file.
+**Converted mode.** Use it whenever you cannot read the remaining quota reliably. Do not stop because the reading is missing. Use the row's max rounds and sub-agents per round as hard limits. In this mode the 10% floor is approximated by the limits, not measured, and running /seed again starts fresh limits, so several runs in a row can go below the floor. Say `mode converted` in each round file.
 
 **In every mode:**
 
-- Hard ceilings: 5 rounds per invocation, 5 sub-agents per round, 60 minutes per round. A budget never raises these.
+- Hard ceilings: 5 sub-agents per round and 60 minutes per sub-agent call, so no single round can overrun by much. A budget never raises these. There is no limit on a round's or a run's total time.
 - If the runtime reports a usage or rate limit at any point, stop at once: mark the current round `BLOCKED` and write reason `blocked`.
-- Check the time limit each time a sub-agent returns. If the round is over its time, finish the file with what you have, mark it `BLOCKED` and write reason `blocked`.
+- Tell each sub-agent it has at most 60 minutes. A sub-agent that runs past 60 minutes, or returns nothing usable, counts as a failed call: retry it once under the retry rules in section 4.
 
 ## 3. Resume or start
 
@@ -98,7 +98,7 @@ Status:
 - **PASS:** all checks hold and the round has at least one new finding.
 - **PARTIAL:** the file is complete but a check fails or there is no new finding.
 - **FAILED:** a role could not finish after its retry, or with no retries left, or the file is missing a required section. A FAILED round ends the run with reason `failed`.
-- **BLOCKED:** a quota limit, the time limit or a permission stopped the round before it finished. A BLOCKED round ends the run with reason `blocked`.
+- **BLOCKED:** a quota limit or a permission stopped the round before it finished. A BLOCKED round ends the run with reason `blocked`.
 
 ## 7. Write memory/round-N.md
 
@@ -110,7 +110,7 @@ Create `memory/` in the current project if needed. Write only there. Use this sh
 status: PASS | PARTIAL | FAILED | BLOCKED
 budget: requested 30% · mode telemetry | converted · left at start 72% · left now 61% (or: unknown)
 roles: sub-agents | single-agent
-limits: round N of M · K sub-agents · max 45 min per round
+limits: round N (of M in converted mode) · K sub-agents · max 60 min per sub-agent
 time: 2026-12-30 22:40 to 23:05
 next: <next seed>  (or: stop · <reason>)
 
@@ -142,11 +142,10 @@ The header lines are the checkpoint: a later /seed reads `status`, `budget` and 
 
 Before each new round, and at once whenever a round ends FAILED or BLOCKED, stop if any of these holds. Write the first one that holds, in this order, into the last file's `next` line as `stop · <reason>`:
 
-1. `blocked`: a quota limit, the time limit or a permission stopped the round;
+1. `blocked`: a quota limit or a permission stopped the round;
 2. `failed`: the round ended FAILED;
-3. `budget`: the next round would not fit the budget or the 10% floor (telemetry mode), or, in converted mode, the row's max rounds is reached;
-4. `no new findings`: two rounds in a row in this invocation had no new finding;
-5. `max rounds`: 5 rounds in this invocation.
+3. `budget`: in telemetry mode, the budget is used or the next round would cross the 10% floor; in converted mode, the row's max rounds is reached;
+4. `no new findings`: two rounds in a row in this invocation had no new finding.
 
 Then reply to the user with a short summary: rounds run, statuses, the two or three findings that moved the most, the open contradiction worth carrying, and how to continue (`/seed` again in the same project).
 
