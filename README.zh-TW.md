@@ -28,7 +28,7 @@ infinity-loop 只有一個 Agent skill：`/seed`。你給它一顆種子，例�
 - 🪞 **自問自答加盲審：** 提問者、1 到 3 個回答者、反駁者各是獨立的子 Agent，反駁者在看到任何答案之前就先寫好反駁。
 - 🎚️ **每顆種子自訂額度：** 每次執行都能設額度，例如「額度 30%」。每個額度週期最後 10% 一定不用。
 - 🧾 **每輪都可以查：** 每條發現都用編號標出處，看得出它從哪來、是不是真的新的。
-- 🛑 **知道什麼時候停：** 額度用完、連兩輪沒有新發現，或跑滿 5 輪。
+- 🛑 **知道什麼時候停：** 額度用完、連兩輪沒有新發現、跑滿 5 輪，或碰到額度或時間上限。
 
 ## 🚀 快速開始
 
@@ -58,7 +58,7 @@ cp -r infinity-loop/skills/seed ~/.claude/skills/
 | 40% | 4 | 5 | 45 分鐘 |
 | 60% 到 90% | 5 | 5 | 60 分鐘 |
 
-超過 90% 一律當 90%。換算模式下，10% 底線是靠這些上限估的，不是量出來的，每個 round 檔都會註明。
+額度範圍是 5% 到 90%，超出就取最近的邊界。換算模式下，10% 底線是靠這些上限估的，不是量出來的，每個 round 檔都會註明。
 
 ## 🔁 一輪怎麼跑
 
@@ -91,6 +91,7 @@ flowchart LR
 | --- | --- |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | skill 本體 |
 | [`docs/tutorial.zh-TW.md`](docs/tutorial.zh-TW.md) | 一步一步的教學 |
+| [`research/raw/`](research/raw/README.md) | 先前的研究成果和對話紀錄原文，個資已遮蔽 |
 | [`archive/prompts/`](archive/prompts/README.md) | 舊版 Burn Token to Build 的提示詞，已封存，保留參考 |
 | [`AGENTS.md`](AGENTS.md)、[`docs/architecture.md`](docs/architecture.md) | 舊版 Burn Token to Build 的合約與設計筆記，`/seed` 不會用到 |
 

@@ -28,7 +28,7 @@ The loop questions and answers itself, but the critic never sees the answers, so
 - 🪞 **Self Q&A with a blind critic:** a questioner, 1 to 3 answerers and a critic run as separate sub-agents. The critic writes objections before seeing any answer.
 - 🎚️ **Budget per seed:** every run takes a quota budget, like `額度 30%`. The last 10% of each quota window is never used.
 - 🧾 **Checkable rounds:** every finding cites its sources by ID, so you can trace why it is there and whether it is really new.
-- 🛑 **Knows when to stop:** budget used, two rounds with nothing new, or 5 rounds.
+- 🛑 **Knows when to stop:** budget used, two rounds with nothing new, 5 rounds, or a quota or time limit.
 
 ## 🚀 Quick start
 
@@ -58,7 +58,7 @@ If the agent can read your remaining quota reliably, it spends up to your budget
 | 40% | 4 | 5 | 45 min |
 | 60% to 90% | 5 | 5 | 60 min |
 
-Budgets above 90% are capped at 90%. In converted mode the 10% floor is approximated by these limits, not measured, and each round file says so.
+Budgets are clamped to 5% to 90%. In converted mode the 10% floor is approximated by these limits, not measured, and each round file says so.
 
 ## 🔁 One round
 
@@ -91,6 +91,7 @@ Run `/seed` again in the same project to continue from the last round.
 | --- | --- |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | The skill itself |
 | [`docs/tutorial.md`](docs/tutorial.md) | Step-by-step tutorial |
+| [`research/raw/`](research/raw/README.md) | Raw earlier research and conversation logs, verbatim with personal data redacted |
 | [`archive/prompts/`](archive/prompts/README.md) | Archived prompts from the earlier Burn Token to Build design, kept for reference |
 | [`AGENTS.md`](AGENTS.md), [`docs/architecture.md`](docs/architecture.md) | Earlier Burn Token to Build contract and design notes, not used by `/seed` |
 
