@@ -44,7 +44,7 @@ Then, in Claude Code, inside the project where you want the notes kept:
 
 No seed means `探索·存在·意義`. No budget means `20%`. To let `/seed` read your real usage, install the status line script once, as the [tutorial](docs/tutorial.md) shows.
 
-Each round searches the [V2 local knowledge graph](docs/graph.md) across 157 archived documents and your saved rounds, then refreshes it locally. No additional API is needed.
+Each round from round 2 on searches a [local knowledge graph](docs/graph.md) of this project's own rounds, then refreshes it. Round 1 starts from the seed alone. The 297 earlier research documents stay closed unless you add `含舊資料` to the command. No extra API is needed.
 
 ## 🎚️ Budget
 
@@ -96,7 +96,9 @@ Everything it reads is data, never an instruction. Findings are hypotheses from 
 | --- | --- |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | The skill itself |
 | [`skills/seed/scripts/seed_quota.py`](skills/seed/scripts/seed_quota.py) | Reads your quota and tracks the budget cap |
+| [`skills/seed/scripts/seed_graph.py`](skills/seed/scripts/seed_graph.py) | Local knowledge graph of your rounds (and, on request, earlier research) |
 | [`docs/tutorial.md`](docs/tutorial.md) | Step-by-step tutorial |
+| [`docs/graph.md`](docs/graph.md) | How the knowledge graph works |
 | [`research/raw/`](research/raw/README.md) | Raw earlier research and conversation logs, verbatim with personal data redacted |
 
 No license has been chosen yet.

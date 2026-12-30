@@ -44,7 +44,7 @@ cp -r infinity-loop/skills/seed ~/.claude/skills/
 
 沒給種子就用「探索·存在·意義」，沒給額度就用 20%。想讓 `/seed` 讀到你真正的用量，照[教學](docs/tutorial.zh-TW.md)裝一次 status line 腳本就好。
 
-每輪會查詢並更新 [V2 本機知識圖譜](docs/graph.md)，串聯 157 份歷史資料與專案輪次，無需額外 API。
+從第 2 輪起，每輪會查這個專案自己輪次的[本機知識圖譜](docs/graph.zh-TW.md)，寫完再更新。第 1 輪只從種子出發。297 份舊研究預設不開，要在口令加 `含舊資料` 才會查。不需要額外 API。
 
 ## 🎚️ 額度
 
@@ -96,7 +96,9 @@ flowchart LR
 | --- | --- |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | skill 本體 |
 | [`skills/seed/scripts/seed_quota.py`](skills/seed/scripts/seed_quota.py) | 讀額度、追蹤額度上限的腳本 |
+| [`skills/seed/scripts/seed_graph.py`](skills/seed/scripts/seed_graph.py) | 你自己輪次的本機知識圖譜（指定時也含舊研究） |
 | [`docs/tutorial.zh-TW.md`](docs/tutorial.zh-TW.md) | 一步一步的教學 |
+| [`docs/graph.zh-TW.md`](docs/graph.zh-TW.md) | 知識圖譜怎麼運作 |
 | [`research/raw/`](research/raw/README.md) | 先前的研究成果和對話紀錄原文，個資已遮蔽 |
 
 授權方式尚未決定。

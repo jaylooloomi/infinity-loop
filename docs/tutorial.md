@@ -82,6 +82,14 @@ So `額度上限 30%` in converted mode allows 90 sub-agent minutes in total. In
 
 Whatever the cap, each sub-agent call gets at most 60 minutes, and at most 5 sub-agents run at the same time. The agent checks the budget again before starting each new batch. A sub-agent that runs past 60 minutes counts as a failed call and is retried once. There is no limit on total time or on the number of rounds or sub-agents.
 
+### Earlier research is off by default
+
+Round 1 starts from the seed alone. From round 2 on, each round searches only this project's own rounds through a [local knowledge graph](graph.md). The 297 earlier research documents bundled with the skill stay closed unless you add `含舊資料` (or `with archive`) to the command, for that run only:
+
+```
+/seed 探索·存在·意義 含舊資料 額度上限 30%
+```
+
 ## 4. What happens in a round
 
 The agent decides everything: what to ask, which angles to try, how many sub-agents to start, what each one does, and when to search the web. There is no template and no fixed set of roles. The only thing every round must produce is at least one new question or contradiction, so you can see whether the loop is moving.

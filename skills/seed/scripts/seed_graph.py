@@ -1,4 +1,8 @@
-"""Offline, directed adjacency lists for /seed. Markdown remains authoritative."""
+"""Offline, directed adjacency lists for /seed. Markdown remains authoritative.
+
+By default only this project's own round files are read. The bundled archive
+of earlier research is opened only with --archive.
+"""
 import argparse
 import json
 import os
@@ -11,6 +15,8 @@ BUNDLE = DATA / "archive.jsonl"
 MEMORY = Path("memory")
 CACHE = MEMORY / ".seed-graph.json"
 FORMAT = "seed-graph-v2"
+PICK = re.compile(r"(?:- )?picked up\s+(.+)", re.I)
+NONE = re.compile(r"(?:- )?none\s*·\s*why:\s*(.*)", re.I)
 ITEM = r"R[0-9]+-[FQC][0-9]+"
 TOPICS = {
     "ring": ("kac", "標記環", "正號數", "ring"),
@@ -96,7 +102,7 @@ def archive():
                 refs.add(("mentions", "archive-question:" + q))
             refs.discard(("mentions", key))
             links.update(refs)
-            if name.startswith(("snapshot-", "conversation-")):
+            if name.startswith(("snapshot-", "conversation-", "對話-")):
                 continue
             tag = re.match(r"^(?:- )?\[([A-Z]+)\]\s*(.+)", line)
             question = re.match(r"^([HNOU]\d+[ab])\s+(.+)", line)
@@ -134,6 +140,19 @@ def rounds():
         for i, line in lines:
             if line.startswith("#"):
                 section = line
+                continue
+            if section == "## Picked up":
+                pick = PICK.fullmatch(line)
+                none = NONE.fullmatch(line)
+                if pick:
+                    for ref in re.findall(ITEM, pick[1]):
+                        if "-Q" in ref and ref in nodes and not ref.startswith(key + "-"):
+                            root["links"].append(("picked_up", ref))
+                            root.setdefault("picked_up", []).append(ref)
+                elif none:
+                    root["picked_up"] = "none"
+                    root["picked_up_why"] = none[1].strip()
+                continue
             match = re.fullmatch(r"- (" + ITEM + r")\s+(.+)", line)
             if not match:
                 continue
@@ -196,8 +215,10 @@ def save(path, text):
         Path(tmp.name).unlink(missing_ok=True)
 
 
-def graph():
-    base = [json.loads(s) for s in BUNDLE.read_text(encoding="utf8").splitlines()]
+def graph(with_archive=False):
+    base = []
+    if with_archive:
+        base = [json.loads(s) for s in BUNDLE.read_text(encoding="utf8").splitlines()]
     live = rounds()
     ids = {n["id"] for n in base}
     for n in live:
@@ -244,8 +265,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build", help="maintainer only: rebuild bundled archive from repo root")
-    commands.add_parser("sync", help="refresh this project's graph")
+    sync = commands.add_parser("sync", help="refresh this project's graph")
     query = commands.add_parser("query")
+    for sub in (sync, query):
+        sub.add_argument("--archive", action="store_true",
+                         help="also read the bundled archive of earlier research (off by default)")
     query.add_argument("term", nargs="?", help="keyword or node ID (default: stdin)")
     query.add_argument("--limit", type=int, choices=range(1, 51), default=5)
     args = parser.parse_args()
@@ -254,11 +278,11 @@ def main():
             nodes = list(archive())
             save(BUNDLE, "".join(encode(n) + "\n" for n in nodes))
         else:
-            nodes = graph()
+            nodes = graph(args.archive)
             if args.command == "query":
                 print(encode(search(nodes, args.term or input(), args.limit)))
                 return
-            save(CACHE, encode(dict(format=FORMAT, nodes=nodes)) + "\n")
+            save(CACHE, encode(dict(format=FORMAT, archive=args.archive, nodes=nodes)) + "\n")
         print(encode(dict(nodes=len(nodes), edges=sum(len(n["links"]) for n in nodes))))
     except (OSError, ValueError, EOFError) as exc:
         parser.error(str(exc))

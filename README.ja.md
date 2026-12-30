@@ -44,7 +44,7 @@ cp -r infinity-loop/skills/seed ~/.claude/skills/
 
 種を省くと「探索·存在·意義」、予算を省くと 20% になります。実際の使用量を `/seed` に読ませるには、[チュートリアル](docs/tutorial.ja.md)のとおりステータスラインのスクリプトを一度入れてください。
 
-各ラウンドで 157 件の資料と過去の記録を結ぶ [V2 ローカル知識グラフ](docs/graph.md) を検索・更新します。追加の API は不要です。
+ラウンド 2 からは、このプロジェクト自身のラウンドをまとめた[ローカル知識グラフ](docs/graph.ja.md)を検索し、書き終えたら更新します。ラウンド 1 は種だけから始まります。以前の研究 297 件は、コマンドに `含舊資料` を入れたときだけ開きます。追加の API は不要です。
 
 ## 🎚️ 予算
 
@@ -96,7 +96,9 @@ flowchart LR
 | --- | --- |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | スキル本体 |
 | [`skills/seed/scripts/seed_quota.py`](skills/seed/scripts/seed_quota.py) | クォータを読み、予算の上限を追跡するスクリプト |
+| [`skills/seed/scripts/seed_graph.py`](skills/seed/scripts/seed_graph.py) | 自分のラウンドのローカル知識グラフ（指定時は以前の研究も） |
 | [`docs/tutorial.ja.md`](docs/tutorial.ja.md) | ステップごとのチュートリアル |
+| [`docs/graph.ja.md`](docs/graph.ja.md) | ナレッジグラフのしくみ |
 | [`research/raw/`](research/raw/README.md) | 以前の研究成果と会話ログの原文（個人情報は伏せ字） |
 
 ライセンスはまだ決まっていません。

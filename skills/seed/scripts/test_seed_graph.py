@@ -20,7 +20,11 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(g.BUNDLE.read_text(encoding="utf8"),
                          "".join(g.encode(n) + "\n" for n in nodes))
         self.assertEqual(len({n["id"] for n in nodes}), len(nodes))
-        self.assertEqual(sum(n["kind"] == "document" for n in nodes), 157)
+        listed = (g.DATA / "sources.txt").read_text(encoding="utf8").splitlines()
+        raw = sorted("research/raw/" + p.name for p in Path("research/raw").iterdir()
+                     if p.name != "README.md")
+        self.assertEqual(sorted(listed), raw)
+        self.assertEqual(sum(n["kind"] == "document" for n in nodes), len(raw))
         ids = {n["id"] for n in nodes}
         for n in nodes:
             self.assertTrue(n["links"])
@@ -65,7 +69,8 @@ class InstalledTests(unittest.TestCase):
             encoding="utf8")
 
     def test_install_and_round_lifecycle(self):
-        hit = self.cli("query", "--limit", "1", stdin="Kac\n")[0]
+        self.assertEqual(self.cli("query", stdin="Kac\n"), [])
+        hit = self.cli("query", "--archive", "--limit", "1", stdin="Kac\n")[0]
         self.assertIn("Kac", hit["text"])
         self.assertFalse(self.memory.exists())
         self.write(2, """- R2-Q1 Curious · closest earlier: none
@@ -83,9 +88,9 @@ class InstalledTests(unittest.TestCase):
 - R2-Q1 closed by R10-F1
 - R2-Q2 shelved: inaccessible
 """, "PARTIAL")
-        self.cli("sync")
+        self.cli("sync", "--archive")
         first = self.cache.read_bytes()
-        self.cli("sync")
+        self.cli("sync", "--archive")
         self.assertEqual(first, self.cache.read_bytes())
         nodes = {n["id"]: n for n in json.loads(first)["nodes"]}
         self.assertEqual(nodes["R2-Q1"]["by"], "R10-F1")
@@ -93,12 +98,40 @@ class InstalledTests(unittest.TestCase):
         self.assertEqual(nodes["R10-C1"]["kind"], "contradiction")
         self.assertIn(["closest", "R2-Q1"], nodes["R10-F1"]["links"])
         self.assertNotIn("R2-F9", nodes)
-        self.assertIn("R10-F1", {x["id"] for x in self.cli("query", "raw:discoveries-R06#L2")})
+        self.assertIn("R10-F1", {x["id"] for x in self.cli("query", "--archive", "raw:discoveries-R06#L2")})
         self.write(10, "- R10-F1 Stale", "FAILED")
         self.assertEqual(self.cli("query", "R2-Q1")[0]["state"], "open")
         self.cli("sync")
         self.assertNotIn(b"R10-F1", self.cache.read_bytes())
         self.assertEqual(budget.read_text(), "{}")
+
+    def test_default_never_opens_archive(self):
+        bundle = self.script.parent.parent / "data/archive.jsonl"
+        bundle.unlink()
+        self.assertEqual(self.cli("query", "意義"), [])
+        self.cli("sync")
+        data = json.loads(self.cache.read_text(encoding="utf8"))
+        self.assertEqual((data["archive"], data["nodes"]), (False, []))
+        self.write(1, "- R1-Q1 Why anything · closest earlier: none\n")
+        self.cli("sync")
+        ids = {n["id"] for n in json.loads(self.cache.read_text(encoding="utf8"))["nodes"]}
+        self.assertEqual(ids, {"R1", "R1-Q1"})
+        self.assertEqual({x["id"] for x in self.cli("query", "anything")}, {"R1-Q1"})
+        self.cli("query", "--archive", "意義", fail=True)
+
+    def test_picked_up(self):
+        self.write(1, "- R1-Q1 One · closest earlier: none\n- R1-Q2 Two · closest earlier: none\n"
+                      "## Picked up\nnone · why: round 1\n")
+        self.write(2, "- R2-F1 Answer · closest earlier: R1-Q2\n"
+                      "## Picked up\npicked up R1-Q2\n## Open questions\n- R1-Q2 closed by R2-F1\n")
+        self.cli("sync")
+        nodes = {n["id"]: n for n in json.loads(self.cache.read_text(encoding="utf8"))["nodes"]}
+        self.assertEqual((nodes["R1"]["picked_up"], nodes["R1"]["picked_up_why"]), ("none", "round 1"))
+        self.assertEqual(nodes["R2"]["picked_up"], ["R1-Q2"])
+        self.assertIn(["picked_up", "R1-Q2"], nodes["R2"]["links"])
+        self.assertEqual(nodes["R1-Q2"]["state"], "closed")
+        back = {x["id"]: x.get("via") for x in self.cli("query", "R1-Q2")}
+        self.assertEqual(back["R2"], "incoming:picked_up")
 
     def test_foreign_cache(self):
         self.memory.mkdir()
