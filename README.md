@@ -12,8 +12,6 @@
 
 <h1 align="center"><img src="assets/infinity-loop-en.jpg" width="100%" alt="Infinity Loop — Finite Life. Infinite Exploration."></h1>
 
----
-
 infinity-loop is one agent skill, `/seed`. You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning). Separate sub-agents then question it, answer from different "parallel universe" lenses, and object to it blind. Whatever survives the objections becomes a finding, one thread becomes the next seed, and every round is written to `memory/round-N.md` in your project.
 
 The loop questions and answers itself, but the critic never sees the answers, so it cannot just agree with itself.

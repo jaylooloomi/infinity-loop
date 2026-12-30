@@ -12,8 +12,6 @@
 
 <h1 align="center"><img src="assets/infinity-loop-zh-TW.jpg" width="100%" alt="Infinity Loop — 有限的生命，無限的探索。"></h1>
 
----
-
 infinity-loop 只有一個 Agent skill：`/seed`。你給它一顆種子，例如「探索·存在·意義」。接著由不同的子 Agent 分工：一個提問，幾個從不同「平行宇宙」的視角回答，一個在看不到答案的情況下寫反駁。撐過反駁的才算發現，再挑一條當下一輪的種子，每一輪都寫進你專案裡的 `memory/round-N.md`。
 
 它是自問自答，但反駁者看不到答案，所以不會一直同意自己。
