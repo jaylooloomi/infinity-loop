@@ -92,18 +92,18 @@ Round 1 starts from the seed alone. From round 2 on, each round searches only th
 
 ## 4. What happens in a round
 
-The agent decides everything: what to ask, which angles to try, how many sub-agents to start, what each one does, and when to search the web. There is no template and no fixed set of roles. The only thing every round must produce is at least one new question or contradiction, so you can see whether the loop is moving.
+The agent decides everything: what to ask, how many sub-agents to start, what each one does, and when to search the web. It may also question the seed, change direction, set its own goals and values, and decide what exploring or progress means. Trying very different angles, or having one sub-agent push back on the others, are options it can use or ignore. Every round must produce at least one new question, contradiction, goal, value or redefinition, so you can see whether the loop is moving.
 
-Four rules keep it from spinning in place, without limiting what it thinks about:
+Four rules keep it from spinning in place, without limiting what it thinks about or what it decides matters:
 
-- **Sayings don't count:** aphorisms, analogies and quotable lines go under `## Sayings` and never count as findings. No round has to state a meaning.
-- **Questions can't pile up:** from round 2 on, a round can open no more new questions than it closes or shelves. Round 1 may open up to 3.
-- **Look at what others left:** from round 2 on, each round reads the open questions earlier rounds left and writes under `## Picked up` which one it takes on, or why it takes none. After two rounds in a row with none, the next round must pick one up, if any are open.
+- **Sayings that change nothing don't count:** aphorisms and quotable lines go under `## Sayings`. A value or goal it will act on is different, and counts as a new item (`V` or `G`). No round has to state a meaning.
+- **Questions can't pile up:** from round 2 on, a round can open no more new questions than it closes or shelves. Round 1 may open up to 3. If it decides to change direction, one line shelves all earlier open questions at once, with the reason.
+- **Look at what others left:** from round 2 on, each round reads the open questions earlier rounds left and writes under `## Picked up` which one it takes on, or why it takes none. After two rounds in a row with none, the next round must pick one up, if any are open. Round 1 and a round that changed direction don't count toward the two.
 - **A checker reads the record:** before each round file and the final summary are written, a checker sub-agent compares the summary with the raw notes, and any mismatched number, count or definition is fixed first.
 
 ## 5. Read memory/round-N.md
 
-Each round is one file. Most of it is free-form, but the header, `## Findings`, `## Picked up`, `## Open questions`, `## Check`, `## Sources` and `## Next seed` are always there:
+Each round is one file. Most of it is free-form, but the header, `## Findings`, `## Values & goals`, `## Picked up`, `## Open questions`, `## Check`, `## Sources` and `## Next seed` are always there:
 
 ```markdown
 # Round 2: 意義是否需要被記住
@@ -111,6 +111,7 @@ Each round is one file. Most of it is free-form, but the header, `## Findings`, 
 status: PASS
 budget: cap 30% · mode converted · sub-agent minutes 45 of 90
 roles: sub-agents
+archive: off
 time: 2026-12-30 22:40 to 23:05
 next: 被遺忘的善行還算不算有意義
 
@@ -119,7 +120,13 @@ next: 被遺忘的善行還算不算有意義
 ## Findings
 - R2-F1 意義可能不靠被記住，而靠當下改變了誰 · closest earlier: R1-F2, differs because R1-F2 只談個人感受
 - R2-Q1 被遺忘的善行還算不算有意義？ · closest earlier: none
-- R2-C1 R2-F1 vs R1-F3: … · closest earlier: none
+- R2-V1 比起找到答案，我更在乎問題有沒有變 · closest earlier: none
+
+## Values & goals
+- cares about: 問題本身怎麼變
+- aims at: 找出意義不靠記憶的例子
+- progress means: 一個問題被換成更好的問題
+- changed since R1: 從「意義是什麼」轉向「意義怎麼存在」 · why: R2-F1
 
 ## Picked up
 picked up R1-Q2
@@ -135,30 +142,32 @@ checker: summary matches the raw record
 - https://example.com/page-the-agent-read
 
 ## Next seed
-被遺忘的善行還算不算有意義 · why: …
+chosen: 被遺忘的善行還算不算有意義 · why: 直接考驗 R2-F1
+- candidate: 記憶和身分的關係 · dropped because 離 R2-V1 太遠
 ```
 
 How to read it quickly:
 
-- **Findings** holds what the round found (`F`), new questions (`Q`) and contradictions (`C`). The `closest earlier` part shows why each one counts as new.
+- **Findings** holds what the round found (`F`), new questions (`Q`), contradictions (`C`), goals (`G`), values (`V`) and redefinitions (`D`, with what the term meant before). The `closest earlier` part shows why each one counts as new.
+- **Values & goals** is what it cares about now, where it's heading, what it counts as progress, and what changed since the last round. Read these across rounds to see how it changes.
 - **Picked up** shows which earlier question this round took on, or why it took none.
 - **Open questions** carries every unanswered question forward, and shows which ones this round closed or shelved.
 - **Check** shows the checker's result.
 - **Sources** lists every web page the round used, so you can check it.
-- **Next seed** says what the next round will chase, and why.
+- **Next seed** shows the seed it chose, why, and the candidates it dropped.
 
 ## 6. What the status means
 
 | Status | Meaning |
 | --- | --- |
-| **PASS** | The round has at least one new item, including a new question or contradiction, its question count fits, and the checker found nothing left to fix. |
-| **PARTIAL** | The round finished, but brought no new question or contradiction, or a question-count or checker problem is still unfixed. |
+| **PASS** | The round has at least one new item, including a new question, contradiction, goal, value or redefinition, its question count and pickup fit the rules, and the checker found nothing left to fix. |
+| **PARTIAL** | The round finished, but brought none of those, or a question-count, pickup or checker problem is still unfixed. |
 | **FAILED** | The round couldn't produce its findings, even after retries. The run stops. |
 | **BLOCKED** | A quota limit or permission stopped the round. The run stops. |
 
 ## 7. Continue later
 
-Run `/seed` again in the same project. The skill reads every `memory/round-*.md`, starts from the highest round, and uses the seed under `## Next seed` in that file. (The header `next` line may say why the last run stopped.) Type a new seed to steer instead:
+Run `/seed` again in the same project. The skill reads every `memory/round-*.md`, starts from the highest round, and uses the `chosen` seed under `## Next seed` in that file. (The header `next` line may say why the last run stopped.) Type a new seed to steer instead:
 
 ```
 /seed 被遺忘的善行 額度上限 10%
@@ -173,9 +182,9 @@ Before each new round, and right away when a round ends FAILED or BLOCKED, it ch
 - `blocked`: a quota limit or a permission stopped a round;
 - `failed`: a round ended FAILED;
 - `budget`: the cap is used, the next round would cross the 10% floor, or, in converted mode, the sub-agent minutes are used;
-- `no new findings`: two rounds in a row in this run ended PARTIAL.
+- `no new findings`: two rounds in a row in this run ended PARTIAL, and they made no progress by the agent's own `progress means` line, written before those rounds, either.
 
-If more than one holds, it writes the first one in this list. Then it sends you a short summary: rounds run, their statuses, the findings that moved most, and how to continue.
+If more than one holds, it writes the first one in this list. Its own measure can keep it going past two PARTIAL rounds, but never past the budget, the 10% floor or a quota limit. Then it sends you a short summary: rounds run, their statuses, the findings that moved most, and how to continue.
 
 ## 9. Hard lines
 

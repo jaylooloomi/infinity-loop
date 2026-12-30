@@ -29,13 +29,13 @@ python3 "$GRAPH" query --archive 'raw:MEMORY#L10'   # only with the archive swit
 python3 "$GRAPH" sync --archive
 ```
 
-A query reads the latest round files directly, even if the export is out of date. It returns 5 hits by default and at most 50. An exact ID returns its links in both directions: `via` names the relation, and `incoming:` means the link points at it. `picked_up` links show which earlier question a round took on.
+A query reads the latest round files directly, even if the export is out of date. It returns 5 hits by default and at most 50. An exact ID returns its links in both directions: `via` names the relation, and `incoming:` means the link points at it. `picked_up` links show which earlier question a round took on. Topic tags are added only with the archive switch.
 
 `sync` runs after each PASS or PARTIAL round and atomically rewrites `memory/.seed-graph.json`. That file can be rebuilt and may hold your research, so don't share it publicly. It refuses to overwrite a file it doesn't recognize.
 
 ## What it reads
 
-- **Round files:** files whose first line after the title is `status: PASS` or `status: PARTIAL`. It reads the F, Q and C items, `closest earlier`, `related: raw:…` citations (kept only with the archive switch), closed and shelved questions, and `## Picked up` (`picked up R1-Q2` or `none · why: …`).
+- **Round files:** files whose first line after the title is `status: PASS` or `status: PARTIAL`. It reads the F, Q, C, G, V and D items, `## Values & goals`, the chosen and candidate seeds under `## Next seed`, a one-line change of direction, `closest earlier`, `related: raw:…` citations (kept only with the archive switch), closed and shelved questions, and `## Picked up` (`picked up R1-Q2` or `none · why: …`).
 - **Archive (switch only):** one node per document in [`sources.txt`](../skills/seed/data/sources.txt), plus tagged lines such as `[FACT]` and numbered questions. Conversations and snapshots are indexed by title only. Scripts are never run. Archive labels are their authors' claims, unchecked by this tool.
 - The graph only helps find leads. The Markdown round files stay authoritative, and every other /seed rule still holds.
 

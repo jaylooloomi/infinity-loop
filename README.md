@@ -12,7 +12,7 @@
 
 <h1 align="center"><img src="assets/infinity-loop-en.jpg" width="100%" alt="Infinity Loop — Finite Life. Infinite Exploration."></h1>
 
-infinity-loop is one agent skill, `/seed`. You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning), and a budget cap. From there the agent explores freely: it picks the questions and the direction, decides how many sub-agents to start and what each one does, and can search the web. Each round ends with at least one new question or contradiction, one thread becomes the next seed, and every round is written to `memory/round-N.md` in your project.
+infinity-loop is one agent skill, `/seed`. You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning), and a budget cap. From there the agent explores freely: it picks the questions and the direction, decides how many sub-agents to start and what each one does, and can search the web. Each round ends with at least one new question, contradiction, goal, value or redefinition, one of its candidate seeds becomes the next seed, and every round is written to `memory/round-N.md` in your project.
 
 Only two things bind it: the budget cap and a few hard safety lines.
 
@@ -20,13 +20,14 @@ Only two things bind it: the budget cap and a few hard safety lines.
 
 ## ✨ What it does
 
-- 🌱 **One seed, many rounds:** each round picks one finding, question or contradiction as the next seed.
+- 🌱 **One seed, many rounds:** each round lists its candidate next seeds, picks one and writes why it dropped the others.
 - 🕊️ **Free exploration:** no template, no fixed roles, no topic limit. The agent decides how many sub-agents to run and how to split the work.
 - 🌐 **Web search:** the agent and its sub-agents can search and read the web, read-only, and every page used is listed in the round file.
 - 🎚️ **Budget cap per seed:** like `額度上限 30%` (budget cap 30%). It is checked before each round, so a run can go over by at most one round. The last 10% of each quota window is never used.
-- 🧭 **Shows if it's moving:** every round must end with a new question or contradiction, and each one names the closest earlier item, so you can see whether it's getting anywhere.
-- 🧹 **Doesn't spin in place:** sayings and aphorisms never count as findings, a round can't open more new questions than it closes, from round 2 on, each round looks at the open questions earlier rounds left, and a checker sub-agent matches each summary against the raw record before it's written.
-- 🛑 **Knows when to stop:** budget used, two rounds in a row with nothing new, or a quota limit.
+- 🧭 **Shows if it's moving:** every round must end with a new question, contradiction, goal, value or redefinition, and each one names the closest earlier item, so you can see whether it's getting anywhere.
+- 🌀 **Records how it changes:** every round writes what it now cares about, where it's heading, what it counts as progress, and what changed since the last round. It may change direction or redefine what exploring means.
+- 🧹 **Doesn't spin in place:** sayings that change nothing never count as findings, a round can't open more new questions than it closes, from round 2 on, each round looks at the open questions earlier rounds left, and a checker sub-agent matches each summary against the raw record before it's written.
+- 🛑 **Knows when to stop:** budget used, two rounds in a row with nothing new even by its own measure of progress, or a quota limit.
 
 ## 🚀 Quick start
 
@@ -64,34 +65,26 @@ There is no fixed number of rounds: `/seed` keeps going until the cap is used, c
 
 Budgets are clamped to 5% to 90%.
 
-## What can I use it for?
+## 🌱 Seeds
 
-Use a seed when the next question depends on the evidence you uncover. After installation, try one command in the project where you want to keep the notes. Use separate project folders for independent research threads.
+Give it only a starting concept, not a question with an answer already in mind. One word is enough:
 
-| Decision | Try this |
-| --- | --- |
-| Choose a product to build | `/seed Who pays to analyze e-commerce returns? Find purchases, free alternatives and counterexamples. Design a cheap test. budget cap 10%` |
-| Review competitors | `/seed Compare export restrictions across three note-taking apps. Date each source and explain when switching gets expensive.` |
-| Plan an engineering experiment | `/seed When does offline search need a vector index? Compare conflicting benchmarks and design a reproducible test.` |
-| Choose a skill to learn | `/seed I know spreadsheets and have five hours a week. Compare SQL and Python for analytics and propose a two-week portfolio project.` |
-| Test your understanding | `/seed Does a stronger correlation imply stronger causation? Give me a counterexample I can check by hand each round.` |
-
-**Research INFINITY's own commercial value**
-
-```text
-/seed Who would pay for ongoing research with INFINITY? Find existing workflows, purchase evidence, substitutes and reasons to walk away. Separate transactions, asking prices and assumptions. Propose a test we can start for free.
+```
+/seed 時間
+/seed 存在
+/seed 光·影
+/seed 記憶·遺忘
+/seed 無 額度上限 10%
 ```
 
-Inspect Findings, Sources and Open questions in `memory/round-N.md`. Check what each source actually supports. In the same project, run `/seed` to resume from Next seed or steer with `/seed Do the earlier purchasing examples apply to small companies? Look for counterexamples.` Each invocation has its own budget. Ongoing monitoring needs separate scheduling.
-
-Use public information only. A price page shows an asking price. A purchase shows demand for that particular offer. A paid pilot helps test demand for yours.
+A question with a known kind of answer, like which product to build or which tool to pick, doesn't need `/seed`: ask an AI directly. `/seed` is for watching what an agent grows on its own, round after round: its questions, goals and values, and what it decides exploring means.
 
 ## 🔁 One round
 
 ```mermaid
 flowchart LR
   S[Seed] --> E[Agent explores freely<br/>sub-agents · web search]
-  E --> F[memory/round-N.md<br/>findings · new question or contradiction · sources]
+  E --> F[memory/round-N.md<br/>findings · values & goals · candidate seeds · sources]
   F --> C{Budget left?<br/>Anything new?}
   C -- yes --> N[Next seed]
   N --> S

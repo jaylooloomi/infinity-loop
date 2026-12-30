@@ -17,7 +17,11 @@ CACHE = MEMORY / ".seed-graph.json"
 FORMAT = "seed-graph-v2"
 PICK = re.compile(r"(?:[-*] )?picked up\s*:?\s*(.+)", re.I)
 NONE = re.compile(r"(?:[-*] )?none\s*[·・•—–-]\s*why:\s*(.*)", re.I)
-ITEM = r"R[0-9]+-[FQC][0-9]+"
+ITEM = r"R[0-9]+-[FQCGVD][0-9]+"
+KINDS = {"F": "finding", "Q": "question", "C": "contradiction",
+         "G": "goal", "V": "value", "D": "redefinition"}
+SHELVE_ALL = re.compile(r"(?:[-*] )?all earlier open questions shelved:\s*(.+)", re.I)
+FIELD = re.compile(r"(?:[-*] )?([^:]{1,40}):\s*(.*)")
 TOPICS = {
     "ring": ("kac", "標記環", "正號數", "ring"),
     "memory": ("記憶", "遺忘", "memory"),
@@ -36,9 +40,10 @@ def topics(text):
             yield "topic:" + name
 
 
-def node(key, kind, source, line, text, links=()):
+def node(key, kind, source, line, text, links=(), tag=True):
     edges = set(links)
-    edges.update(("topic", t) for t in topics(text))
+    if tag:
+        edges.update(("topic", t) for t in topics(text))
     return dict(id=key, kind=kind, source=str(source), line=line,
                 text=text, links=sorted(edges))
 
@@ -115,7 +120,8 @@ def archive():
                    title[:180], links)
 
 
-def rounds():
+def rounds(tag=False):
+    """Read this project's PASS and PARTIAL round files. Topic tags only with tag=True."""
     if MEMORY.is_symlink():
         raise ValueError("refusing symlinked memory")
     files = {}
@@ -133,7 +139,7 @@ def rounds():
         if len(lines) < 2 or not re.fullmatch("status: (PASS|PARTIAL)", lines[1][1]):
             continue
         key = f"R{number}"
-        root = node(key, "round", path, *lines[0])
+        root = node(key, "round", path, *lines[0], tag=tag)
         root["status"] = lines[1][1].split()[-1]
         nodes[key] = root
         section = ""
@@ -141,6 +147,31 @@ def rounds():
             if line.startswith("#"):
                 section = line
                 continue
+            if section.lower().startswith("## values"):
+                field = FIELD.fullmatch(line)
+                if field:
+                    root.setdefault("values", {})[field[1].strip()] = field[2].strip()
+                continue
+            if section.lower().startswith("## next seed"):
+                field = FIELD.fullmatch(line)
+                if field and field[1].strip().lower() in ("chosen", "candidate"):
+                    value = field[2].strip()
+                    if field[1].strip().lower() == "chosen":
+                        root["next"] = value
+                    else:
+                        root.setdefault("candidates", []).append(value)
+                continue
+            if section == "## Open questions":
+                every = SHELVE_ALL.fullmatch(line)
+                if every:
+                    root["direction_changed"] = every[1].strip()
+                    for q in nodes.values():
+                        if (q.get("state") == "open" and q["kind"] == "question"
+                                and not q["id"].startswith(key + "-")):
+                            q.update(state="shelved", reason=every[1].strip(),
+                                     state_source=str(path), state_line=i)
+                            q["links"].append(("shelved_in", key))
+                    continue
             if section.lower().startswith("## picked up"):
                 if "picked_up" in root:  # the first valid line wins
                     continue
@@ -189,8 +220,8 @@ def rounds():
                         links.append(("closest", ref))
                 for ref in re.findall(r"raw:[\w.-]+(?:#L\d+)?|archive-question:[HNOU]\d+[ab]", body, re.ASCII):
                     links.append(("cites", ref.rstrip(".")))
-                kind = {"Q": "question", "F": "finding", "C": "contradiction"}[uid.split("-")[1][0]]
-                nodes[uid] = node(uid, kind, path, i, body, links)
+                kind = KINDS[uid.split("-")[1][0]]
+                nodes[uid] = node(uid, kind, path, i, body, links, tag=tag)
                 nodes[uid]["status"] = root["status"]
                 if kind == "question":
                     nodes[uid]["state"] = "open"
@@ -226,7 +257,7 @@ def graph(with_archive=False):
     base = []
     if with_archive:
         base = [json.loads(s) for s in BUNDLE.read_text(encoding="utf8").splitlines()]
-    live = rounds()
+    live = rounds(tag=with_archive)
     ids = {n["id"] for n in base}
     for n in live:
         n["links"] = [(rel, ref) for rel, ref in n["links"]

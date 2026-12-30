@@ -29,13 +29,13 @@ python3 "$GRAPH" query --archive 'raw:MEMORY#L10'   # 스위치를 켰을 때만
 python3 "$GRAPH" sync --archive
 ```
 
-검색은 내보낸 파일이 오래돼도 최신 라운드 파일을 직접 읽습니다. 기본 5건, 최대 50건을 돌려줍니다. 정확한 ID를 주면 양방향 연결을 돌려줍니다. `via`는 관계 이름이고, `incoming:`은 다른 항목이 그것을 가리킨다는 뜻입니다. `picked_up` 연결은 어떤 라운드가 앞의 어느 질문을 맡았는지 보여 줍니다.
+검색은 내보낸 파일이 오래돼도 최신 라운드 파일을 직접 읽습니다. 기본 5건, 최대 50건을 돌려줍니다. 정확한 ID를 주면 양방향 연결을 돌려줍니다. `via`는 관계 이름이고, `incoming:`은 다른 항목이 그것을 가리킨다는 뜻입니다. `picked_up` 연결은 어떤 라운드가 앞의 어느 질문을 맡았는지 보여 줍니다. 주제 태그는 스위치를 켰을 때만 붙습니다.
 
 `sync`는 PASS나 PARTIAL 라운드를 쓴 뒤 실행하며 `memory/.seed-graph.json`을 안전하게 다시 씁니다. 이 파일은 다시 만들 수 있지만 연구 내용이 들어 있을 수 있으니 공개하지 마세요. 알아보지 못하는 파일은 덮어쓰지 않습니다.
 
 ## 읽는 것
 
-- **라운드 파일:** 제목 다음 줄이 `status: PASS` 또는 `status: PARTIAL`인 파일. F·Q·C 항목, `closest earlier`, `related: raw:…` 인용(스위치를 켰을 때만 유지), 닫히거나 보류된 질문, `## Picked up`(`picked up R1-Q2` 또는 `none · why: …`)을 읽습니다.
+- **라운드 파일:** 제목 다음 줄이 `status: PASS` 또는 `status: PARTIAL`인 파일. F·Q·C·G·V·D 항목, `## Values & goals`, `## Next seed`의 고른 씨앗과 후보, 한 줄 방향 전환, `closest earlier`, `related: raw:…` 인용(스위치를 켰을 때만 유지), 닫히거나 보류된 질문, `## Picked up`(`picked up R1-Q2` 또는 `none · why: …`)을 읽습니다.
 - **이전 연구(스위치를 켰을 때만):** [`sources.txt`](../skills/seed/data/sources.txt)의 문서마다 노드 하나, 그리고 `[FACT]` 같은 태그 줄과 번호 붙은 질문. 대화와 스냅숏은 제목만 색인하고 스크립트는 실행하지 않습니다. 라벨은 원저자의 주장이며 이 도구가 검증하지 않았습니다.
 - 그래프는 단서 찾기를 돕는 것뿐입니다. 기준은 Markdown 라운드 파일이며 /seed의 다른 규칙은 모두 그대로입니다.
 
