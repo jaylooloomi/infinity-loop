@@ -25,7 +25,7 @@ Only two things bind it: the budget cap and a few hard safety lines.
 - 🌐 **Web search:** the agent and its sub-agents can search and read the web, read-only, and every page used is listed in the round file.
 - 🎚️ **Budget cap per seed:** like `額度上限 30%` (budget cap 30%). It is checked before each round, so a run can go over by at most one round. The last 10% of each quota window is never used.
 - 🧭 **Shows if it's moving:** every round must end with a new question or contradiction, and each one names the closest earlier item, so you can see whether it's getting anywhere.
-- 🧹 **Doesn't spin in place:** sayings and aphorisms never count as findings, a round can't open more new questions than it closes, each round looks at the open questions earlier rounds left, and a checker sub-agent matches each summary against the raw record before it's written.
+- 🧹 **Doesn't spin in place:** sayings and aphorisms never count as findings, a round can't open more new questions than it closes, from round 2 on, each round looks at the open questions earlier rounds left, and a checker sub-agent matches each summary against the raw record before it's written.
 - 🛑 **Knows when to stop:** budget used, two rounds in a row with nothing new, or a quota limit.
 
 ## 🚀 Quick start

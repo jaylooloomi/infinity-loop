@@ -90,7 +90,7 @@ Four rules keep it from spinning in place, without limiting what it thinks about
 
 - **Sayings don't count:** aphorisms, analogies and quotable lines go under `## Sayings` and never count as findings. No round has to state a meaning.
 - **Questions can't pile up:** from round 2 on, a round can open no more new questions than it closes or shelves. Round 1 may open up to 3.
-- **Look at what others left:** from round 2 on, each round reads the open questions earlier rounds left and writes under `## Picked up` which one it takes on, or why it takes none. After two rounds in a row with none, the next round must pick one.
+- **Look at what others left:** from round 2 on, each round reads the open questions earlier rounds left and writes under `## Picked up` which one it takes on, or why it takes none. After two rounds in a row with none, the next round must pick one up, if any are open.
 - **A checker reads the record:** before each round file and the final summary are written, a checker sub-agent compares the summary with the raw notes, and any mismatched number, count or definition is fixed first.
 
 ## 5. Read memory/round-N.md
