@@ -1,6 +1,6 @@
 ---
 name: seed
-description: Run a self-questioning exploration loop from one seed idea. Sub-agents ask, answer and argue in separate roles, round after round, and each round is written to memory/round-N.md in the current project. Use when the user types /seed, optionally with a seed and a quota budget such as "/seed 探索·存在·意義 額度 30%".
+description: Run a self-questioning exploration loop from one seed idea. Sub-agents ask, answer and argue in separate roles, round after round, and each round is written to memory/round-N.md in the current project. Use when the user types /seed, optionally with a seed and a quota budget cap such as "/seed 探索·存在·意義 額度上限 30%".
 ---
 
 # /seed
@@ -13,7 +13,7 @@ Plant one seed. Each round, separate sub-agents ask questions, answer them and a
 /seed [seed] [budget]
 ```
 
-- **budget:** the last token of the command, if it is a percentage, together with the label just before or attached to it: `30%`, `額度 30%`, `budget 30%`, `quota=30%`. Remove the budget and its label from the text. A percentage anywhere else stays part of the seed. If there is no budget, use `20%`.
+- **budget cap:** the last token of the command, if it is a percentage, together with the label just before or attached to it. The main form is `額度上限 30%` (budget cap 30%). These labels are accepted too: `budget cap`, `額度`, `budget`, `quota=`, or a bare `30%`. Remove the budget and its label from the text. A percentage anywhere else stays part of the seed. If there is no budget, use `20%`. The budget is a cap that is checked before each round, so a run can end over it by at most one round.
 - **seed:** the rest of the text. If empty, use `探索·存在·意義` (explore · existence · meaning).
 - Clamp the budget to the range 5% to 90%. Never accept more than 90%, because the last 10% of every quota window is always left unused.
 
@@ -22,8 +22,8 @@ Examples:
 ```
 /seed
 /seed 30%
-/seed 探索·存在·意義 額度 30%
-/seed what makes work feel worth doing budget 10%
+/seed 探索·存在·意義 額度上限 30%
+/seed what makes work feel worth doing budget cap 10%
 ```
 
 ## 2. Decide the budget mode and limits

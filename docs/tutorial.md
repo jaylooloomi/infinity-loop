@@ -37,11 +37,11 @@ With nothing after it, the seed is `探索·存在·意義` and the budget is `2
 
 ```
 /seed 30%
-/seed 探索·存在·意義 額度 30%
-/seed what makes work feel worth doing budget 10%
+/seed 探索·存在·意義 額度上限 30%
+/seed what makes work feel worth doing budget cap 10%
 ```
 
-The budget is the last word, if it is a percentage, together with its label (`額度`, `budget`, `quota=`). Both are removed, and everything else is the seed.
+The budget is the last word, if it is a percentage, together with its label (`額度上限` is the main form; `budget cap`, `額度`, `budget` and `quota=` also work). Both are removed, and everything else is the seed.
 
 ## 3. Set the budget
 
@@ -61,7 +61,7 @@ The budget is the share of your quota window that this run may use, from 5% to 9
 
 Both modes use the row's sub-agents per round. The rounds column is used only in converted mode.
 
-So `額度 30%` in converted mode uses the 20% row: up to 4 rounds with 4 sub-agents each. In this mode the 10% floor is estimated from the round cap, not measured. In either mode, if the platform reports a usage limit, the run stops as `BLOCKED`.
+So `額度上限 30%` in converted mode uses the 20% row: up to 4 rounds with 4 sub-agents each. In this mode the 10% floor is estimated from the round cap, not measured. In either mode, if the platform reports a usage limit, the run stops as `BLOCKED`.
 
 Whatever the budget, a round has at most 5 sub-agents, and each sub-agent call gets at most 60 minutes. A sub-agent that runs past 60 minutes counts as a failed call and is retried once. There is no limit on a round's or a run's total time.
 
@@ -84,7 +84,7 @@ Each round is one file. The header is the checkpoint:
 status: PASS
 budget: requested 30% · mode converted · left at start unknown · left now unknown
 roles: sub-agents
-limits: round 2 · 4 sub-agents · max 60 min per sub-agent
+limits: round 2 of 4 · 4 sub-agents · max 60 min per sub-agent
 time: 2026-12-30 22:40 to 23:05
 next: 被遺忘的善行還算不算有意義
 ```
@@ -121,7 +121,7 @@ The checks are about structure, not truth: questions cite earlier items, finding
 Run `/seed` again in the same project. The skill reads every `memory/round-*.md`, starts from the highest round, and uses the seed under `## Next seed` in that file. (The header `next` line may say why the last run stopped.) Type a new seed to steer instead:
 
 ```
-/seed 被遺忘的善行 額度 10%
+/seed 被遺忘的善行 額度上限 10%
 ```
 
 Round numbers keep counting. The budget, the limits and the count of rounds with nothing new start fresh each time you run it.

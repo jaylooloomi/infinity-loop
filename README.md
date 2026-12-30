@@ -24,7 +24,7 @@ The loop questions and answers itself, but the critic never sees the answers, so
 
 - 🌱 **One seed, many rounds:** each round picks one finding, contradiction or open question as the next seed.
 - 🪞 **Self Q&A with a blind critic:** a questioner, 1 to 3 answerers and a critic run as separate sub-agents. The critic writes objections before seeing any answer.
-- 🎚️ **Budget per seed:** every run takes a quota budget, like `額度 30%`. The last 10% of each quota window is never used.
+- 🎚️ **Budget per seed:** every run takes a quota budget cap, like `額度上限 30%` (budget cap 30%). It is checked before each round, so a run can go over by at most one round. The last 10% of each quota window is never used.
 - 🧾 **Checkable rounds:** every finding cites its sources by ID, so you can trace why it is there and whether it is really new.
 - 🛑 **Knows when to stop:** budget used, two rounds with nothing new, or a quota limit.
 
@@ -39,7 +39,7 @@ cp -r infinity-loop/skills/seed ~/.claude/skills/
 Then, in Claude Code, inside the project where you want the notes kept:
 
 ```
-/seed 探索·存在·意義 額度 30%
+/seed 探索·存在·意義 額度上限 30%
 ```
 
 No seed means `探索·存在·意義`. No budget means `20%`.

@@ -37,11 +37,11 @@ cp -r /path/to/infinity-loop/skills/seed .claude/skills/
 
 ```
 /seed 30%
-/seed 探索·存在·意義 額度 30%
-/seed what makes work feel worth doing budget 10%
+/seed 探索·存在·意義 額度上限 30%
+/seed what makes work feel worth doing budget cap 10%
 ```
 
-指令最後如果是百分比，它和前面的標籤（`額度`、`budget`、`quota=`）就是額度，兩者都會拿掉，其餘才是種子。
+指令最後如果是百分比，它和前面的標籤（主要寫法是 `額度上限`，`budget cap`、`額度`、`budget`、`quota=` 也可以）就是額度，兩者都會拿掉，其餘才是種子。
 
 ## 3. 設定額度
 
@@ -61,7 +61,7 @@ cp -r /path/to/infinity-loop/skills/seed .claude/skills/
 
 兩種模式都用同一列的每輪子 Agent 數，輪數那一欄只在換算模式用。
 
-所以換算模式下「額度 30%」會用 20% 那一列：最多 4 輪，每輪 4 個子 Agent。這個模式的 10% 底線是用輪數上限估的，不是量出來的。兩種模式下，只要平台回報用量上限，就會停下，狀態是 `BLOCKED`。
+所以換算模式下「額度上限 30%」會用 20% 那一列：最多 4 輪，每輪 4 個子 Agent。這個模式的 10% 底線是用輪數上限估的，不是量出來的。兩種模式下，只要平台回報用量上限，就會停下，狀態是 `BLOCKED`。
 
 不管額度多少，每輪最多 5 個子 Agent，每個子 Agent 單次最多 60 分鐘。超過 60 分鐘的子 Agent 算失敗，會重試一次。每輪和整次執行都沒有總時間限制。
 
@@ -84,7 +84,7 @@ cp -r /path/to/infinity-loop/skills/seed .claude/skills/
 status: PASS
 budget: requested 30% · mode converted · left at start unknown · left now unknown
 roles: sub-agents
-limits: round 2 · 4 sub-agents · max 60 min per sub-agent
+limits: round 2 of 4 · 4 sub-agents · max 60 min per sub-agent
 time: 2026-12-30 22:40 to 23:05
 next: 被遺忘的善行還算不算有意義
 ```
@@ -121,7 +121,7 @@ next: 被遺忘的善行還算不算有意義
 在同一個專案再下一次 `/seed`。skill 會讀所有 `memory/round-*.md`，從編號最大的那輪接下去，用那個檔案 `## Next seed` 段落裡的種子。（開頭的 `next` 那行可能寫的是上次停下的原因。）想換方向就直接打新種子：
 
 ```
-/seed 被遺忘的善行 額度 10%
+/seed 被遺忘的善行 額度上限 10%
 ```
 
 輪數會繼續累加，額度、上限和「連續沒有新發現」的計數，每次執行都重新算。
