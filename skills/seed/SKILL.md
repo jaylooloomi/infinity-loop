@@ -104,15 +104,16 @@ If Python or the graph is unavailable, report the gap and use the Markdown recor
 
 Decide everything about the round yourself, and search the web whenever it helps: what to ask, which angles or "parallel universes" to try, how many sub-agents to start and what each one does. A loop that questions and answers itself tends to agree with itself, so it's worth deciding how this round will push back on its own answers. Without a sub-agent tool, do the work yourself and write `roles: single-agent` in the round file.
 
-Three rules keep the loop from spinning in place. They don't limit what you think about:
+Four rules keep the loop from spinning in place. They don't limit what you think about:
 
 1. **Sayings don't count.** Aphorisms, analogies and quotable lines about meaning go under `## Sayings`, if you want to keep them. They are never findings and never count as new. No round has to state a meaning or a lesson.
 2. **Questions can't pile up.** Every question stays open until a later round closes it (answered, `closed by RN-F2`) or shelves it (`shelved: <reason>`). From round 2 on, a round may open no more new questions than it closes or shelves. Round 1 may open up to 3, to get started. Before you write the file, shelve or drop extra questions until the count fits. A round that closes or shelves nothing can still pass with a new contradiction. Shelve a question only with a real reason written next to it, and a shelved question never counts as new.
 3. **A checker reads the record.** Before you write the round file (and before your final summary to the user), start one checker sub-agent. Give it your draft `## Findings` and summary and the raw notes they came from (sub-agent outputs and pages read). It reports any number, count, name or definition in the summary that doesn't match the raw record, such as a best score written up as a total. Fix every mismatch before you write the file. Without a sub-agent tool, do this check yourself as a separate pass.
+4. **Look at what others left.** At the start of each round from round 2 on, read the open questions that earlier rounds and their sub-agents left (`## Open questions` in the last round file). In `## Picked up`, write either the question this round takes on (`picked up R2-Q3`) or `none · why: <reason>`. After two rounds in a row with `none`, the next round must pick up one open question, if any are open. Round 1 writes `none · why: round 1`, which doesn't count toward the two in a row. The count carries over between invocations, because it is read from the round files. You still choose which one, and what you do with it.
 
 ## 6. Write memory/round-N.md
 
-Create `memory/` in the current project if needed. Write the body in any shape that fits the round, in the user's language. Only the header, `## Findings`, `## Open questions`, `## Check`, `## Sources` and `## Next seed` are fixed, because resuming, the stop rule and anyone checking your work read them:
+Create `memory/` in the current project if needed. Write the body in any shape that fits the round, in the user's language. Only the header, `## Findings`, `## Picked up`, `## Open questions`, `## Check`, `## Sources` and `## Next seed` are fixed, because resuming, the stop rule and anyone checking your work read them:
 
 ```markdown
 # Round N: <seed>
@@ -129,6 +130,9 @@ next: <next seed>  (or: stop · <reason>)
 - RN-F1 <what you found> · closest earlier: R(N-1)-F3 (or none), differs because …
 - RN-Q1 <a new question> · closest earlier: none
 - RN-C1 <a contradiction: A vs B> · closest earlier: R(N-2)-C1, differs because …
+
+## Picked up
+picked up R(N-1)-Q2 (or: none · why: …; round 1: none · why: round 1)
 
 ## Open questions
 - R(N-1)-Q2 closed by RN-F1
@@ -152,8 +156,8 @@ checker: summary matches the raw record (or: fixed <what>)
 
 **Status:**
 
-- **PASS:** the round has at least one new item, including at least one new question or contradiction, the question count fits rule 2, and the checker found no unfixed mismatch.
-- **PARTIAL:** the round finished, but it has no new question or contradiction, or a rule-2 or checker problem is still unfixed.
+- **PASS:** the round has at least one new item, including at least one new question or contradiction, the question count fits rule 2, `## Picked up` follows rule 4, and the checker found no unfixed mismatch.
+- **PARTIAL:** the round finished, but it has no new question or contradiction, or a rule-2, rule-4 or checker problem is still unfixed.
 - **FAILED:** the round could not produce its findings, even after retries. The run stops with reason `failed`.
 - **BLOCKED:** a quota limit or a permission stopped the round. The run stops with reason `blocked`.
 
