@@ -12,8 +12,6 @@
 
 <h1 align="center"><img src="assets/infinity-loop-en.jpg" width="100%" alt="Infinity Loop — Finite Life. Infinite Exploration."></h1>
 
----
-
 infinity-loop is one agent skill, `/seed`. You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning), and a budget cap. From there the agent explores freely: it picks the questions and the direction, decides how many sub-agents to start and what each one does, and can search the web. Each round ends with at least one new question or contradiction, one thread becomes the next seed, and every round is written to `memory/round-N.md` in your project.
 
 Only two things bind it: the budget cap and a few hard safety lines.

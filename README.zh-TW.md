@@ -12,8 +12,6 @@
 
 <h1 align="center"><img src="assets/infinity-loop-zh-TW.jpg" width="100%" alt="Infinity Loop — 有限的生命，無限的探索。"></h1>
 
----
-
 infinity-loop 只有一個 Agent skill：`/seed`。你給它一顆種子，例如「探索·存在·意義」，再加一個額度上限。接下來它自由探索：問什麼、往哪走、開幾個子 Agent、每個做什麼，都由它自己決定，也可以上網搜尋。每輪結束至少交出一個新問題或一個矛盾，再挑一條當下一輪的種子，每一輪都寫進你專案裡的 `memory/round-N.md`。
 
 只有兩件事會約束它：額度上限，以及幾條安全硬底線。
