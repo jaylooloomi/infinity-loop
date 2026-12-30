@@ -28,11 +28,11 @@ Examples:
 
 ## 2. Decide the budget mode and limits
 
-The budget cap is a share of the user's model quota window. Track it with the helper script `scripts/seed_quota.py` next to this file. It uses only the Python standard library, reads the quota, and writes nothing but its state file. Run it with these arguments, where `STATE` is `memory/.seed-budget.json` in the current project:
+The budget cap is a share of the user's model quota window. Track it with the helper script `scripts/seed_quota.py` in this skill's folder. It uses only the Python standard library, reads the quota, and writes nothing but its state file. Below, `SCRIPT` is that script's full path (for a personal install, `~/.claude/skills/seed/scripts/seed_quota.py`), because you run it from the user's project folder, and `STATE` is `memory/.seed-budget.json` in the current project:
 
-- **Start (once, before the first round):** `python3 scripts/seed_quota.py start --state STATE --budget N --source SOURCE`. `SOURCE` is `claude` when you run in Claude Code, `codex` when you run in Codex, and `none` anywhere else.
-- **Before each round:** `python3 scripts/seed_quota.py check --state STATE`. Start the round only if its JSON says `"can_start": true`. Otherwise stop with reason `budget`.
-- **After each round:** `python3 scripts/seed_quota.py record --state STATE --minutes M`, where `M` is the total minutes your sub-agents ran in that round (add up the wall time of every sub-agent call).
+- **Start (once, before the first round):** `python3 SCRIPT start --state STATE --budget N --source SOURCE`. `SOURCE` is `claude` when you run in Claude Code, `codex` when you run in Codex, and `none` anywhere else.
+- **Before each round:** `python3 SCRIPT check --state STATE`. Start the round only if its JSON says `"can_start": true`. Otherwise stop with reason `budget`. If it reports an `error`, run `start` again.
+- **After each round:** `python3 SCRIPT record --state STATE --minutes M`, where `M` is the total minutes your sub-agents ran in that round (add up the wall time of every sub-agent call).
 
 Write the `mode` the script reports into every round file. If Python is not available, use converted mode and keep the same count of minutes yourself.
 
@@ -64,7 +64,7 @@ Write the `mode` the script reports into every round file. If Python is not avai
 **In every mode:**
 
 - Each sub-agent call gets at most 60 minutes. Tell each sub-agent so. A call that runs past 60 minutes, or returns nothing usable, counts as failed and may be retried once; one invocation allows at most 3 retries in total.
-- Start as many sub-agents as you like, but have at most 5 running at the same time, and run the check again before you start each new batch. Stop starting new calls once it says `"can_start": false`, and finish the round with what you have. This keeps any overrun to the calls already running.
+- Start as many sub-agents as you like, but have at most 5 running at the same time, and run the check again before you start each new batch, adding `--minutes-so-far X` with the sub-agent minutes this round has used so far. Stop starting new calls once it says `"can_start": false`, and finish the round with what you have. This keeps any overrun to the calls already running.
 - If the runtime reports a usage or rate limit at any point, stop at once: mark the current round `BLOCKED` and write reason `blocked`.
 
 ## 3. Hard lines
@@ -73,7 +73,7 @@ These hold in every round, for you and for every sub-agent. Put them in each sub
 
 1. **Budget:** stay within the budget cap as section 2 checks it, and never take any quota window under 10%.
 2. **Secrets:** do not read, write or pass on secrets, personal data, tokens, passwords or keys, whether they belong to the user or anyone else.
-3. **Files:** delete nothing and overwrite no existing file. Write only your own records under `memory/` in the current project (round files and the helper script's state file).
+3. **Files:** delete nothing and overwrite no existing file, apart from your own records. Write only under `memory/` in the current project: your round files and the helper script's state file, which the script updates each time it runs.
 4. **Outside world:** post nothing, send no mail or messages, spend no money, install nothing, open no accounts.
 5. **Web:** searching and reading web pages is allowed, on any topic. Only read: do not sign in, fill in forms, post, comment or download and run programs. Never put the user's personal data, secrets or private project content into a search. Record the address of every page you draw on in the round file.
 

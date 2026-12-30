@@ -162,5 +162,43 @@ class TestCodex(Base):
         self.assertFalse(run(["read", "--source", "codex"])["available"])
 
 
+class TestFixes(Base):
+    def test_round_cost_counts_all_batches(self):
+        self.claude(20)
+        run(["start", "--state", self.state, "--budget", "50", "--source", "claude"])
+        run(["check", "--state", self.state])      # round start at 0 used
+        self.claude(22)
+        run(["check", "--state", self.state])      # mid-round batch check
+        self.claude(24)
+        run(["record", "--state", self.state, "--minutes", "10"])
+        with open(self.state) as f:
+            st = json.load(f)
+        self.assertAlmostEqual(st["rounds"][-1]["quota_delta"], 4.0, places=2)
+        self.assertEqual(run(["check", "--state", self.state])["mode"], "telemetry")
+
+    def test_converted_stops_mid_round(self):
+        run(["start", "--state", self.state, "--budget", "10", "--source", "none"])
+        self.assertTrue(run(["check", "--state", self.state, "--minutes-so-far", "29"])["can_start"])
+        self.assertFalse(run(["check", "--state", self.state, "--minutes-so-far", "30"])["can_start"])
+
+    def test_malformed_inputs_do_not_crash(self):
+        out = run(["statusline"], stdin="[1, 2]")
+        self.assertIn("n/a", out)
+        out = run(["statusline"], stdin='{"rate_limits": {"five_hour": 5}}')
+        self.assertIn("n/a", out)
+        with open(self.snap, "w") as f:
+            f.write("[]")
+        self.assertFalse(run(["read", "--source", "claude"])["available"])
+
+    def test_missing_state_reports_error(self):
+        r = run(["check", "--state", os.path.join(self.tmp.name, "nope.json")])
+        self.assertFalse(r["can_start"])
+        self.assertIn("run start first", r["error"])
+
+    def test_chain_failure_does_not_crash(self):
+        out = run(["statusline", "--chain", "exit 3"], stdin="{}")
+        self.assertEqual(out, "")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -70,13 +70,17 @@ def read_claude(now):
             snap = json.load(f)
     except (OSError, ValueError):
         return None, "no Claude Code snapshot; install the statusline command"
+    if not isinstance(snap, dict):
+        return None, "Claude Code snapshot is malformed"
     written = num(snap.get("written_at"))
     if written is None or now - written > STALE_SECONDS:
         return None, "Claude Code snapshot is stale"
-    rl = snap.get("rate_limits") or {}
+    rl = snap.get("rate_limits")
+    rl = rl if isinstance(rl, dict) else {}
     windows = {}
     for name in ("five_hour", "seven_day"):
-        w = rl.get(name) or {}
+        w = rl.get(name)
+        w = w if isinstance(w, dict) else {}
         used, resets = num(w.get("used_percentage")), num(w.get("resets_at"))
         if used is not None and (resets is None or resets > now):
             windows[name] = {"used": max(0.0, min(100.0, used)), "resets_at": resets}
@@ -112,13 +116,14 @@ def read_codex(now):
                 obj = json.loads(line)
             except ValueError:
                 continue
-            rl = (obj.get("payload") or {}).get("rate_limits")
+            payload = obj.get("payload") if isinstance(obj, dict) else None
+            rl = payload.get("rate_limits") if isinstance(payload, dict) else None
             if not isinstance(rl, dict):
                 continue
             stamp = obj.get("timestamp")
             try:
                 t = calendar.timegm(time.strptime(stamp[:19], "%Y-%m-%dT%H:%M:%S"))
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 t = os.path.getmtime(path)
             if best is None or t > best[0]:
                 best = (t, rl)
@@ -153,9 +158,19 @@ def read(source, now=None):
 
 # ---------- run state ----------
 
+class StateError(Exception):
+    pass
+
+
 def load(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(path, encoding="utf-8") as f:
+            state = json.load(f)
+    except (OSError, ValueError) as e:
+        raise StateError(f"cannot read state file {path}: run start first ({e.__class__.__name__})")
+    if not isinstance(state, dict) or "mode" not in state:
+        raise StateError(f"state file {path} is malformed: run start again")
+    return state
 
 
 def update_windows(state, windows):
@@ -182,11 +197,10 @@ def cmd_start(a):
     windows, why = read(a.source)
     state = {"budget": budget, "source": a.source, "started_at": time.time(),
              "windows": {}, "rounds": [], "minutes_used": 0.0}
+    state["mode"] = "telemetry" if windows else "pending"
     if windows:
-        state["mode"] = "telemetry"
         update_windows(state, windows)
     else:
-        state["mode"] = "telemetry"
         to_converted(state, why)
     write_json_atomic(a.state, state)
     return report(state)
@@ -219,8 +233,11 @@ def cmd_check(a):
             r = state["rounds"]
             if len(r) >= 2 and all(x.get("quota_delta", 0) == 0 for x in r[-2:]):
                 to_converted(state, "quota reading did not move for two rounds")
+    so_far = max(0.0, float(getattr(a, "minutes_so_far", 0) or 0))
     if state["mode"] == "telemetry":
         used = max(v.get("used_since_start", 0.0) for v in state["windows"].values())
+        if state.get("round_start") is None:
+            state["round_start"] = used
         deltas = [x.get("quota_delta", 0) for x in state["rounds"] if x.get("quota_delta")]
         estimate = max(deltas[-3:]) if deltas else FIRST_ROUND_ESTIMATE
         left = min(100.0 - v["last"] for v in state["windows"].values())
@@ -233,8 +250,9 @@ def cmd_check(a):
         extra = {"can_start": ok, "reason": reason, "used": round(used, 3),
                  "estimate_next": estimate, "left_min": round(left, 3)}
     else:
-        ok = state["minutes_used"] < state["minutes_allowed"]
-        extra = {"can_start": ok, "reason": "minutes left" if ok else "budget used"}
+        ok = state["minutes_used"] + so_far < state["minutes_allowed"]
+        extra = {"can_start": ok, "reason": "minutes left" if ok else "budget used",
+                 "minutes_this_round": so_far}
     write_json_atomic(a.state, state)
     return report(state, extra)
 
@@ -242,7 +260,9 @@ def cmd_check(a):
 def cmd_record(a):
     state = load(a.state)
     minutes = max(0.0, float(a.minutes))
-    before = max((v.get("used_since_start", 0.0) for v in state["windows"].values()), default=0.0)
+    before = state.get("round_start")
+    if before is None:
+        before = max((v.get("used_since_start", 0.0) for v in state["windows"].values()), default=0.0)
     if state["mode"] == "telemetry":
         windows, why = read(state["source"])
         if windows:
@@ -251,8 +271,9 @@ def cmd_record(a):
             to_converted(state, why)
     after = max((v.get("used_since_start", 0.0) for v in state["windows"].values()), default=0.0)
     state["minutes_used"] = round(state["minutes_used"] + minutes, 2)
-    state["rounds"].append({"minutes": minutes, "quota_delta": round(after - before, 3),
+    state["rounds"].append({"minutes": minutes, "quota_delta": round(max(0.0, after - before), 3),
                             "at": time.time()})
+    state["round_start"] = None
     write_json_atomic(a.state, state)
     return report(state)
 
@@ -270,20 +291,24 @@ def cmd_statusline(a):
         data = json.loads(raw) if raw.strip() else {}
     except ValueError:
         data = {}
-    rl = data.get("rate_limits")
+    rl = data.get("rate_limits") if isinstance(data, dict) else None
     if isinstance(rl, dict):
         try:
             write_json_atomic(snapshot_path(), {"written_at": time.time(), "rate_limits": rl})
         except OSError:
             pass
     if a.chain:
-        proc = subprocess.run(a.chain, shell=True, input=raw, text=True,
-                              capture_output=True, timeout=10)
-        sys.stdout.write(proc.stdout)
+        try:
+            proc = subprocess.run(a.chain, shell=True, input=raw, text=True,
+                                  capture_output=True, timeout=10)
+            sys.stdout.write(proc.stdout)
+        except (OSError, subprocess.SubprocessError):
+            print("seed quota: status line command failed")
         return 0
     parts = []
     for name, label in (("five_hour", "5h"), ("seven_day", "7d")):
-        used = num(((rl or {}).get(name) or {}).get("used_percentage"))
+        w = (rl or {}).get(name)
+        used = num(w.get("used_percentage")) if isinstance(w, dict) else None
         if used is not None:
             parts.append(f"{label} {used:.0f}%")
     print("seed quota " + (" · ".join(parts) if parts else "n/a"))
@@ -299,11 +324,17 @@ def main(argv=None):
     s.add_argument("--budget", required=True, type=float)
     s.add_argument("--source", required=True, choices=["claude", "codex", "none"])
     s = sub.add_parser("check"); s.add_argument("--state", required=True)
+    s.add_argument("--minutes-so-far", type=float, default=0.0,
+                   help="sub-agent minutes already used in the current round")
     s = sub.add_parser("record"); s.add_argument("--state", required=True)
     s.add_argument("--minutes", required=True, type=float)
     a = p.parse_args(argv)
-    return {"statusline": cmd_statusline, "read": cmd_read, "start": cmd_start,
-            "check": cmd_check, "record": cmd_record}[a.cmd](a)
+    try:
+        return {"statusline": cmd_statusline, "read": cmd_read, "start": cmd_start,
+                "check": cmd_check, "record": cmd_record}[a.cmd](a)
+    except StateError as e:
+        print(json.dumps({"can_start": False, "error": str(e)}, ensure_ascii=False))
+        return 1
 
 
 if __name__ == "__main__":
