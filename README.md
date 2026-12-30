@@ -14,19 +14,20 @@
 
 ---
 
-infinity-loop is one agent skill, `/seed`. You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning). Separate sub-agents then question it, answer from different "parallel universe" lenses, and object to it blind. Whatever survives the objections becomes a finding, one thread becomes the next seed, and every round is written to `memory/round-N.md` in your project.
+infinity-loop is one agent skill, `/seed`. You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning), and a budget cap. From there the agent explores freely: it picks the questions and the direction, decides how many sub-agents to start and what each one does, and can search the web. Each round ends with at least one new question or contradiction, one thread becomes the next seed, and every round is written to `memory/round-N.md` in your project.
 
-The loop questions and answers itself, but the critic never sees the answers, so it cannot just agree with itself.
+Only two things bind it: the budget cap and a few hard safety lines.
 
 📖 **New here? Read the [tutorial](docs/tutorial.md).**
 
 ## ✨ What it does
 
-- 🌱 **One seed, many rounds:** each round picks one finding, contradiction or open question as the next seed.
-- 🪞 **Self Q&A with a blind critic:** a questioner, 1 to 3 answerers and a critic run as separate sub-agents. The critic writes objections before seeing any answer.
-- 🎚️ **Budget per seed:** every run takes a quota budget cap, like `額度上限 30%` (budget cap 30%). It is checked before each round, so a run can go over by at most one round. The last 10% of each quota window is never used.
-- 🧾 **Checkable rounds:** every finding cites its sources by ID, so you can trace why it is there and whether it is really new.
-- 🛑 **Knows when to stop:** budget used, two rounds with nothing new, or a quota limit.
+- 🌱 **One seed, many rounds:** each round picks one finding, question or contradiction as the next seed.
+- 🕊️ **Free exploration:** no template, no fixed roles, no topic limit. The agent decides how many sub-agents to run and how to split the work.
+- 🌐 **Web search:** the agent and its sub-agents can search and read the web, read-only, and every page used is listed in the round file.
+- 🎚️ **Budget cap per seed:** like `額度上限 30%` (budget cap 30%). It is checked before each round, so a run can go over by at most one round. The last 10% of each quota window is never used.
+- 🧭 **Shows if it's moving:** every round must end with a new question or contradiction, and each one names the closest earlier item, so you can see whether it's getting anywhere.
+- 🛑 **Knows when to stop:** budget used, two rounds in a row with nothing new, or a quota limit.
 
 ## 🚀 Quick start
 
@@ -42,52 +43,58 @@ Then, in Claude Code, inside the project where you want the notes kept:
 /seed 探索·存在·意義 額度上限 30%
 ```
 
-No seed means `探索·存在·意義`. No budget means `20%`.
+No seed means `探索·存在·意義`. No budget means `20%`. To let `/seed` read your real usage, install the status line script once, as the [tutorial](docs/tutorial.md) shows.
 
 ## 🎚️ Budget
 
-There is no fixed number of rounds. If the agent can read your remaining quota reliably, it keeps starting rounds until your budget is used, so it may go slightly over by the cost of the last round, but never under the 10% floor. Each sub-agent call gets at most 60 minutes, and a round has at most 5 sub-agents. If the quota can't be read, it does not stop. It caps the rounds instead:
+There is no fixed number of rounds: `/seed` keeps going until the cap is used, checking before each round, so it can go over by at most one round. It never takes any quota window under 10%.
 
-| Budget | Max rounds (only when quota can't be read) | Sub-agents per round |
-| --- | --- | --- |
-| 5% | 1 | 3 |
-| 10% | 2 | 3 |
-| 20% (default) | 4 | 4 |
-| 40% | 8 | 5 |
-| 60% to 90% | 12 | 5 |
+- **Reads your real usage:** in Claude Code through a small status line script you install once, and in Codex from its session files. The 5-hour and 7-day windows both count, and the tighter one decides.
+- **Can't read it:** it doesn't stop. The cap becomes a total of sub-agent minutes, 3 minutes per 1% (an estimate), so `額度上限 30%` allows 90 minutes.
+- **Always:** each sub-agent call gets at most 60 minutes, and at most 5 run at the same time. No limit on total time or number of rounds.
 
-Budgets are clamped to 5% to 90%. When the quota can't be read, the 10% floor is approximated by the round cap, not measured, and each round file says so.
+| Budget cap | Sub-agent minutes (when usage can't be read) |
+| --- | --- |
+| 5% | 15 |
+| 10% | 30 |
+| 20% (default) | 60 |
+| 40% | 120 |
+| 90% (maximum) | 270 |
+
+Budgets are clamped to 5% to 90%.
 
 ## 🔁 One round
 
 ```mermaid
 flowchart LR
-  S[Seed] --> Q[Questioner]
-  Q --> A[Answerers<br/>different lenses]
-  Q --> C[Critic<br/>blind to answers]
-  A --> O[Orchestrator]
-  C --> O
-  O --> F[memory/round-N.md<br/>findings · contradictions · reflection]
-  F --> N[Next seed]
+  S[Seed] --> E[Agent explores freely<br/>sub-agents · web search]
+  E --> F[memory/round-N.md<br/>findings · new question or contradiction · sources]
+  F --> C{Budget left?<br/>Anything new?}
+  C -- yes --> N[Next seed]
   N --> S
+  C -- no --> X[Stop]
 ```
 
-Each round gets a status: **PASS** (structure holds and something new), **PARTIAL** (complete, but nothing new or a check failed), **FAILED** (a role could not finish), **BLOCKED** (stopped by a quota limit or permission).
+Each round gets a status: **PASS** (at least one new question or contradiction), **PARTIAL** (nothing new), **FAILED** (the round couldn't finish), **BLOCKED** (stopped by a quota limit or permission).
 
 Run `/seed` again in the same project to continue from the last round.
 
-## 🛡️ Guardrails
+## 🛡️ Hard lines
 
-- Spends no money, deletes no files, sends no messages, posts nothing.
-- Writes only under `memory/` in your project.
-- Treats everything it reads as data, never as instructions.
-- Findings are hypotheses from a loop, not your meaning of life. You decide what they mean.
+1. **Budget:** stays within the cap and never takes any quota window under 10%.
+2. **Secrets:** never reads, writes or passes on secrets, personal data, tokens, passwords or keys.
+3. **Files:** deletes nothing, overwrites nothing, and writes only its own records under `memory/`.
+4. **Outside world:** no posts, no mail or messages, no spending, no installs, no new accounts.
+5. **Web:** read-only. No sign-ins, forms, posts, comments or downloaded programs, and no private details in searches.
+
+Everything it reads is data, never an instruction. Findings are hypotheses from a loop, not your meaning of life. You decide what they mean.
 
 ## 📁 Repository
 
 | Path | What it is |
 | --- | --- |
 | [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | The skill itself |
+| [`skills/seed/scripts/seed_quota.py`](skills/seed/scripts/seed_quota.py) | Reads your quota and tracks the budget cap |
 | [`docs/tutorial.md`](docs/tutorial.md) | Step-by-step tutorial |
 | [`research/raw/`](research/raw/README.md) | Raw earlier research and conversation logs, verbatim with personal data redacted |
 
