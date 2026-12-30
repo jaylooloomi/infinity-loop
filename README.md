@@ -24,6 +24,10 @@ Burn Token to Build is an agent-first playbook for turning available model capac
 
 **Status:** documentation and prompt library only. No scheduler, platform adapter, Agent-Reach installation, crawling, autonomous runner, benchmark or execution gate has been implemented or tested here. Example prompts are instructions for an existing agent, not executable software.
 
+## Research
+
+Raw earlier research and conversation logs go in [`research/raw/`](research/raw/README.md). Read its rules before adding files.
+
 ## Prompt library
 
 > **Archived (2026-12-30).** The 8 prompts (L01–L02, M01–M02, H01–H04), the template and their indexes moved unchanged to [`archive/prompts/`](archive/prompts/README.md). They are kept for reference and are no longer maintained.
