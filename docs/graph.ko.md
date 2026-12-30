@@ -33,6 +33,10 @@ python3 "$GRAPH" sync --archive
 
 `sync`는 PASS나 PARTIAL 라운드를 쓴 뒤 실행하며 `memory/.seed-graph.json`을 안전하게 다시 씁니다. 이 파일은 다시 만들 수 있지만 연구 내용이 들어 있을 수 있으니 공개하지 마세요. 알아보지 못하는 파일은 덮어쓰지 않습니다.
 
+## 진화 지도
+
+`sync`는 `memory/evolution.html`도 씁니다. 외부 리소스를 쓰지 않는 오프라인 페이지입니다. 라벨 언어는 `--lang zh-TW`, `ja`, `ko`, `en`으로 고릅니다. 씨앗의 경로와 버린 후보, `## Values & goals`의 변화, 목표·가치·재정의, 맡거나 보류하거나 닫은 질문, 방향 전환, 각 항목의 출처 파일을 보여 줍니다. 자기가 쓰지 않은 `evolution.html`은 덮어쓰지 않습니다.
+
 ## 읽는 것
 
 - **라운드 파일:** 제목 다음 줄이 `status: PASS` 또는 `status: PARTIAL`인 파일. F·Q·C·G·V·D 항목, `## Values & goals`, `## Next seed`의 고른 씨앗과 후보, 한 줄 방향 전환, `closest earlier`, `related: raw:…` 인용(스위치를 켰을 때만 유지), 닫히거나 보류된 질문, `## Picked up`(`picked up R1-Q2` 또는 `none · why: …`)을 읽습니다.

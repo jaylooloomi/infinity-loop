@@ -26,6 +26,7 @@ Only two things bind it: the budget cap and a few hard safety lines.
 - 🎚️ **Budget cap per seed:** like `額度上限 30%` (budget cap 30%). It is checked before each round, so a run can go over by at most one round. The last 10% of each quota window is never used.
 - 🧭 **Shows if it's moving:** every round must end with a new question, contradiction, goal, value or redefinition, and each one names the closest earlier item, so you can see whether it's getting anywhere.
 - 🌀 **Records how it changes:** every round writes what it now cares about, where it's heading, what it counts as progress, and what changed since the last round. It may change direction or redefine what exploring means.
+- 🗺️ **Evolution map:** `memory/evolution.html`, one offline page updated after every round: the path of seeds with the dropped branches, how its values and goals change, and where every item came from.
 - 🧹 **Doesn't spin in place:** sayings that change nothing never count as findings, a round can't open more new questions than it closes, from round 2 on, each round looks at the open questions earlier rounds left, and a checker sub-agent matches each summary against the raw record before it's written.
 - 🛑 **Knows when to stop:** budget used, two rounds in a row with nothing new even by its own measure of progress, or a quota limit.
 
