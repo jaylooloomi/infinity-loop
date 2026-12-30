@@ -1,61 +1,96 @@
-# Burn Token to Build
+<p align="center"><img src="assets/logo.svg" width="200" alt="infinity-loop logo"></p>
 
-**Spend spare AI capacity on verified, reusable results — not endless chat.**
+<h1 align="center">infinity-loop</h1>
 
-[繁體中文](README.zh-TW.md) · [Architecture](docs/architecture.md) · [Agent-Reach discovery](docs/agent-reach.md) · [Roadmap](docs/todo.md) · [Prompt index](archive/prompts/README.md) · [Prompt template](archive/prompts/template.md)
+<p align="center"><b>Plant one seed. Let agents ask, answer and argue, round after round.</b></p>
 
-Burn Token to Build is an agent-first playbook for turning available model capacity into useful work while the owner is away. Define a bounded goal once, let agents execute independently, and return a tested artifact rather than a stream of intermediate reports.
+<p align="center">
+  <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude_Code-skill-D97757">
+  <img alt="command /seed" src="https://img.shields.io/badge/command-%2Fseed-7c5cff">
+  <img alt="quota floor 10%" src="https://img.shields.io/badge/quota_floor-10%25-22c3a6">
+  <img alt="max 5 rounds" src="https://img.shields.io/badge/max-5_rounds-f5b942">
+  <img alt="status experimental" src="https://img.shields.io/badge/status-experimental-lightgrey">
+</p>
 
-## Core values
+<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
 
-- **Outcomes over consumption.** Use tokens only when they produce measurable value. Idle capacity is an opportunity, not an obligation to consume it. **Always leave at least 10% of each applicable quota window unused**; stop early enough to checkpoint. Unknown or unreliable remaining allowance means stop.
-- **Autonomy within a contract.** The owner sets the goal, repository, permissions, acceptance criteria and ceilings. The runner chooses reversible implementation steps and asks only for a necessary decision.
-- **Evidence before success.** A build, a deterministic check and an independent review are different things. Report what actually ran and what could not be verified.
-- **Cross-platform by design.** Work on Windows, macOS or Linux through an adapter capable of the required operation. Use local-only or hosted execution according to the owner's policy; no provider lock-in.
-- **Compounding assets.** Deliver code, tests, benchmark data, reusable skills or reproducible research that improves future work.
+---
 
-## Core functions (planned)
+infinity-loop is one agent skill, `/seed`. You give it a seed idea, such as `探索·存在·意義` (explore · existence · meaning). Separate sub-agents then question it, answer from different "parallel universe" lenses, and object to it blind. Whatever survives the objections becomes a finding, one thread becomes the next seed, and every round is written to `memory/round-N.md` in your project.
 
-1. Budget-aware task classification and scheduling (time, usage, cost, permissions).
-2. Isolated agent workspaces, concurrent tasks with non-overlapping file ownership, checkpoints and safe retries.
-3. Optional discovery through Agent-Reach: recent public projects, verified source evidence, license screening and small independently implemented or compatible-license prototypes.
-4. Independent validation and acceptance gates; reproducible artifacts and a compact completion summary.
-5. Cross-platform capability detection and adapters to local coding agents and sandboxed execution.
+The loop questions and answers itself, but the critic never sees the answers, so it cannot just agree with itself.
 
-**Status:** documentation and prompt library only. No scheduler, platform adapter, Agent-Reach installation, crawling, autonomous runner, benchmark or execution gate has been implemented or tested here. Example prompts are instructions for an existing agent, not executable software.
+📖 **New here? Read the [tutorial](docs/tutorial.md).**
 
-## Research
+## ✨ What it does
 
-Raw earlier research and conversation logs go in [`research/raw/`](research/raw/README.md). Read its rules before adding files.
+- 🌱 **One seed, many rounds:** each round picks one finding, contradiction or open question as the next seed.
+- 🪞 **Self Q&A with a blind critic:** a questioner, 1 to 3 answerers and a critic run as separate sub-agents. The critic writes objections before seeing any answer.
+- 🎚️ **Budget per seed:** every run takes a quota budget, like `額度 30%`. The last 10% of each quota window is never used.
+- 🧾 **Checkable rounds:** every finding cites its sources by ID, so you can trace why it is there and whether it is really new.
+- 🛑 **Knows when to stop:** budget used, two rounds with nothing new, 5 rounds, or a quota or time limit.
 
-## Prompt library
+## 🚀 Quick start
 
-> **Archived (2026-12-30).** The 8 prompts (L01–L02, M01–M02, H01–H04), the template and their indexes moved unchanged to [`archive/prompts/`](archive/prompts/README.md). They are kept for reference and are no longer maintained.
+```bash
+git clone https://github.com/jaylooloomi/infinity-loop
+mkdir -p ~/.claude/skills
+cp -r infinity-loop/skills/seed ~/.claude/skills/
+```
 
-Every ready-to-copy prompt lives in its own Markdown file. Use the [master prompt index](archive/prompts/README.md) to select by scope, outcome and prerequisites. The [Low](archive/prompts/low/README.md), [Medium](archive/prompts/medium/README.md) and [Heavy](archive/prompts/heavy/README.md) indexes link straight to the full prompt; no need to load every file.
+Then, in Claude Code, inside the project where you want the notes kept:
 
-## Quick start
+```
+/seed 探索·存在·意義 額度 30%
+```
 
-1. Read [AGENTS.md](AGENTS.md) and [the architecture](docs/architecture.md).
-2. Choose a prompt from an appropriate scope below or fill the [template](archive/prompts/template.md).
-3. Provide an explicit repository/workspace, maximum wall time, allowed tools, usage/cost ceiling, success criteria and the test entry point. A missing permission stays denied.
-4. Ask your coding agent to execute in an isolated workspace. It must establish a baseline, keep checkpoints, and preserve independent acceptance tests.
-5. Inspect the final artifact and evidence. Any release, external write, account access or paid service is a separate decision unless expressly authorized. No routine human review of interim reports is required.
+No seed means `探索·存在·意義`. No budget means `20%`.
 
-| Relative scope | Choose when | Ready-to-copy examples |
-| --- | --- | --- |
-| Low | Small bounded improvement | [Test coverage](archive/prompts/low/test-coverage.md), [Documentation checks](archive/prompts/low/doc-verification.md) |
-| Medium | Measured multi-step work | [Benchmark optimization](archive/prompts/medium/benchmark-optimization.md), [Skill evolution](archive/prompts/medium/skill-evolution.md) |
-| Heavy | Multiple parallel candidates or expensive validation | [Viral project discovery + prototypes](archive/prompts/heavy/viral-projects.md), [Historical replay](archive/prompts/heavy/historical-replay.md), [Game simulation](archive/prompts/heavy/game-simulation.md), [Cross-platform integration](archive/prompts/heavy/cross-platform-integration.md) |
+## 🎚️ Budget
 
-Low/medium/heavy express relative scope, not measured token quotas, guaranteed costs or expected duration. Larger is not intrinsically better.
+If the agent can read your remaining quota reliably, it spends up to your budget and stops before the window drops under 10%. If it can't, it does not stop. It converts the budget into hard limits instead:
 
-## What counts as finished?
+| Budget | Max rounds | Sub-agents per round | Max time per round |
+| --- | --- | --- | --- |
+| 5% | 1 | 3 | 15 min |
+| 10% | 2 | 3 | 20 min |
+| 20% (default) | 3 | 4 | 30 min |
+| 40% | 4 | 5 | 45 min |
+| 60% to 90% | 5 | 5 | 60 min |
 
-A final package contains the changed files or research, exact revisions, tests and commands with observed results, scope/budget consumption if available, unresolved limits, and a checkpoint. Failed gates produce a blocked or partial result, not a success label. No guaranteed return on tokens, real market performance, or game fun is inferred from simulations.
+Budgets are clamped to 5% to 90%. In converted mode the 10% floor is approximated by these limits, not measured, and each round file says so.
 
-## Safety and attribution
+## 🔁 One round
 
-No external posts, deployments, paid API access, secrets, account sign-ins or execution of untrusted code by default. Keep network and filesystem permissions least-privilege, review all dependency sources and pin revisions, and obey provider terms. Discovery does not authorize copying or executing a project. Unknown or incompatible license means no source/asset reuse. See [Agent-Reach](docs/agent-reach.md) and [sources](docs/sources.md).
+```mermaid
+flowchart LR
+  S[Seed] --> Q[Questioner]
+  Q --> A[Answerers<br/>different lenses]
+  Q --> C[Critic<br/>blind to answers]
+  A --> O[Orchestrator]
+  C --> O
+  O --> F[memory/round-N.md<br/>findings · contradictions · reflection]
+  F --> N[Next seed]
+  N --> S
+```
 
-This repository is currently a private documentation project. No project-wide redistribution license is assigned here. Third-party licenses apply to their respective work.
+Each round gets a status: **PASS** (structure holds and something new), **PARTIAL** (complete, but nothing new or a check failed), **FAILED** (a role could not finish), **BLOCKED** (stopped by quota, time or permission).
+
+Run `/seed` again in the same project to continue from the last round.
+
+## 🛡️ Guardrails
+
+- Spends no money, deletes no files, sends no messages, posts nothing.
+- Writes only under `memory/` in your project.
+- Treats everything it reads as data, never as instructions.
+- Findings are hypotheses from a loop, not your meaning of life. You decide what they mean.
+
+## 📁 Repository
+
+| Path | What it is |
+| --- | --- |
+| [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | The skill itself |
+| [`docs/tutorial.md`](docs/tutorial.md) | Step-by-step tutorial |
+| [`research/raw/`](research/raw/README.md) | Raw earlier research and conversation logs, verbatim with personal data redacted |
+
+No license has been chosen yet.

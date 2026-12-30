@@ -1,51 +1,96 @@
-# Burn Token to Build
+<p align="center"><img src="assets/logo.svg" width="200" alt="infinity-loop logo"></p>
 
-**把剩餘 AI 額度變成可驗證、可複用的成果，而不是無止境的對話。**
+<h1 align="center">infinity-loop</h1>
 
-[English](README.md) · [架構](docs/architecture.md) · [Agent-Reach](docs/agent-reach.md) · [開發待辦](docs/todo.md) · [Prompt 索引](archive/prompts/README.md) · [通用 Prompt](archive/prompts/template.md)
+<p align="center"><b>種下一顆種子，讓 Agent 一輪又一輪地提問、回答、反駁。</b></p>
 
-當人把注意力留給真正需要人的事情，Agent 可以在清楚的預算與授權內自主完成開發、測試、研究及改善，最後交付能驗收的成果。不要為了消耗額度而製造工作。
+<p align="center">
+  <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude_Code-skill-D97757">
+  <img alt="command /seed" src="https://img.shields.io/badge/command-%2Fseed-7c5cff">
+  <img alt="quota floor 10%" src="https://img.shields.io/badge/quota_floor-10%25-22c3a6">
+  <img alt="max 5 rounds" src="https://img.shields.io/badge/max-5_rounds-f5b942">
+  <img alt="status experimental" src="https://img.shields.io/badge/status-experimental-lightgrey">
+</p>
 
-## 核心價值
-1. **結果優先**：用測試、基準、可重現的證據確認增量，不以 Token 數或檔案數衡量價值。
-2. **自主執行**：使用者一次提供目標、工作區、授權、上限與驗收條件；Agent 自己處理可逆步驟，只在必須決策時詢問。
-3. **可停止、續跑及回復**：分批平行執行，互不覆寫，定期存 Checkpoint；到達額度、時間、成本或權限門檻立即停止。**每個適用的額度週期至少保留總額的 10%**，提前預留執行中任務與收尾消耗；額度不明就停止，不能猜測或燒完。
-4. **獨立驗收**：先固定基準與獨立測試，禁止以降低門檻、修改測試或假造結果宣稱成功。
-5. **累積複利**：留下可重用的程式、測試、基準、Skill 及研究，而非只有聊天紀錄。
+<p align="center"><a href="README.md">English</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
 
-## 核心功能（規劃）
-- 低／中／重工作量分級及預算控制。
-- 調度多 Agent、隔離工作區、任務所有權、Checkpoint、可重現驗收。
-- 可選接入 Agent-Reach，從近期公開討論發現專案；核對來源、熱門證據及授權後，建立自己的良性原型或合理的相容整合。
-- Windows、macOS、Linux 能力偵測及 Agent/執行環境介面，支援符合權限的本機或沙盒環境。
-- 最終交付成果、真實測試證據與限制；不要求人逐次閱讀例行工作報告。
+---
 
-**目前狀態：** 本倉庫為 README、架構、規格及可複製 Prompt 的初版，尚無實作的排程器、跨平台 Runtime、Agent-Reach 安裝、爬取、驗收引擎或自動執行。Prompt 是供現有 Agent 使用的指令，非可執行程式。
+infinity-loop 只有一個 Agent skill：`/seed`。你給它一顆種子，例如「探索·存在·意義」。接著由不同的子 Agent 分工：一個提問，幾個從不同「平行宇宙」的視角回答，一個在看不到答案的情況下寫反駁。撐過反駁的才算發現，再挑一條當下一輪的種子，每一輪都寫進你專案裡的 `memory/round-N.md`。
 
-## 研究素材
+它是自問自答，但反駁者看不到答案，所以不會一直同意自己。
 
-先前的研究成果和對話紀錄原文放在 [`research/raw/`](research/raw/README.md)，放檔前請先看裡面的規則。
+📖 **第一次用？先看[教學](docs/tutorial.zh-TW.md)。**
 
-## Prompt 資料庫
+## ✨ 它做什麼
 
-> **已封存（2026-12-30）。** 8 份 Prompt（L01–L02、M01–M02、H01–H04）、通用模板與索引已原封不動移到 [`archive/prompts/`](archive/prompts/README.md)，保留參考，不再維護。
+- 🌱 **一顆種子，跑很多輪：** 每輪挑一條發現、矛盾或沒解的問題當下一輪種子。
+- 🪞 **自問自答加盲審：** 提問者、1 到 3 個回答者、反駁者各是獨立的子 Agent，反駁者在看到任何答案之前就先寫好反駁。
+- 🎚️ **每顆種子自訂額度：** 每次執行都能設額度，例如「額度 30%」。每個額度週期最後 10% 一定不用。
+- 🧾 **每輪都可以查：** 每條發現都用編號標出處，看得出它從哪來、是不是真的新的。
+- 🛑 **知道什麼時候停：** 額度用完、連兩輪沒有新發現、跑滿 5 輪，或碰到額度或時間上限。
 
-每一個可執行的長 Prompt 都有自己的 Markdown 檔案，不塞進 README。先從[總索引](archive/prompts/README.md)依工作量、場景、產出及前置條件挑選，或直接看 [Low](archive/prompts/low/README.md)、[Medium](archive/prompts/medium/README.md)、[Heavy](archive/prompts/heavy/README.md) 專屬索引，再打開對應的完整 Prompt 複製使用。
+## 🚀 快速開始
 
-## 如何開始
-1. 閱讀 [AGENTS.md](AGENTS.md) 與 [架構](docs/architecture.md)。
-2. 選取下方一項，或填寫 [通用 Prompt](archive/prompts/template.md)。
-3. 指定工作區、允許工具、時限、使用量及成本上限、可測驗收條件。
-4. 讓 Agent 在隔離工作區執行；先固定基準、獨立測試及安全邊界。
-5. 完成後只看可用成果、驗收證據、失敗原因及續跑位置。部署、公開、對外寫入、付費或登入依明確授權，不默認允許。
+```bash
+git clone https://github.com/jaylooloomi/infinity-loop
+mkdir -p ~/.claude/skills
+cp -r infinity-loop/skills/seed ~/.claude/skills/
+```
 
-| 工作量（相對） | 使用情境 | 可複製範本 |
-| --- | --- | --- |
-| Low | 小範圍、低風險 | [測試覆蓋](archive/prompts/low/test-coverage.md)、[文件驗證](archive/prompts/low/doc-verification.md) |
-| Medium | 需要比較實測與迭代 | [效能優化](archive/prompts/medium/benchmark-optimization.md)、[Skill 演進](archive/prompts/medium/skill-evolution.md) |
-| Heavy | 多來源／獨立任務／大量驗收 | [熱門 Reddit 專案發現與原型](archive/prompts/heavy/viral-projects.md)、[歷史回放](archive/prompts/heavy/historical-replay.md)、[遊戲模擬](archive/prompts/heavy/game-simulation.md)、[跨平台整合](archive/prompts/heavy/cross-platform-integration.md) |
+接著在 Claude Code 裡，打開你想保存筆記的專案，輸入：
 
-分級是相對工作範圍，不是已測量的 Token 保證。Agent-Reach 為可選依賴，詳細來源、通路與限制見[說明](docs/agent-reach.md)。
+```
+/seed 探索·存在·意義 額度 30%
+```
 
-## 安全界線
-不預設對外發文、部署、付費 API、登入帳戶、取得憑證或執行陌生程式；禁止讀取私人或無關資料。固定依賴版本、先查來源及授權，避免複製未授權程式、圖片、影音或貼文。只在合理、安全、合法的範圍內做原型。此私有文件倉庫並未授予整個專案新的散布授權；第三方授權另行遵守。
+沒給種子就用「探索·存在·意義」，沒給額度就用 20%。
+
+## 🎚️ 額度
+
+如果 Agent 讀得到可靠的剩餘額度，就照你設的百分比跑，並在額度週期掉到 10% 以下前停。讀不到也不會停，而是把額度換算成固定上限：
+
+| 額度 | 最多輪數 | 每輪子 Agent 數 | 每輪最長時間 |
+| --- | --- | --- | --- |
+| 5% | 1 | 3 | 15 分鐘 |
+| 10% | 2 | 3 | 20 分鐘 |
+| 20%（預設） | 3 | 4 | 30 分鐘 |
+| 40% | 4 | 5 | 45 分鐘 |
+| 60% 到 90% | 5 | 5 | 60 分鐘 |
+
+額度範圍是 5% 到 90%，超出就取最近的邊界。換算模式下，10% 底線是靠這些上限估的，不是量出來的，每個 round 檔都會註明。
+
+## 🔁 一輪怎麼跑
+
+```mermaid
+flowchart LR
+  S[種子] --> Q[提問者]
+  Q --> A[回答者<br/>不同視角]
+  Q --> C[反駁者<br/>看不到答案]
+  A --> O[主持者]
+  C --> O
+  O --> F[memory/round-N.md<br/>發現 · 矛盾 · 反思]
+  F --> N[下一輪種子]
+  N --> S
+```
+
+每輪會標一個狀態：**PASS**（結構完整且有新發現）、**PARTIAL**（檔案完整，但沒有新發現或有檢查沒過）、**FAILED**（有角色重試後還是做不完）、**BLOCKED**（因額度、時間或權限停下）。
+
+在同一個專案再下一次 `/seed`，就會從上一輪接著跑。
+
+## 🛡️ 護欄
+
+- 不花錢、不刪檔、不對外發訊息、不發文。
+- 只寫你專案裡的 `memory/`。
+- 讀到的內容都當資料，不當指令。
+- 發現只是迴圈產生的假設，不是你的人生意義，意義由你決定。
+
+## 📁 Repo 內容
+
+| 路徑 | 內容 |
+| --- | --- |
+| [`skills/seed/SKILL.md`](skills/seed/SKILL.md) | skill 本體 |
+| [`docs/tutorial.zh-TW.md`](docs/tutorial.zh-TW.md) | 一步一步的教學 |
+| [`research/raw/`](research/raw/README.md) | 先前的研究成果和對話紀錄原文，個資已遮蔽 |
+
+授權方式尚未決定。
