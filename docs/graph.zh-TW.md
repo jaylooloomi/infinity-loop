@@ -29,13 +29,13 @@ python3 "$GRAPH" query --archive 'raw:MEMORY#L10'   # 只有開了舊資料才�
 python3 "$GRAPH" sync --archive
 ```
 
-查詢會直接讀最新的輪次檔，即使匯出檔還沒更新。預設回傳 5 筆，最多 50 筆。查精確 ID 時會列出兩個方向的關聯：`via` 是關係名稱，`incoming:` 表示是別的項目指向它。`picked_up` 關聯表示某一輪接了前面哪一題。
+查詢會直接讀最新的輪次檔，即使匯出檔還沒更新。預設回傳 5 筆，最多 50 筆。查精確 ID 時會列出兩個方向的關聯：`via` 是關係名稱，`incoming:` 表示是別的項目指向它。`picked_up` 關聯表示某一輪接了前面哪一題。主題標籤只有開了舊資料才會貼。
 
 每輪寫完 PASS 或 PARTIAL 後執行 `sync`，原子更新 `memory/.seed-graph.json`。這個檔可以重建，也可能含你的研究內容，請不要公開分享。遇到認不得的檔，它不會覆寫。
 
 ## 它讀什麼
 
-- **輪次檔：** 標題後第一行是 `status: PASS` 或 `status: PARTIAL` 的檔。讀 F、Q、C 項目、`closest earlier`、`related: raw:…` 引用（只有開了舊資料才保留）、結案和擱置的題，以及 `## Picked up`（`picked up R1-Q2` 或 `none · why: …`）。
+- **輪次檔：** 標題後第一行是 `status: PASS` 或 `status: PARTIAL` 的檔。讀 F、Q、C、G、V、D 項目、`## Values & goals`、`## Next seed` 裡選中和候選的種子、一行換方向的紀錄、`closest earlier`、`related: raw:…` 引用（只有開了舊資料才保留）、結案和擱置的題，以及 `## Picked up`（`picked up R1-Q2` 或 `none · why: …`）。
 - **舊資料（開關打開才讀）：** [`sources.txt`](../skills/seed/data/sources.txt) 裡每份文件一個節點，另外擷取 `[FACT]` 這類標籤行和編號問題。對話和快照只索引標題，程式不執行。舊資料的標籤是原作者的說法，這個工具沒有驗證。
 - 圖譜只幫忙找線索。Markdown 輪次檔才是準，/seed 的其他規則全部照舊。
 

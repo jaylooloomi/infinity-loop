@@ -145,6 +145,36 @@ class InstalledTests(unittest.TestCase):
         self.assertEqual((nodes["R5"]["picked_up"], nodes["R5"]["picked_up_raw"]), ("invalid", "R9-Q9"))
         self.assertEqual(nodes["R6"]["picked_up_why"], "nothing fits")
 
+    def test_values_goals_and_direction(self):
+        self.write(1, "- R1-Q1 Why anything · closest earlier: none\n- R1-Q2 Meaning · closest earlier: none\n"
+                      "## Values & goals\n- cares about: 意義\n- progress means: new questions\n"
+                      "- changed since R0: no change\n## Next seed\nchosen: 時間 · why: open\n"
+                      "- candidate: 記憶 · dropped because later\n")
+        self.write(2, "- R2-V1 Honesty over answers · closest earlier: none\n"
+                      "- R2-G1 Map what I avoid · closest earlier: none\n"
+                      "- R2-D1 Exploring means changing the question · was: answering it · closest earlier: none\n"
+                      "## Values & goals\n- cares about: honesty\n- progress means: a changed question\n"
+                      "- changed since R1: cares about · why: R2-V1\n"
+                      "## Picked up\nnone · why: direction changed\n"
+                      "## Open questions\n- all earlier open questions shelved: direction changed because R2-D1\n")
+        self.cli("sync")
+        nodes = {n["id"]: n for n in json.loads(self.cache.read_text(encoding="utf8"))["nodes"]}
+        self.assertEqual(nodes["R1"]["values"]["cares about"], "意義")
+        self.assertEqual(nodes["R1"]["next"], "時間 · why: open")
+        self.assertEqual(nodes["R1"]["candidates"], ["記憶 · dropped because later"])
+        self.assertEqual(nodes["R2"]["values"]["progress means"], "a changed question")
+        self.assertEqual(nodes["R2"]["values"]["changed"], "cares about · why: R2-V1")
+        self.assertEqual([nodes[k]["kind"] for k in ("R2-V1", "R2-G1", "R2-D1")],
+                         ["value", "goal", "redefinition"])
+        self.assertEqual(nodes["R2"]["direction_changed"], "direction changed because R2-D1")
+        for q in ("R1-Q1", "R1-Q2"):
+            self.assertEqual(nodes[q]["state"], "shelved")
+        self.assertEqual(nodes["R2"]["picked_up"], "none")
+        self.assertFalse(any(t.startswith("topic:") for n in nodes.values() for _, t in n["links"]))
+        self.cli("sync", "--archive")
+        tagged = {n["id"]: n for n in json.loads(self.cache.read_text(encoding="utf8"))["nodes"]}
+        self.assertIn(["topic", "topic:meaning"], tagged["R1-Q2"]["links"])
+
     def test_foreign_cache(self):
         self.memory.mkdir()
         self.cache.write_text("[]")
