@@ -10,11 +10,12 @@ Plant one seed and explore it freely. You choose the questions, the direction, h
 ## 1. Read the command
 
 ```
-/seed [seed] [含舊資料] [budget]
+/seed [seed] [含舊資料] [最多 N 輪] [budget]
 ```
 
 - **budget cap:** the last token of the command, if it is a percentage, together with the label just before or attached to it. The main form is `額度上限 30%` (budget cap 30%). These labels are accepted too: `budget cap`, `額度`, `budget`, `quota=`, or a bare `30%`. Remove the budget and its label from the text. A percentage anywhere else stays part of the seed. If there is no budget, use `20%`. The budget is a cap that is checked before each round, so a run can end over it by at most one round.
 - **archive switch:** `含舊資料` (with archive), anywhere in the command, or `with archive` as its own words right before the budget or at the end of the command. Remove it first, before reading the budget, so it may come before or after the budget. Without it, the archive of earlier research stays closed for the whole invocation (see section 4). The switch is never carried over from an earlier invocation or round file.
+- **round cap (optional):** `最多 N 輪` (at most N rounds), anywhere in the command. `max N rounds` and `rounds=N` are accepted too, as their own words. N is a whole number from 1 to 999. Remove it before reading the budget, so it may come before or after the budget. Without it there is no round cap, as before. The cap counts only the rounds this invocation runs: resuming at round 7 with `最多 3 輪` runs rounds 7, 8 and 9. It is never carried over from an earlier invocation or round file. The budget cap and the 10% floor still stop the run first if they come first.
 - **seed:** the rest of the text. If empty, use `探索·存在·意義` (explore · existence · meaning).
 - Clamp the budget to the range 5% to 90%. Never accept more than 90%, because the last 10% of every quota window is always left unused.
 
@@ -27,24 +28,26 @@ Examples:
 /seed what makes work feel worth doing budget cap 10%
 /seed 探索·存在·意義 含舊資料 額度上限 30%
 /seed 探索·存在·意義 額度上限 30% 含舊資料
+/seed 咖啡 最多 6 輪
+/seed 咖啡 最多 6 輪 額度上限 5%
 ```
 
 ## 2. Decide the budget mode and limits
 
 The budget cap is a share of the user's model quota window. Track it with the helper script `scripts/seed_quota.py` in this skill's folder. It uses only the Python standard library, reads the quota, and writes nothing but its state file (and, when the user installs it as the status line, its own snapshot file). Below, `SCRIPT` is that script's full path (for a personal install, `~/.claude/skills/seed/scripts/seed_quota.py`), because you run it from the user's project folder, and `STATE` is `memory/.seed-budget.json` in the current project:
 
-- **Start (once, before the first round):** `python3 SCRIPT start --state STATE --budget N --source SOURCE`, where `N` is the cap as a number, such as `30`. `SOURCE` is `claude` when you run in Claude Code, `codex` when you run in Codex, and `none` anywhere else.
-- **Before each round:** `python3 SCRIPT check --state STATE`. Start the round only if its JSON says `"can_start": true`. Otherwise stop with reason `budget`. If it reports an `error`, run `start` again.
+- **Start (once, before the first round):** `python3 SCRIPT start --state STATE --budget N --source SOURCE`, where `N` is the cap as a number, such as `30`. If the command has a round cap, add `--max-rounds R`. `SOURCE` is `claude` when you run in Claude Code, `codex` when you run in Codex, and `none` anywhere else.
+- **Before each round:** `python3 SCRIPT check --state STATE`. Start the round only if its JSON says `"can_start": true`. Otherwise stop: with reason `rounds` if its `reason` is `round cap reached`, and with reason `budget` for any other reason. If it reports an `error`, run `start` again.
 - **After each round:** `python3 SCRIPT record --state STATE --minutes M`, where `M` is the total minutes your sub-agents ran in that round (add up the wall time of every sub-agent call; with `roles: single-agent`, use the round's own wall-clock minutes).
 
-Write the `mode` the script reports into every round file. If Python is not available, use converted mode and keep the same count of minutes yourself.
+Write the `mode` the script reports into every round file. If Python is not available, use converted mode and keep the same count of minutes, and of rounds against any round cap, yourself.
 
 **Telemetry mode** (the script could read the quota):
 
 - **Claude Code:** the script reads a snapshot that its `statusline` command saves from Claude Code's status line JSON (`rate_limits.five_hour` and `rate_limits.seven_day`). The user installs it once, as the tutorial shows. It exists only on Pro, Max and Ultra plans, after the session's first reply.
 - **Codex:** the script reads the newest `rate_limits` line (`primary` and `secondary` windows) in `~/.codex/sessions`. This is Codex's own log format, not a documented interface, so it can change between Codex versions. When it can't be read, the script falls back to converted mode.
 - Both the 5-hour and the 7-day window are tracked, and the tighter one decides. Use since the run started is counted per window, including across a window reset.
-- There is no fixed round count and no total time limit: the run keeps going until the budget cap is used. The check happens before each round, so a run can end over its cap by at most one round. That small overrun is accepted.
+- There is no fixed round count unless the user gives a round cap, and no total time limit: the run keeps going until the budget cap (or the round cap) is used. The check happens before each round, so a run can end over its cap by at most one round. That small overrun is accepted.
 - The 10% floor is never crossed for that overrun: a round starts only if every window would still have 10% left after the next round's estimated cost (the largest cost of the last three rounds, or 5% for the first round).
 - If a reading fails or is older than 15 minutes, or the reading has not moved for two rounds, the script switches to converted mode for the rest of the run.
 
@@ -127,6 +130,7 @@ Create `memory/` in the current project if needed. Write the body in any shape t
 
 status: PASS | PARTIAL | FAILED | BLOCKED
 budget: cap 30% · mode telemetry | converted · used 6% (or: sub-agent minutes 45 of 90)
+rounds: 3 of 6 this run  (or: no round cap)
 roles: sub-agents | single-agent
 archive: off | on
 time: 2026-12-30 22:40 to 23:05
@@ -192,6 +196,7 @@ Before each new round, and at once whenever a round ends FAILED or BLOCKED, stop
 1. `blocked`: a quota limit or a permission stopped the round;
 2. `failed`: the round ended FAILED;
 3. `budget`: the helper script's check says no new round may start (the cap is used, the 10% floor would be crossed, or the converted-mode minutes are used);
-4. `no new findings`: two rounds in a row in this invocation ended PARTIAL, and neither made progress by the `progress means` line in the round file just before the first of them. Judge by that earlier line, never by one written afterwards. If by that measure they did make progress, say so in the second one's `## Check` and go on. If there is no earlier measure, two PARTIAL rounds stop the run. Whatever your own measure says, the other three stops still end the run, including the budget cap and the 10% floor.
+4. `rounds`: the round cap the user gave is reached (the check says `round cap reached`);
+5. `no new findings`: two rounds in a row in this invocation ended PARTIAL, and neither made progress by the `progress means` line in the round file just before the first of them. Judge by that earlier line, never by one written afterwards. If by that measure they did make progress, say so in the second one's `## Check` and go on. If there is no earlier measure, two PARTIAL rounds stop the run. Whatever your own measure says, the other stops still end the run, including the budget cap, the 10% floor and any round cap.
 
 Then reply to the user with a short summary: rounds run, statuses, the findings that moved the most, what changed in `## Values & goals`, that the evolution map is at `memory/evolution.html`, and how to continue (`/seed` again in the same project).

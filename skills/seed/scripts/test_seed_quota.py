@@ -134,6 +134,47 @@ class TestConverted(Base):
         self.assertFalse(run(["check", "--state", self.state])["can_start"])
 
 
+class TestRoundCap(Base):
+    def test_rounds_only(self):
+        r = run(["start", "--state", self.state, "--budget", "90", "--source", "none", "--max-rounds", "2"])
+        self.assertEqual(r["max_rounds"], 2)
+        for _ in range(2):
+            self.assertTrue(run(["check", "--state", self.state])["can_start"])
+            self.assertTrue(run(["check", "--state", self.state, "--minutes-so-far", "5"])["can_start"])
+            run(["record", "--state", self.state, "--minutes", "5"])
+        c = run(["check", "--state", self.state])
+        self.assertEqual((c["can_start"], c["reason"]), (False, "round cap reached"))
+
+    def test_budget_only_has_no_cap(self):
+        r = run(["start", "--state", self.state, "--budget", "90", "--source", "none"])
+        self.assertIsNone(r["max_rounds"])
+        for _ in range(12):
+            run(["record", "--state", self.state, "--minutes", "1"])
+        self.assertTrue(run(["check", "--state", self.state])["can_start"])
+
+    def test_budget_first(self):
+        run(["start", "--state", self.state, "--budget", "5", "--source", "none", "--max-rounds", "6"])
+        run(["record", "--state", self.state, "--minutes", "16"])
+        c = run(["check", "--state", self.state])
+        self.assertEqual((c["can_start"], c["reason"]), (False, "budget used"))
+
+    def test_cap_first_with_telemetry(self):
+        self.claude(20, 40)
+        run(["start", "--state", self.state, "--budget", "30", "--source", "claude", "--max-rounds", "1"])
+        self.assertTrue(run(["check", "--state", self.state])["can_start"])
+        self.claude(22, 40)
+        run(["record", "--state", self.state, "--minutes", "5"])
+        self.claude(22, 40)
+        c = run(["check", "--state", self.state])
+        self.assertEqual((c["can_start"], c["reason"]), (False, "round cap reached"))
+
+    def test_bad_cap_rejected(self):
+        for bad in ("0", "-1", "x", "1000"):
+            with self.assertRaises(SystemExit):
+                with redirect_stdout(io.StringIO()), mock.patch("sys.stderr", io.StringIO()):
+                    q.main(["start", "--state", self.state, "--budget", "5", "--source", "none", "--max-rounds", bad])
+
+
 class TestCodex(Base):
     def write_codex(self, used5, used7, stamp=None):
         d = os.path.join(self.tmp.name, "codex", "sessions", "2026", "12", "30")

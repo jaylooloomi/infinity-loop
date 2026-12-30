@@ -35,7 +35,7 @@ A query reads the latest round files directly, even if the export is out of date
 
 ## Evolution map
 
-`sync` also writes `memory/evolution.html`, an offline page with no outside resources. Pass `--lang zh-TW`, `ja`, `ko` or `en` for its labels. It shows the path of seeds and dropped candidates, how `## Values & goals` change, goals, values and redefinitions, picked-up, shelved and closed questions, changes of direction, and the source file of each item. It refuses to overwrite an `evolution.html` it didn't write.
+`sync` also writes `memory/evolution.html`, an offline page with no outside resources. Pass `--lang zh-TW`, `ja`, `ko` or `en` for its labels. It shows the path of seeds and dropped candidates, how `## Values & goals` change, goals, values and redefinitions, picked-up, shelved and closed questions, changes of direction, and the source file of each item. Why the run stopped, such as reaching the round cap, is shown on the last round. It refuses to overwrite an `evolution.html` it didn't write.
 
 ## What it reads
 

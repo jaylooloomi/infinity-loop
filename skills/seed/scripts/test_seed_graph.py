@@ -210,6 +210,15 @@ class InstalledTests(unittest.TestCase):
         self.assertTrue(data["archive"])
         self.assertEqual(data["rounds"][1]["cites"][0]["id"], "raw:discoveries-R06#L2")
 
+    def test_stop_reason_on_map(self):
+        self.write(1, "- R1-Q1 a · closest earlier: none\n")
+        text = (self.memory / "round-1.md").read_text(encoding="utf8").replace("budget: 20%\n", "budget: 20%\nnext: stop · rounds\n")
+        (self.memory / "round-1.md").write_text(text, encoding="utf8")
+        self.cli("sync", "--lang", "zh-TW")
+        _, data = self.page_data()
+        self.assertEqual(data["rounds"][0]["stop"], "rounds")
+        self.assertEqual(data["labels"]["stops"]["rounds"], "達到輪數上限")
+
     def test_full_width_colons(self):
         self.write(1, "- R1-Q1 a · closest earlier: none\n- R1-C1 x vs y · closest earlier: none\n"
                       "## Values & goals\n- cares about：時間\n## Next seed\nchosen：記憶 · why：試試\n"
