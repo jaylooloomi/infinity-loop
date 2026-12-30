@@ -33,6 +33,10 @@ python3 "$GRAPH" sync --archive
 
 `sync` は PASS か PARTIAL のラウンドを書いた後に実行し、`memory/.seed-graph.json` を安全に書き換えます。このファイルは作り直せますが、研究内容を含むことがあるので公開しないでください。見覚えのないファイルは上書きしません。
 
+## 進化マップ
+
+`sync` は `memory/evolution.html` も書きます。外部リソースを使わないオフラインのページです。ラベルの言語は `--lang zh-TW`、`ja`、`ko`、`en` で選びます。種の道のりと見送った候補、`## Values & goals` の変化、目標・価値・再定義、引き受け・保留・解決した問い、方向転換、各項目の出典ファイルを示します。自分が書いていない `evolution.html` は上書きしません。
+
 ## 読むもの
 
 - **ラウンドファイル：** タイトルの次の行が `status: PASS` か `status: PARTIAL` のファイル。F・Q・C・G・V・D 項目、`## Values & goals`、`## Next seed` の選んだ種と候補、1 行の方向転換、`closest earlier`、`related: raw:…` の引用（スイッチを入れたときだけ保持）、解決済み・保留の問い、`## Picked up`（`picked up R1-Q2` または `none · why: …`）を読みます。

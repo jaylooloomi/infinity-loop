@@ -33,6 +33,10 @@ A query reads the latest round files directly, even if the export is out of date
 
 `sync` runs after each PASS or PARTIAL round and atomically rewrites `memory/.seed-graph.json`. That file can be rebuilt and may hold your research, so don't share it publicly. It refuses to overwrite a file it doesn't recognize.
 
+## Evolution map
+
+`sync` also writes `memory/evolution.html`, an offline page with no outside resources. Pass `--lang zh-TW`, `ja`, `ko` or `en` for its labels. It shows the path of seeds and dropped candidates, how `## Values & goals` change, goals, values and redefinitions, picked-up, shelved and closed questions, changes of direction, and the source file of each item. It refuses to overwrite an `evolution.html` it didn't write.
+
 ## What it reads
 
 - **Round files:** files whose first line after the title is `status: PASS` or `status: PARTIAL`. It reads the F, Q, C, G, V and D items, `## Values & goals`, the chosen and candidate seeds under `## Next seed`, a one-line change of direction, `closest earlier`, `related: raw:…` citations (kept only with the archive switch), closed and shelved questions, and `## Picked up` (`picked up R1-Q2` or `none · why: …`).

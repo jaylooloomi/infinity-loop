@@ -156,6 +156,10 @@ How to read it quickly:
 - **Sources** lists every web page the round used, so you can check it.
 - **Next seed** shows the seed it chose, why, and the candidates it dropped.
 
+### The evolution map
+
+After every round, `/seed` also updates `memory/evolution.html`. Open it in any browser, offline. It shows the path of chosen seeds with the dropped candidates branching off, a table of how `## Values & goals` changed from round to round, the goals, values and redefinitions, which questions were picked up, shelved or closed, and every change of direction. Each item names the round file it came from. Earlier research appears only in a run with `含舊資料`.
+
 ## 6. What the status means
 
 | Status | Meaning |

@@ -33,6 +33,10 @@ python3 "$GRAPH" sync --archive
 
 每輪寫完 PASS 或 PARTIAL 後執行 `sync`，原子更新 `memory/.seed-graph.json`。這個檔可以重建，也可能含你的研究內容，請不要公開分享。遇到認不得的檔，它不會覆寫。
 
+## 演化圖
+
+`sync` 也會寫 `memory/evolution.html`，一份不連任何外部資源的離線頁面。用 `--lang zh-TW`、`ja`、`ko` 或 `en` 選標籤語言。內容有種子路徑和被放棄的候選、`## Values & goals` 怎麼變、目標、價值和重新定義、被接、擱置和結案的題、換方向，以及每一項的來源檔。不是它寫的 `evolution.html` 不會被覆寫。
+
 ## 它讀什麼
 
 - **輪次檔：** 標題後第一行是 `status: PASS` 或 `status: PARTIAL` 的檔。讀 F、Q、C、G、V、D 項目、`## Values & goals`、`## Next seed` 裡選中和候選的種子、一行換方向的紀錄、`closest earlier`、`related: raw:…` 引用（只有開了舊資料才保留）、結案和擱置的題，以及 `## Picked up`（`picked up R1-Q2` 或 `none · why: …`）。

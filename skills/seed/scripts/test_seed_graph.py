@@ -175,6 +175,63 @@ class InstalledTests(unittest.TestCase):
         tagged = {n["id"]: n for n in json.loads(self.cache.read_text(encoding="utf8"))["nodes"]}
         self.assertIn(["topic", "topic:meaning"], tagged["R1-Q2"]["links"])
 
+    def page_data(self):
+        text = (self.memory / "evolution.html").read_text(encoding="utf8")
+        blob = text.split('id="data">', 1)[1].split("</script>", 1)[0]
+        return text, json.loads(blob)
+
+    def test_evolution_map(self):
+        self.write(1, "- R1-Q1 Why </script><script>alert(1)</script> · closest earlier: none\n"
+                      "## Values & goals\n- cares about: time\n- progress means: more questions\n"
+                      "## Next seed\nchosen: memory · why: test R1-Q1\n- candidate: death · dropped because later\n")
+        self.write(2, "- R2-V1 Change over answers · closest earlier: none · related: raw:discoveries-R06#L2\n"
+                      "## Values & goals\n- cares about: change\n- progress means: a better question\n"
+                      "- changed since R1: cares about · why: R2-V1\n"
+                      "## Picked up\nnone · why: direction changed\n"
+                      "## Open questions\n- all earlier open questions shelved: direction changed because R2-V1\n")
+        (self.memory / "round-3.md").write_text("# Round 3: x\n\nstatus: BLOCKED\nnext: stop · blocked\n", encoding="utf8")
+        self.cli("sync", "--lang", "zh-TW")
+        text, data = self.page_data()
+        self.assertTrue(text.startswith("<!DOCTYPE html>\n" + g.MARK))
+        self.assertNotRegex(text, r"(?:src|href)\s*=\s*[\"']?(?:https?:)?//")
+        self.assertNotIn("<script>alert", text)
+        self.assertEqual(data["labels"]["title"], "/seed 演化圖")
+        r1, r2 = data["rounds"]
+        self.assertEqual((r1["next"], r1["candidates"]), ("memory · why: test R1-Q1", ["death · dropped because later"]))
+        self.assertEqual((r1["values"]["cares about"], r2["values"]["cares about"]), ("time", "change"))
+        self.assertEqual(r2["direction"], "direction changed because R2-V1")
+        self.assertEqual([i["kind"] for i in r2["items"]], ["value"])
+        self.assertEqual(r2["cites"], [])
+        self.assertEqual(data["questions"][0]["state"], "shelved")
+        self.assertEqual([(o["n"], o["status"]) for o in data["other"]], [(3, "BLOCKED")])
+        self.assertNotIn('"id": "raw:', json.dumps(data))
+        self.cli("sync", "--archive")
+        _, data = self.page_data()
+        self.assertTrue(data["archive"])
+        self.assertEqual(data["rounds"][1]["cites"][0]["id"], "raw:discoveries-R06#L2")
+
+    def test_full_width_colons(self):
+        self.write(1, "- R1-Q1 a · closest earlier: none\n- R1-C1 x vs y · closest earlier: none\n"
+                      "## Values & goals\n- cares about：時間\n## Next seed\nchosen：記憶 · why：試試\n"
+                      "- candidate：死亡 · dropped because 以後\n")
+        self.write(2, "- R2-F1 b · closest earlier: none\n## Picked up\nnone · why：沒適合的\n"
+                      "## Open questions\n- all earlier open questions shelved：換方向\n")
+        self.cli("sync")
+        _, data = self.page_data()
+        r1, r2 = data["rounds"]
+        self.assertEqual((r1["values"]["cares about"], r1["next"]), ("時間", "記憶 · why：試試"))
+        self.assertEqual(r1["candidates"], ["死亡 · dropped because 以後"])
+        self.assertEqual([i["kind"] for i in r1["items"]], ["contradiction"])
+        self.assertEqual((r2["picked"], r2["picked_why"], r2["direction"]), ("none", "沒適合的", "換方向"))
+
+    def test_foreign_evolution_page(self):
+        self.memory.mkdir()
+        page = self.memory / "evolution.html"
+        page.write_text("<p>mine</p>", encoding="utf8")
+        self.cli("sync", fail=True)
+        self.assertEqual(page.read_text(encoding="utf8"), "<p>mine</p>")
+        self.assertFalse(self.cache.exists())
+
     def test_foreign_cache(self):
         self.memory.mkdir()
         self.cache.write_text("[]")
