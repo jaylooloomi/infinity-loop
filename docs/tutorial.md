@@ -47,23 +47,23 @@ The budget is the last word, if it is a percentage, together with its label (`�
 
 The budget is the share of your quota window that this run may use, from 5% to 90%. Anything above 90% is treated as 90%, because the last 10% of each window is always left unused.
 
-**When the agent can read your remaining quota reliably (telemetry mode):** it notes how much is left at the start, then before each round checks that the round fits both your budget and the 10% floor. If it doesn't fit, the run stops with reason `budget`.
+**When the agent can read your remaining quota reliably (telemetry mode):** there is no fixed number of rounds. It notes how much is left at the start, and before each round checks how much it has used. While it has used less than your budget, it starts another round, so a run can end slightly over budget, by at most the cost of its last round. It never starts a round that would take the window under 10%. When the budget is used, the run stops with reason `budget`.
 
-**When it can't (converted mode):** the run does not stop. The budget turns into hard limits from this table, using the largest row that does not exceed your budget:
+**When it can't (converted mode):** the run does not stop. The budget caps the number of rounds, using the largest row of this table that does not exceed your budget:
 
-| Budget | Max rounds | Sub-agents per round | Max time per round |
-| --- | --- | --- | --- |
-| 5% | 1 | 3 | 15 min |
-| 10% | 2 | 3 | 20 min |
-| 20% (default) | 3 | 4 | 30 min |
-| 40% | 4 | 5 | 45 min |
-| 60% to 90% | 5 | 5 | 60 min |
+| Budget | Max rounds (only when quota can't be read) | Sub-agents per round |
+| --- | --- | --- |
+| 5% | 1 | 3 |
+| 10% | 2 | 3 |
+| 20% (default) | 4 | 4 |
+| 40% | 8 | 5 |
+| 60% to 90% | 12 | 5 |
 
-Telemetry mode uses the same row for sub-agents and time per round, with up to 5 rounds.
+Both modes use the row's sub-agents per round. The rounds column is used only in converted mode.
 
-So `額度 30%` in converted mode uses the 20% row: 3 rounds, 4 sub-agents, 30 minutes each. In this mode the 10% floor is estimated from the limits, not measured. In either mode, if the platform reports a usage limit or a round runs over its time, the run stops as `BLOCKED`.
+So `額度 30%` in converted mode uses the 20% row: up to 4 rounds with 4 sub-agents each. In this mode the 10% floor is estimated from the round cap, not measured. In either mode, if the platform reports a usage limit, the run stops as `BLOCKED`.
 
-Whatever the budget, a run never goes past 5 rounds, 5 sub-agents per round or 60 minutes per round.
+Whatever the budget, a round has at most 5 sub-agents, and each sub-agent call gets at most 60 minutes. A sub-agent that runs past 60 minutes counts as a failed call and is retried once. There is no limit on a round's or a run's total time.
 
 ## 4. What happens in a round
 
@@ -84,7 +84,7 @@ Each round is one file. The header is the checkpoint:
 status: PASS
 budget: requested 30% · mode converted · left at start unknown · left now unknown
 roles: sub-agents
-limits: round 2 of 3 · 4 sub-agents · max 30 min per round
+limits: round 2 · 4 sub-agents · max 60 min per sub-agent
 time: 2026-12-30 22:40 to 23:05
 next: 被遺忘的善行還算不算有意義
 ```
@@ -112,7 +112,7 @@ How to read it quickly:
 | **PASS** | Every structural check holds and the round has at least one new finding. |
 | **PARTIAL** | The file is complete, but a check failed or nothing new turned up. |
 | **FAILED** | A role could not finish after its retry (or with no retries left), or a required section is missing. The run stops. |
-| **BLOCKED** | Quota, time or permission stopped the run before the round finished. The run stops. |
+| **BLOCKED** | A quota limit or permission stopped the run before the round finished. The run stops. |
 
 The checks are about structure, not truth: questions cite earlier items, findings cite an answer, an objection and a source, contradictions name both sides, new findings name their closest earlier finding, and a next seed or stop reason is written. Nobody can check a meaning of life, but anyone can check whether a claim came from somewhere.
 
@@ -130,11 +130,10 @@ Round numbers keep counting. The budget, the limits and the count of rounds with
 
 Before each new round, and right away when a round ends FAILED or BLOCKED, it checks and stops with one of these reasons written in the last file's `next` line:
 
-- `blocked`: a quota limit, the time limit or a permission stopped a round;
+- `blocked`: a quota limit or a permission stopped a round;
 - `failed`: a round ended FAILED;
-- `budget`: the next round would not fit the budget or the 10% floor, or, in converted mode, the table's round limit is reached;
-- `no new findings`: two rounds in a row in this run found nothing new;
-- `max rounds`: 5 rounds in this run.
+- `budget`: the budget is used or the next round would cross the 10% floor, or, in converted mode, the table's round cap is reached;
+- `no new findings`: two rounds in a row in this run found nothing new.
 
 If more than one holds, it writes the first one in this list.
 
