@@ -94,9 +94,15 @@ Look for `memory/round-*.md` in the current project (the project where /seed run
 
 Decide everything about the round yourself, and search the web whenever it helps: what to ask, which angles or "parallel universes" to try, how many sub-agents to start and what each one does. A loop that questions and answers itself tends to agree with itself, so it's worth deciding how this round will push back on its own answers. Without a sub-agent tool, do the work yourself and write `roles: single-agent` in the round file.
 
+Three rules keep the loop from spinning in place. They don't limit what you think about:
+
+1. **Sayings don't count.** Aphorisms, analogies and quotable lines about meaning go under `## Sayings`, if you want to keep them. They are never findings and never count as new. No round has to state a meaning or a lesson.
+2. **Questions can't pile up.** Every question stays open until a later round closes it (answered, `closed by RN-F2`) or shelves it (`shelved: <reason>`). From round 2 on, a round may open no more new questions than it closes or shelves. Round 1 may open up to 3, to get started. Before you write the file, shelve or drop extra questions until the count fits.
+3. **A checker reads the record.** Before you write the round file (and before your final summary to the user), start one checker sub-agent. Give it your draft `## Findings` and summary and the raw notes they came from (sub-agent outputs and pages read). It reports any number, count, name or definition in the summary that doesn't match the raw record, such as a best score written up as a total. Fix every mismatch before you write the file. Without a sub-agent tool, do this check yourself as a separate pass.
+
 ## 6. Write memory/round-N.md
 
-Create `memory/` in the current project if needed. Write the body in any shape that fits the round, in the user's language. Only the header, `## Findings`, `## Sources` and `## Next seed` are fixed, because resuming, the stop rule and anyone checking your work read them:
+Create `memory/` in the current project if needed. Write the body in any shape that fits the round, in the user's language. Only the header, `## Findings`, `## Open questions`, `## Check`, `## Sources` and `## Next seed` are fixed, because resuming, the stop rule and anyone checking your work read them:
 
 ```markdown
 # Round N: <seed>
@@ -114,6 +120,15 @@ next: <next seed>  (or: stop · <reason>)
 - RN-Q1 <a new question> · closest earlier: none
 - RN-C1 <a contradiction: A vs B> · closest earlier: R(N-2)-C1, differs because …
 
+## Open questions
+- R(N-1)-Q2 closed by RN-F1
+- R(N-2)-Q1 shelved: <reason>
+- RN-Q1 open
+- (every earlier question still open, carried forward)
+
+## Check
+checker: summary matches the raw record (or: fixed <what>)
+
 ## Sources
 - <address of each web page used> (or: none)
 
@@ -123,11 +138,11 @@ next: <next seed>  (or: stop · <reason>)
 
 **Every round ends with at least one new question (`RN-Q`) or contradiction (`RN-C`)** in `## Findings`, on any subject. It shows whether the loop is still moving or circling back to empty generalities.
 
-**What counts as new:** an item (finding, question or contradiction) is new only if no item in an earlier round says the same thing. Read all earlier round files for this check. For each item, name the closest earlier item (or `none`) and say in one line what differs. Restating, renaming or making an earlier item more general is not new.
+**What counts as new:** an item (finding, question or contradiction) is new only if no item in an earlier round says the same thing. Read all earlier round files for this check. For each item, name the closest earlier item (or `none`) and say in one line what differs. Restating, renaming or making an earlier item more general is not new, and neither is a saying (rule 1 in section 5).
 
 **Status:**
 
-- **PASS:** the round has at least one new item, including at least one new question or contradiction.
+- **PASS:** the round has at least one new item, including at least one new question or contradiction, the question count fits rule 2, and the checker found no unfixed mismatch.
 - **PARTIAL:** the round finished but has no new question or contradiction, or nothing new at all.
 - **FAILED:** the round could not produce its findings, even after retries. The run stops with reason `failed`.
 - **BLOCKED:** a quota limit or a permission stopped the round. The run stops with reason `blocked`.

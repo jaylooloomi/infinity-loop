@@ -86,6 +86,12 @@ Whatever the cap, each sub-agent call gets at most 60 minutes, and at most 5 sub
 
 The agent decides everything: what to ask, which angles to try, how many sub-agents to start, what each one does, and when to search the web. There is no template and no fixed set of roles. The only thing every round must produce is at least one new question or contradiction, so you can see whether the loop is moving.
 
+Three rules keep it from spinning in place, without limiting what it thinks about:
+
+- **Sayings don't count:** aphorisms, analogies and quotable lines go under `## Sayings` and never count as findings. No round has to state a meaning.
+- **Questions can't pile up:** from round 2 on, a round can open no more new questions than it closes or shelves. Round 1 may open up to 3.
+- **A checker reads the record:** before each round file is written, a checker sub-agent compares the summary with the raw notes, and any mismatched number, count or definition is fixed first.
+
 ## 5. Read memory/round-N.md
 
 Each round is one file. Most of it is free-form, but the header, `## Findings`, `## Sources` and `## Next seed` are always there:
@@ -106,6 +112,13 @@ next: 被遺忘的善行還算不算有意義
 - R2-Q1 被遺忘的善行還算不算有意義？ · closest earlier: none
 - R2-C1 R2-F1 vs R1-F3: … · closest earlier: none
 
+## Open questions
+- R1-Q2 closed by R2-F1
+- R2-Q1 open
+
+## Check
+checker: summary matches the raw record
+
 ## Sources
 - https://example.com/page-the-agent-read
 
@@ -116,6 +129,8 @@ next: 被遺忘的善行還算不算有意義
 How to read it quickly:
 
 - **Findings** holds what the round found (`F`), new questions (`Q`) and contradictions (`C`). The `closest earlier` part shows why each one counts as new.
+- **Open questions** carries every unanswered question forward, and shows which ones this round closed or shelved.
+- **Check** shows the checker's result.
 - **Sources** lists every web page the round used, so you can check it.
 - **Next seed** says what the next round will chase, and why.
 
@@ -123,7 +138,7 @@ How to read it quickly:
 
 | Status | Meaning |
 | --- | --- |
-| **PASS** | The round has at least one new item, including a new question or contradiction. |
+| **PASS** | The round has at least one new item, including a new question or contradiction, its question count fits, and the checker found nothing left to fix. |
 | **PARTIAL** | The round finished, but brought no new question or contradiction. |
 | **FAILED** | The round couldn't produce its findings, even after retries. The run stops. |
 | **BLOCKED** | A quota limit or permission stopped the round. The run stops. |

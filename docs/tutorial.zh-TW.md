@@ -86,6 +86,12 @@ cp -r /path/to/infinity-loop/skills/seed .claude/skills/
 
 全部由 Agent 自己決定：問什麼、從哪些角度切、開幾個子 Agent、每個做什麼、什麼時候上網查。沒有範本，也沒有固定角色。每輪唯一一定要交的，是至少一個新問題或一個矛盾，讓你看得出它有沒有在前進。
 
+另外有三條規則防它原地空轉，但不限制它想什麼：
+
+- **金句不算數：** 哲學金句、比喻和名言放在 `## Sayings`，永遠不算發現。沒有任何一輪需要硬寫出「意義」。
+- **問題不能越堆越多：** 從第 2 輪開始，每輪新開的問題不能比這輪結掉或擱置的多。第 1 輪最多可以開 3 個，讓它起步。
+- **核對子 Agent：** 每個 round 檔寫進去之前，會有一個核對子 Agent 拿摘要去對原始紀錄，數字、數量或定義對不上，就要先改好。
+
 ## 5. 看懂 memory/round-N.md
 
 每輪一個檔案。大部分內容格式自由，但開頭、`## Findings`、`## Sources` 和 `## Next seed` 一定會有：
@@ -106,6 +112,13 @@ next: 被遺忘的善行還算不算有意義
 - R2-Q1 被遺忘的善行還算不算有意義？ · closest earlier: none
 - R2-C1 R2-F1 vs R1-F3: … · closest earlier: none
 
+## Open questions
+- R1-Q2 closed by R2-F1
+- R2-Q1 open
+
+## Check
+checker: summary matches the raw record
+
 ## Sources
 - https://example.com/page-the-agent-read
 
@@ -116,6 +129,8 @@ next: 被遺忘的善行還算不算有意義
 快速看法：
 
 - **Findings** 放這輪的發現（`F`）、新問題（`Q`）和矛盾（`C`）。看 `closest earlier` 那段，就知道它為什麼算新的。
+- **Open questions** 把還沒答的問題一路帶下去，也寫出這輪結掉或擱置了哪些。
+- **Check** 是核對子 Agent 的結果。
 - **Sources** 列出這輪用到的每一個網頁，你可以自己去查。
 - **Next seed** 寫下一輪要追什麼，以及為什麼。
 
@@ -123,7 +138,7 @@ next: 被遺忘的善行還算不算有意義
 
 | 狀態 | 意思 |
 | --- | --- |
-| **PASS** | 這輪至少有一個新東西，而且包含一個新問題或矛盾。 |
+| **PASS** | 這輪至少有一個新東西，包含一個新問題或矛盾，問題數量符合規則，核對也沒有沒改好的地方。 |
 | **PARTIAL** | 這輪跑完了，但沒有新問題或矛盾。 |
 | **FAILED** | 重試後還是交不出發現。整次執行會停。 |
 | **BLOCKED** | 被平台的用量限制或權限擋下。整次執行會停。 |
