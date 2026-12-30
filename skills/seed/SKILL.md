@@ -97,7 +97,7 @@ Decide everything about the round yourself, and search the web whenever it helps
 Three rules keep the loop from spinning in place. They don't limit what you think about:
 
 1. **Sayings don't count.** Aphorisms, analogies and quotable lines about meaning go under `## Sayings`, if you want to keep them. They are never findings and never count as new. No round has to state a meaning or a lesson.
-2. **Questions can't pile up.** Every question stays open until a later round closes it (answered, `closed by RN-F2`) or shelves it (`shelved: <reason>`). From round 2 on, a round may open no more new questions than it closes or shelves. Round 1 may open up to 3, to get started. Before you write the file, shelve or drop extra questions until the count fits.
+2. **Questions can't pile up.** Every question stays open until a later round closes it (answered, `closed by RN-F2`) or shelves it (`shelved: <reason>`). From round 2 on, a round may open no more new questions than it closes or shelves. Round 1 may open up to 3, to get started. Before you write the file, shelve or drop extra questions until the count fits. A round that closes or shelves nothing can still pass with a new contradiction. Shelve a question only with a real reason written next to it, and a shelved question never counts as new.
 3. **A checker reads the record.** Before you write the round file (and before your final summary to the user), start one checker sub-agent. Give it your draft `## Findings` and summary and the raw notes they came from (sub-agent outputs and pages read). It reports any number, count, name or definition in the summary that doesn't match the raw record, such as a best score written up as a total. Fix every mismatch before you write the file. Without a sub-agent tool, do this check yourself as a separate pass.
 
 ## 6. Write memory/round-N.md
@@ -143,7 +143,7 @@ checker: summary matches the raw record (or: fixed <what>)
 **Status:**
 
 - **PASS:** the round has at least one new item, including at least one new question or contradiction, the question count fits rule 2, and the checker found no unfixed mismatch.
-- **PARTIAL:** the round finished but has no new question or contradiction, or nothing new at all.
+- **PARTIAL:** the round finished, but it has no new question or contradiction, or a rule-2 or checker problem is still unfixed.
 - **FAILED:** the round could not produce its findings, even after retries. The run stops with reason `failed`.
 - **BLOCKED:** a quota limit or a permission stopped the round. The run stops with reason `blocked`.
 
@@ -156,6 +156,6 @@ Before each new round, and at once whenever a round ends FAILED or BLOCKED, stop
 1. `blocked`: a quota limit or a permission stopped the round;
 2. `failed`: the round ended FAILED;
 3. `budget`: the helper script's check says no new round may start (the cap is used, the 10% floor would be crossed, or the converted-mode minutes are used);
-4. `no new findings`: two rounds in a row in this invocation ended PARTIAL (no new question or contradiction).
+4. `no new findings`: two rounds in a row in this invocation ended PARTIAL.
 
 Then reply to the user with a short summary: rounds run, statuses, the findings that moved the most, and how to continue (`/seed` again in the same project).

@@ -90,11 +90,11 @@ Three rules keep it from spinning in place, without limiting what it thinks abou
 
 - **Sayings don't count:** aphorisms, analogies and quotable lines go under `## Sayings` and never count as findings. No round has to state a meaning.
 - **Questions can't pile up:** from round 2 on, a round can open no more new questions than it closes or shelves. Round 1 may open up to 3.
-- **A checker reads the record:** before each round file is written, a checker sub-agent compares the summary with the raw notes, and any mismatched number, count or definition is fixed first.
+- **A checker reads the record:** before each round file and the final summary are written, a checker sub-agent compares the summary with the raw notes, and any mismatched number, count or definition is fixed first.
 
 ## 5. Read memory/round-N.md
 
-Each round is one file. Most of it is free-form, but the header, `## Findings`, `## Sources` and `## Next seed` are always there:
+Each round is one file. Most of it is free-form, but the header, `## Findings`, `## Open questions`, `## Check`, `## Sources` and `## Next seed` are always there:
 
 ```markdown
 # Round 2: 意義是否需要被記住
@@ -139,7 +139,7 @@ How to read it quickly:
 | Status | Meaning |
 | --- | --- |
 | **PASS** | The round has at least one new item, including a new question or contradiction, its question count fits, and the checker found nothing left to fix. |
-| **PARTIAL** | The round finished, but brought no new question or contradiction. |
+| **PARTIAL** | The round finished, but brought no new question or contradiction, or a question-count or checker problem is still unfixed. |
 | **FAILED** | The round couldn't produce its findings, even after retries. The run stops. |
 | **BLOCKED** | A quota limit or permission stopped the round. The run stops. |
 
