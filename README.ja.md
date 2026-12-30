@@ -1,5 +1,3 @@
-<h1 align="center"><img src="assets/infinity-loop-ja.jpg" width="100%" alt="Infinity Loop — 限りある命、果てなき探求。"></h1>
-
 <p align="center"><b>種をひとつ植えて、エージェントに何度も問い、答え、反論させる。</b></p>
 
 <p align="center">
@@ -11,6 +9,8 @@
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a></p>
+
+<h1 align="center"><img src="assets/infinity-loop-ja.jpg" width="100%" alt="Infinity Loop — 限りある命、果てなき探求。"></h1>
 
 ---
 
