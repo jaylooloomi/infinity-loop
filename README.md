@@ -1,6 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="200" alt="infinity-loop logo"></p>
-
-<h1 align="center">infinity-loop</h1>
+<h1 align="center"><img src="assets/infinity-loop-en.jpg" width="100%" alt="Infinity Loop — Finite Life. Infinite Exploration."></h1>
 
 <p align="center"><b>Plant one seed. Let agents ask, answer and argue, round after round.</b></p>
 

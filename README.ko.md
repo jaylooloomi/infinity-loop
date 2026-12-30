@@ -1,6 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="200" alt="infinity-loop logo"></p>
-
-<h1 align="center">infinity-loop</h1>
+<h1 align="center"><img src="assets/infinity-loop-ko.jpg" width="100%" alt="Infinity Loop — 유한한 삶, 무한한 탐구."></h1>
 
 <p align="center"><b>씨앗 하나를 심고, 에이전트가 라운드마다 묻고 답하고 반박하게 하세요.</b></p>
 
