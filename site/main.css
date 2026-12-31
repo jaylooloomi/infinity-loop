@@ -57,13 +57,19 @@ p{color:#bac4d0;letter-spacing:.045em;line-height:1.95;max-width:670px}
 .section{padding:100px max(7vw,(100vw - 1140px)/2);border-top:1px solid var(--line);background:radial-gradient(ellipse at 70% 0,#102331,transparent 70%)}
 .section h2{font-size:clamp(36px,4vw,62px);margin:6px 0;letter-spacing:.1em}
 small{font:14px var(--serif);letter-spacing:.21em;text-transform:uppercase}
-#catalog{columns:2;column-gap:5%;margin-top:38px}
+#catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%;align-items:start;margin-top:38px}
 details{break-inside:avoid;border-top:1px solid var(--line)}
-summary{list-style:none;padding:20px 0;cursor:pointer;display:flex;align-items:center;gap:23px;font:20px var(--serif)}
+summary{list-style:none;padding:14px clamp(12px,3vw,24px);cursor:pointer;display:flex;align-items:center;gap:clamp(10px,3vw,23px);font:20px var(--serif)}
 summary::-webkit-details-marker{display:none}
-summary:after{content:'+';margin-left:auto;color:var(--gold)}
-details[open] summary:after{content:'−'}
-details p{margin:0 0 20px;font-size:15px}
+summary::after{
+  content:"";margin-left:auto;flex:0 0 34px;height:34px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M18 1 35 18 18 35 1 18Z' fill='%23ebc58a' fill-opacity='.06' stroke='%23ebc58a' stroke-opacity='.6'/%3E%3Cpath d='m12.5 15.5 5.5 5.5 5.5-5.5' stroke='%23ffdda4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  transition:transform .25s,filter .25s
+}
+details[open] summary::after{transform:rotate(180deg)}
+summary:is(:hover,:focus-visible)::after,details[open] summary::after{filter:brightness(1.2) drop-shadow(0 0 5px #ffc66666)}
+details[open],summary:hover{background:#ebc58a0b}
+details p{font-size:15px;padding:0 clamp(12px,3vw,24px) 18px;margin:0;overflow-wrap:anywhere}
 details strong{display:block;color:var(--gold);font-weight:500;font-size:17px}
 #lab,#start{background:linear-gradient(90deg,#030810 5%,#030810ed 30%,#03081024),url(future.webp) 70% center/cover}
 #start{background-image:linear-gradient(90deg,#030810 5%,#030810ee 38%,#03081045),url(library.webp)}
@@ -84,16 +90,7 @@ input{width:100%;accent-color:var(--gold);margin:24px 0 0;cursor:pointer}
 #copy{color:var(--gold);font-size:14px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 monospace;color:#d5dde8}
 #skills{max-width:675px;background:#050a12a8}
-#skills summary{font:clamp(14px,3.8vw,17px) monospace;padding:14px clamp(12px,3vw,24px);gap:clamp(10px,3vw,23px)}
-#skills summary::after{
-  content:"";flex:0 0 34px;height:34px;
-  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M18 1 35 18 18 35 1 18Z' fill='%23ebc58a' fill-opacity='.06' stroke='%23ebc58a' stroke-opacity='.6'/%3E%3Cpath d='m12.5 15.5 5.5 5.5 5.5-5.5' stroke='%23ffdda4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  transition:transform .25s,filter .25s
-}
-#skills details[open] summary::after{transform:rotate(180deg)}
-#skills summary:is(:hover,:focus-visible)::after,#skills details[open] summary::after{filter:brightness(1.2) drop-shadow(0 0 5px #ffc66666)}
-#skills details[open],#skills summary:hover{background:#ebc58a0b}
-#skills details p{padding:0 clamp(12px,3vw,24px) 18px;margin:0;overflow-wrap:anywhere}
+#skills summary{font:clamp(14px,3.8vw,17px) monospace}
 #skills details:last-child{border-bottom:1px solid var(--line)}
 footer{height:105px;font-size:14px}
 @media(max-aspect-ratio: 3/2){#art img:first-child{left:14%}}
@@ -116,7 +113,7 @@ h1{font-size:clamp(51px,14vw,89px);margin:.27em 0}
 .lead p{font-size:14px;margin:12px 0 23px}
 .slidebar,.arrows{bottom:2.6%}.scroll{display:none}
 #steps button{width:24px}.arrows button{width:40px;height:40px}
-#catalog{columns:1}.section{padding-block:68px}.section p{font-size:15px}
+#catalog{grid-template-columns:1fr}.section{padding-block:68px}.section p{font-size:15px}
 #model{padding:20px}#scores div{grid-template-columns:110px 1fr 58px;font-size:14px;gap:12px}
 #lab,#start{background-position:65% center;background-color:#04081499;background-blend-mode:multiply}
 }

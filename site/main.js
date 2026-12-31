@@ -57,7 +57,7 @@ function entry(target,title,tag,content,note) {
   const p=node('p',note);
   p.prepend(node('strong',content));
   details.append(summary,p);
-  $(target).append(details);
+  target.append(details);
 }
 const repo='https://github.com/jaylooloomi/world-formula/blob/main/';
 async function get(path) {
@@ -72,9 +72,13 @@ function fallback(id,path){
 }
 const catalog='principles/candidates.json';
 get(catalog).then(r=>r.json()).then(items=>{
-  for(const {id,zh:[name,formula,metric,use]} of items){
+  // Split by item count so opening a panel never moves entries across columns.
+  const columns = [node('div',''), node('div','')];
+  $('catalog').replaceChildren(...columns);
+  const split = Math.ceil(items.length / 2);
+  for(const [i,{id,zh:[name,formula,metric,use]}] of items.entries()){
     const boundary=id==='P01'?'。以雙方意願為前提，不舒服就停止。':'';
-    entry('catalog',name,id,formula,'衡量方式為'+metric+'，可用於'+use+boundary);
+    entry(columns[i < split ? 0 : 1],name,id,formula,'衡量方式為'+metric+'，可用於'+use+boundary);
   }
 }).catch(()=>fallback('catalog',catalog));
 
@@ -133,7 +137,7 @@ for(const [cmd,label,example] of [
   ['predict','登記預測','使用 mlb-win 預測下一季勝場是否多於敗場'],
   ['simulate','比較情境','mlb-win 比較勝率 50%、51.55%、52%'],
   ['optimize','反向求解','mlb-win 目前勝率 50%，目標 1，預算 3，方案 52% 成本 2、56% 成本 4']
-]) entry('skills','/'+cmd,label,'/'+cmd+' '+example,'');
+]) entry($('skills'),'/'+cmd,label,'/'+cmd+' '+example,'');
 $('copy').onclick=async()=>{
   try{
     await navigator.clipboard.writeText($('commands').textContent);
