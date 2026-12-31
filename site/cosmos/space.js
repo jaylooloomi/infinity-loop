@@ -75,10 +75,8 @@ export function universe(canvas) {
     void main(){gl_FragColor=vec4(texture2D(sky,st).rgb*(.22+.78*smoothstep(.18,.94,st.x)),1.);}
   `,{sky:{value:mist}}));
   sky.position.z=-8;scene.add(sky);
-  const phase={value:0};
   const planet=new T.Mesh(new T.SphereGeometry(1,128,96),shader(`
     uniform sampler2D field;
-    uniform float phase;
     void main(){
       vec3 n=normalize(N);
       float rim=1.-max(n.z,0.);
@@ -93,23 +91,20 @@ export function universe(canvas) {
       vec3 gold=vec3(1.,.51,.16);
       vec3 col=mix(deep+base*.19+gold*d.b*3.,base*1.24,smoothstep(-.2,.66,day));
       col+=pow(rim,2.)*mix(vec3(.015,.32,.62),vec3(1.,.65,.34),smoothstep(-.4,.9,day));
-      if(phase>1.5) col=vec3(.009,.013,.032)+pow(rim,5.)*gold*1.9;
       gl_FragColor=vec4(col,1.);
-    }`,{field:{value:surface},phase}));
+    }`,{field:{value:surface}}));
   planet.rotation.z=.21;system.add(planet);
   const add={transparent:true,depthWrite:false,blending:T.AdditiveBlending};
   const aura=new T.Mesh(new T.PlaneGeometry(5,5),shader(`
-    uniform float phase;
     void main(){
       vec2 p=(st-.5)*5.;
       float r=length(p);
       float sun=dot(normalize(p),vec2(-.8,.6));
       float h=max(0.,r-1.);
-      vec3 c=mix(vec3(.02,.34,.7),vec3(1.,.48,.13),smoothstep(-.35,.84,sun+phase*.32));
+      vec3 c=mix(vec3(.02,.34,.7),vec3(1.,.48,.13),smoothstep(-.35,.84,sun));
       float power=.55*exp(-11.*h)+.11*exp(-2.*h)+.78*exp(-85.*h);
-      if(phase==1.)power=.24*exp(-1.6*r);
       gl_FragColor=vec4(c*power,1.);
-    }`,{phase},add));
+    }`,{},add));
   aura.position.z=-1.3;system.add(aura);
   function glow(size,tint){
     const mesh=new T.Mesh(new T.PlaneGeometry(size,size),shader(`
@@ -125,14 +120,6 @@ export function universe(canvas) {
   }
   const sun=glow(4,[1,.56,.23]);
   sun.position.set(-.8,.6,1.1);
-  const core=glow(2,[1,.65,.24]);
-  const cage=new T.Group();
-  system.add(cage);
-  for(const [r,d] of [[.65,0],[.94,1],[1.02,0]]){
-    const geo=new T.IcosahedronGeometry(r,d);
-    cage.add(new T.LineSegments(new T.WireframeGeometry(geo),new T.LineBasicMaterial({color:d?0x60bfef:0xffdb85,transparent:true,opacity:d?.45:.88})));
-    cage.add(new T.Points(geo,new T.PointsMaterial({size:3,color:0xffdf97})));
-  }
   const orbits=new T.Group();
   system.add(orbits);
   const moons=[];
@@ -185,13 +172,8 @@ export function universe(canvas) {
   const aim=new T.Vector2();
   const mobile=matchMedia('(max-width:740px),(max-aspect-ratio:1/1)');
   function draw(){
-    planet.visible=phase.value!==1;
-    cage.visible=core.visible=!planet.visible;
-    sun.visible=planet.visible;
     planet.rotation.y=-.92+Math.sin(time*.052)*.42+x*.07;
-    cage.rotation.set(.5+time*.08,time*.17,.24);
-    orbits.rotation.set(y*.13+.06*Math.sin(time*.25),x*.18,phase.value===2?-.57:.02*Math.cos(time*.21));
-    disk.scale.setScalar(phase.value===2?1.18:1);
+    orbits.rotation.set(y*.13+.06*Math.sin(time*.25),x*.18,.02*Math.cos(time*.21));
     dust.rotation.z=time*.04;
     orbits.updateMatrixWorld();
     for(const {orbit,radius,dot,angle} of moons){
@@ -238,5 +220,5 @@ export function universe(canvas) {
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)refresh()}).observe(canvas);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
   resize();
-  return (index,stop)=>{phase.value=index;paused=stop;refresh()};
+  return stop=>{paused=stop;refresh()};
 }

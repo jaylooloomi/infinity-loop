@@ -12,15 +12,19 @@
 
 <p align="center"><a href="README.md">English</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
 
+[快速開始](#quick-start) · [線上體驗](https://jaylooloomi.github.io/world-formula/?lang=zh-Hant)
+
 **World Formula 世界公式** 是一座正在建立的多領域原理庫。我們用 AI 探索人類累積的案例，找出反覆出現的規律，再用新案例檢驗它們。目標是讓下一位學習者能直接試用前人的方法，也知道何時該放棄它。
 
 上方的數字描繪長期願景。下表列出目前要檢驗的候選公式。
 
 [多領域索引](#principles) · [研究方向](research/laws/README.md) · [開始使用 Seed](#seed) · [歷史研究](research/raw/README.md)
 
-## 從規律推演未來
+<a id="quick-start"></a>
 
-使用 Python 3.9 以上版本。在 Claude Code 安裝兩個技能，然後在這份專案內開新工作階段。
+## 快速開始
+
+準備 Git、Python 3.9 以上版本與 Claude Code。安裝下列五個技能後，在 world-formula 目錄開啟新的 Claude Code 工作階段。
 
 ```bash
 git clone https://github.com/jaylooloomi/world-formula
@@ -30,6 +34,7 @@ cp -R skills/find-rules skills/seed skills/predict skills/simulate skills/optimi
 ```
 
 ```text
+/seed 城市空氣品質 最多 3 輪
 /find-rules 城市空氣品質
 /find-rules 程式除錯 --from-seed
 /predict 下一季勝場會超過敗場嗎 --from-seed
@@ -37,7 +42,7 @@ cp -R skills/find-rules skills/seed skills/predict skills/simulate skills/optimi
 /optimize mlb-win 目標 1 預算 3
 ```
 
-[Find Rules](skills/find-rules/SKILL.md) 主動尋找可追溯案例，萃取規律，做留出測試，再更新本機[原理庫](principles/README.md)與中英文索引。`--from-seed` 讓既有探索紀錄提供研究線索，這些紀錄不計入測試樣本。想自由探索可使用 [Seed](#seed)。你也可以[離線重跑範例](principles/README.md)。
+[Find Rules](skills/find-rules/SKILL.md) 主動尋找可追溯案例，萃取規律，做留出測試，再更新本機[原理庫](principles/README.md)與四語索引。`--from-seed` 讓既有探索紀錄提供研究線索，這些紀錄不計入測試樣本。想自由探索可使用 [Seed](#seed)。你也可以[離線重跑範例](principles/README.md)。
 
 **從過去找出規律，對未來提出可核對的預測。** [預測](skills/predict/SKILL.md) 保存當時的證據與假設，[情境模擬](skills/simulate/SKILL.md) 比較不同輸入，[反向求解](skills/optimize/SKILL.md) 在指定選項與預算內尋找符合目標的最低成本方案。結果到期後再登記實況，讓誤差成為下一輪研究的起點。
 
@@ -72,8 +77,8 @@ cp -R skills/find-rules skills/seed skills/predict skills/simulate skills/optimi
 
 | 研究 | 條件 → 預測 | 命中 / 總數 | 基準命中 | 觀察結果 |
 |---|---|---|---|---|
-| [Baseball · mlb-win](principles/studies/mlb-win.json) | `win_pct > 51.55` → Next season wins exceed losses | 60 / 90 | 48 | 本批有提升 |
-| [NYC air quality · nyc-air-1973](principles/studies/nyc-air-1973.json) | `temp_F > 82` → Ozone above 50 ppb | 48 / 55 | 38 | 本批有提升 |
+| [職棒 · mlb-win](principles/studies/mlb-win.json) | `win_pct > 51.55` → 下一季勝場多於敗場 | 60 / 90 | 48 | 本批有提升 |
+| [紐約空氣品質 · nyc-air-1973](principles/studies/nyc-air-1973.json) | `temp_F > 82` → 同日臭氧高於 50 ppb | 48 / 55 | 38 | 本批有提升 |
 
 <!-- /world-formula:index -->
 

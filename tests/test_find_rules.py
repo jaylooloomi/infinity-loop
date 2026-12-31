@@ -77,7 +77,7 @@ class RuleTests(unittest.TestCase):
             cwd = Path(folder)
             (cwd/'principles/studies').mkdir(parents=True)
             (cwd/'principles/candidates.json').write_text('[]')
-            pages = [cwd/'README.md',cwd/'README.zh-TW.md']
+            pages = [cwd/'README.md',cwd/'README.zh-TW.md',cwd/'README.ja.md',cwd/'README.ko.md']
             for p in pages:
                 p.write_text('head'+rules.START+rules.END+'tail')
             d = fixture()

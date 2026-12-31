@@ -129,6 +129,27 @@ def formula(r):
     return f"{r['feature']} {r['op']} {r['threshold']}"
 
 
+INDEX_TEXT = {
+    'en': ('| ID | Domain | Candidate formula | Measure |', 'Held-out evaluations',
+           '| Study | Condition → prediction | Hits / total | Baseline hits | Outcome |', {}),
+    'zh': ('| ID | 領域 | 候選公式 | 可驗證指標 | 潛在應用 |', '留出測試紀錄',
+           '| 研究 | 條件 → 預測 | 命中 / 總數 | 基準命中 | 觀察結果 |',
+           {'observed-gain':'本批有提升','no-gain':'未見穩定提升','inconclusive':'無法判斷'}),
+    'ja': ('| ID | 分野 | 法則の候補 | 評価指標 |', '未使用データでの検証',
+           '| 研究 | 条件 → 予測 | 正解数 / 総数 | 基準の正解数 | 結果 |',
+           {'observed-gain':'今回の標本で改善','no-gain':'安定した改善なし','inconclusive':'判定不能'}),
+    'ko': ('| ID | 분야 | 후보 공식 | 평가 지표 |', '별도 검증 데이터로 평가한 결과',
+           '| 연구 | 조건 → 예측 | 정답 수 / 전체 | 기준 정답 수 | 결과 |',
+           {'observed-gain':'이번 표본에서 개선','no-gain':'일관된 개선 없음','inconclusive':'판단 불가'}),
+}
+
+STUDY_TEXT = {
+    'zh': {'mlb-win': ('職棒','下一季勝場多於敗場'), 'nyc-air-1973': ('紐約空氣品質','同日臭氧高於 50 ppb')},
+    'ja': {'mlb-win': ('野球','来季は勝ち越し'), 'nyc-air-1973': ('ニューヨークの大気質','同日のオゾン濃度が 50 ppb を超える')},
+    'ko': {'mlb-win': ('야구','다음 시즌 승리가 패배보다 많음'), 'nyc-air-1973': ('뉴욕 대기질','당일 오존 농도가 50 ppb 초과')},
+}
+
+
 def render(root, extra=None):
     library = root/'principles'
     catalog = json.loads((library/'candidates.json').read_text())
@@ -140,30 +161,27 @@ def render(root, extra=None):
                     for k,v in studies.items()), 'study already exists')
         studies[name] = result
     outputs = {}
-    for filename in ('README.md','README.zh-TW.md','principles','principles/studies'):
+    pages = {'en':'README.md','zh':'README.zh-TW.md','ja':'README.ja.md','ko':'README.ko.md'}
+    for filename in (*pages.values(),'principles','principles/studies'):
         require(not (root/filename).is_symlink(), 'refusing symlink output')
     require(len({item['id'] for item in catalog}) == len(catalog), 'duplicate principle ID')
-    for lang, file in [('en','README.md'), ('zh','README.zh-TW.md')]:
-        zh = lang == 'zh'
+    for lang, file in pages.items():
         path = root/file
         old = path.read_text()
         require(old.count(START) == old.count(END) == 1 and old.index(START)<old.index(END), file)
-        rows = ['| ID | 領域 | 候選公式 | 可驗證指標 | 潛在應用 |' if zh else
-                '| ID | Domain | Candidate formula | Measure |',
-                '|---|---|---|---|---|' if zh else '|---|---|---|---|']
+        header, title, results, statuses = INDEX_TEXT[lang]
+        rows = [header, '|' + '---|' * (header.count('|') - 1)]
         for item in catalog:
             rows.append('| ' + ' | '.join([item['id']] + item[lang]) + ' |')
         if studies:
-            rows.extend(['', '#### 留出測試紀錄' if zh else '#### Held-out evaluations', '',
-                         '| 研究 | 條件 → 預測 | 命中 / 總數 | 基準命中 | 觀察結果 |' if zh else
-                         '| Study | Condition → prediction | Hits / total | Baseline hits | Outcome |',
-                         '|---|---|---|---|---|'])
+            rows.extend(['', '#### ' + title, '', results, '|---|---|---|---|---|'])
         for name, d in sorted(studies.items()):
             require(re.fullmatch('[a-z0-9-]+', name), 'study ID')
             h = d['holdout']
-            label = {'observed-gain':'本批有提升','no-gain':'未見穩定提升','inconclusive':'無法判斷'}[h['status']] if zh else h['status']
-            rows.append(f"| [{d['domain']} · {name}](principles/studies/{name}.json) | "
-                        f"`{formula(d['rule'])}` → {d['target']} | {h['hits']} / {h['n']} | {h['baseline_hits']} | {label} |")
+            label = statuses.get(h['status'], h['status'])
+            domain, target = STUDY_TEXT.get(lang, {}).get(name, (d['domain'], d['target']))
+            rows.append(f"| [{domain} · {name}](principles/studies/{name}.json) | "
+                        f"`{formula(d['rule'])}` → {target} | {h['hits']} / {h['n']} | {h['baseline_hits']} | {label} |")
         outputs[path] = old.split(START)[0]+START+'\n\n'+'\n'.join(rows)+'\n\n'+END+old.split(END)[1]
     return outputs
 

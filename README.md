@@ -12,13 +12,17 @@
 
 <p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
 
+[Quick start](#quick-start) · [Explore online](https://jaylooloomi.github.io/world-formula/?lang=en)
+
 **World Formula 世界公式** is a library of reusable principles in progress. AI agents explore records of human experience. We look for patterns, compress them into methods people can try, and test where they fail. The numbers above express our ambition.
 
 [Principles](#principles) · [Research plan](research/laws/README.md) · [Run Seed](#seed) · [INFINITY archive](research/raw/README.md)
 
-## From discovery to forecasts
+<a id="quick-start"></a>
 
-Start in a World Formula checkout with Python 3.9+ and a skill-aware agent. Install once for Claude Code, then open the checkout in a new session.
+## Quick start
+
+Install Git, Python 3.9+ and Claude Code. Run these commands to install all five skills, then start a new Claude Code session inside world-formula.
 
 ```bash
 git clone https://github.com/jaylooloomi/world-formula
@@ -28,6 +32,7 @@ cp -R skills/find-rules skills/seed skills/predict skills/simulate skills/optimi
 ```
 
 ```text
+/seed urban air quality, up to 3 rounds
 /find-rules urban air quality
 /find-rules debugging --from-seed
 /predict next winning season --from-seed
@@ -35,7 +40,7 @@ cp -R skills/find-rules skills/seed skills/predict skills/simulate skills/optimi
 /optimize mlb-win goal 1 with budget 3
 ```
 
-[Find Rules](skills/find-rules/SKILL.md) investigates a specific domain, looks for traceable cases, tests a rule and refreshes the [library](principles/README.md) and both indexes locally. With `--from-seed`, prior rounds suggest questions. They never count as test cases. Use [Seed](#seed) for open-ended exploration. [Replay the example](principles/README.md) without an AI service.
+[Find Rules](skills/find-rules/SKILL.md) investigates a specific domain, looks for traceable cases, tests a rule and refreshes the [library](principles/README.md) and all four indexes locally. With `--from-seed`, prior rounds suggest questions. They never count as test cases. Use [Seed](#seed) for open-ended exploration. [Replay the example](principles/README.md) without an AI service.
 
 **Make a forecast today that someone can check tomorrow.** [Predict](skills/predict/SKILL.md) records the rule and assumptions, [Simulate](skills/simulate/SKILL.md) compares scenarios, and [Optimize](skills/optimize/SKILL.md) finds the cheapest supplied option meeting a binary goal within budget. Record outcomes when due and use misses to guide the next study.
 

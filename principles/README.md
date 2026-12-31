@@ -1,8 +1,8 @@
 # 原理庫 · Principles library
 
-[候選公式與留出測試](../README.zh-TW.md#principles) · [English index](../README.md#principles) · [研究流程](../skills/find-rules/SKILL.md)
+[候選公式與留出測試](../README.zh-TW.md#principles) · [English index](../README.md#principles) · [日本語](../README.ja.md#principles) · [한국어](../README.ko.md#principles) · [研究流程](../skills/find-rules/SKILL.md)
 
-`candidates.json` 保存原先的雙語口訣和衡量方式。`studies/*.json` 保存各次獨立研究的條件、來源、資料指紋、適用範圍、反例與結果。候選口訣與測得的規則分開記錄。新研究用新 ID，舊結果留存。
+`candidates.json` 保存四語口訣和衡量方式。`studies/*.json` 保存各次獨立研究的條件、來源、資料指紋、適用範圍、反例與結果。候選口訣與測得的規則分開記錄。新研究用新 ID，舊結果留存。
 
 ## 重現公開案例
 

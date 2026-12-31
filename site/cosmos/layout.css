@@ -1,5 +1,5 @@
 #sky{display:block;width:100%;height:100%}
-#art:has(#sky):after{background:linear-gradient(90deg,#02061073,transparent 61%),linear-gradient(transparent 75%,#030812b8)}
+#art:has(#sky:not(.inactive)):after{background:linear-gradient(90deg,#02061073,transparent 61%),linear-gradient(transparent 75%,#030812b8)}
 body{font-family:Arial,"Noto Sans CJK TC","Noto Sans CJK JP","Noto Sans CJK KR",sans-serif}
 body:lang(ja){font-family:Arial,"Noto Sans CJK JP",sans-serif}
 body:lang(ko){font-family:Arial,"Noto Sans CJK KR",sans-serif}
@@ -51,7 +51,7 @@ footer>a:last-child{width:130px;text-align:right}
   .scroll{display:none}
 }
 @media(max-width:740px),(max-aspect-ratio:1/1){
-  #art:has(#sky):after{background:linear-gradient(transparent 36%,#03070cf5 56%)}
+  #art:has(#sky:not(.inactive)):after{background:linear-gradient(transparent 36%,#03070cf5 56%)}
   #home{min-height:820px}
   .heroCopy{margin-bottom:96px;padding:0 4%}
   .eyebrow{margin:auto}
@@ -96,3 +96,7 @@ summary>.trans:not(small){flex:1}
 @media(max-width:740px),(max-aspect-ratio:1/1){
   .unsupported{right:0;width:100%;text-align:center;font-size:14px}
 }
+#sky{position:absolute;inset:0;transition:opacity .85s}
+#sky.inactive{opacity:0}
+.edition button[hidden]{display:none}
+@media(max-width:410px){#steps button{width:11px}#steps{gap:2px}}

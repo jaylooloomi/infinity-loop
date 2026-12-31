@@ -40,7 +40,8 @@ cosmos.mkdir()
 for name in ('three.module.min.js','LICENSE','space.js','ui.js','layout.css'):
     shutil.copyfile(root/'site/cosmos'/name, cosmos/name)
 for item, source in zip(display[catalog], read(catalog)):
-    item['en'] = source['en'][:3]
+    for lang in ('en','ja','ko'):
+        item[lang] = source[lang][:3]
 (cosmos/'data.js').write_text('export const data = '+json.dumps(dict(
     candidates=display[catalog], baseball=display['principles/studies/mlb-win.json'],
     air=display['principles/studies/nyc-air-1973.json'], summary=summary))+';', encoding='utf8')
@@ -63,10 +64,13 @@ classic = html[:hero] + '<div class="edition"><a href="./" id="editionLink" lang
 (out/'classic.html').write_text(classic, encoding='utf8')
 
 html = html.replace('<link rel="preload" as="image" href="site/mirror.webp">','')
-html = html[:html.index('<div id="art"')] + '''
-<div id="art" aria-hidden="true"><canvas id="sky"></canvas></div>
+html = html.replace('class="active" fetchpriority="high"', 'loading="lazy"')
+html = html.replace('src="site/future.webp" alt=""></div>', 'src="site/future.webp" alt=""><canvas id="sky"></canvas></div>')
+html = html.replace('<div class="heroCopy">', """
 <div class="edition"><button id="motion" aria-label="Pause">Ⅱ</button><a href="classic.html" id="editionLink">原版</a></div>
-''' + html[html.index('<div class="heroCopy"'):]
+<div class="heroCopy">""")
+html = html.replace('<div id="steps">', '<div id="steps"><button aria-label="Earth"></button>')
+html = html.replace('<span>03</span>', '<span>04</span>')
 (out/'index.html').write_text(html,encoding='utf8')
 # Preserve links to the earlier preview.
 (out/'three.html').write_text(html,encoding='utf8')

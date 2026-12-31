@@ -97,16 +97,36 @@ const scenes=[
   [['改變一個條件，未來會有什麼不同？','Change one condition. What happens next?','条件を一つ変えると、未来はどう変わる？','조건 하나를 바꾸면 미래는 어떻게 달라질까요?'],
    ['讓規律做出預測，將答案記入帳本。\n等結果揭曉，再用誤差修正理解。','Log a forecast based on a rule.\nUse the error to refine your understanding.','法則から導いた予測を記録し、\n結果とのずれを基に考えを改めよう。','규칙에 따른 예측을 기록하고\n실제 결과와의 차이로 이해를 다듬으세요.'],lab,'#lab']
 ];
-let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,render=()=>{};
+const stepNames=[world,notes,lab];
+if(is3D){
+  stepNames.unshift(['地球','Earth','地球','지구']);
+  scenes.splice(1,0,[
+    ['人與 AI，能一起發現什麼？','What can we discover together with AI?','人と AI は一緒に何を発見できるか？','사람과 AI는 함께 무엇을 발견할 수 있을까요?'],
+    ['給 AI 一個問題，從真實案例開始探索。\n把每一輪發現留給下一次研究。','Give AI a question to explore through real cases.\nSave each discovery for the next round.','実例を手がかりに、AI と問いを探ろう。\n発見を記録し、次の研究につなげよう。','실제 사례를 바탕으로 AI와 질문을 탐구하세요.\n발견한 내용을 기록해 다음 연구에 활용하세요.'],
+    start,'#start'
+  ]);
+}
+const slides=all('#art img');
+let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pauseEarth=()=>{};
+function render(){
+  const earth=is3D && index===0;
+  slides.forEach((img,i)=>img.classList.toggle('active',i+Number(is3D)===index));
+  if(!is3D)return;
+  $('sky').classList.toggle('inactive',!earth);
+  if($('motion'))$('motion').hidden=!earth;
+  q('.unsupported')?.toggleAttribute('hidden',!earth);
+  pauseEarth(paused || !earth);
+}
 function motion(){
   if(!$("motion"))return;
   $('motion').textContent=paused?'▶':'Ⅱ';
   $('motion').ariaLabel=(paused?['播放','Play','再生','재생']:['暫停','Pause','一時停止','일시 정지'])[locale];
 }
 labels.push(motion,()=>q('#enter span').textContent=scenes[index][2][locale]);
-if(is3D) $('motion').onclick=()=>{paused=!paused; motion(); render(index,paused)};
+if(is3D) $('motion').onclick=()=>{paused=!paused; motion(); render()};
 function scene(n){
-  index=(n+3)%3;
+  index=(n+scenes.length)%scenes.length;
   const [title,body,,href]=scenes[index];
   block($('headline'),title);
   block($('intro'),body);
@@ -117,13 +137,13 @@ function scene(n){
     b.setAttribute('aria-pressed',i===index);
   });
   apply(picker.value);
-  render(index,paused);
+  render();
 }
 $('prev').onclick=()=>scene(index-1);
 $('next').onclick=()=>scene(index+1);
 all('#steps button').forEach((b,i)=>{
   b.onclick=()=>scene(i);
-  label(b,[world,notes,lab][i],'aria-label');
+  label(b,stepNames[i],'aria-label');
 });
 block(q('#library h2'),library);
 translate('#library p','Explore a field to see its proposed rule and how to test it. These are hypotheses.','分野を選んで、経験から得た仮説と検証指標を確認できます。','분야를 선택하면 경험에서 얻은 가설과 검증 지표를 볼 수 있습니다.');
@@ -135,24 +155,9 @@ function entry(target,tag,title,content,note){
   details.append(summary,p);
   target.append(details);
 }
-const translations={
- P01:['対人関係','尋ねる、軽くからかう、遊ぶ、好意を示す、本音を話す、締めくくる','互いの意欲と満足度。双方の同意を尊重し、不快なら中止。','대인 관계','질문, 가벼운 농담, 장난, 호감 표현, 진심, 마무리','서로의 의향과 만족도. 양쪽의 동의를 전제로 하며 불편하면 멈추세요.'],
- P02:['営業','ニーズを知る、価値を伝える、不安を解く、成約','成約率','영업','필요 파악, 가치 제시, 의문 해소, 계약','계약률'],
- P03:['短編動画','引き込む、期待を抱かせる、展開する、裏切る、応える','完視聴率と共有率','숏폼 영상','시선 끌기, 궁금증, 전개, 반전, 보상','완주율과 공유율'],
- P04:['起業','課題発見、検証、解決、課金、再現','課金率と継続率','창업','문제 발견, 검증, 해결, 유료화, 반복','결제율과 유지율'],
- P05:['学習','理解、想起、失敗、修正、間隔を空ける','遅延テストの正答率','학습','이해, 인출, 실수, 교정, 간격 두기','지연 검사 정답률'],
- P06:['執筆','対立、期待、障害、転換、解放','読了率','글쓰기','갈등, 기대, 장애물, 전환, 해소','완독률'],
- P07:['ゲーム設計','目標、挑戦、反応、成長、反復','継続率','게임 설계','목표, 도전, 피드백, 성장, 반복','유지율'],
- P08:['広告','注意、共感、証拠、行動','転換率','광고','주목, 공감, 증거, 행동','전환율'],
- P09:['デバッグ','再現、切り分け、特定、修正、回帰テスト','修正時間と成功率','디버깅','재현, 격리, 원인 파악, 수정, 회귀 테스트','수정 시간과 성공률'],
- P10:['AI エージェント','分解、実行、検証、修正、記憶','タスク成功率と費用','AI 에이전트','분해, 실행, 검증, 수정, 기억','작업 성공률과 비용'],
- P11:['科学研究','異常、仮説、識別、実験、更新','未知データでの予測精度','과학 연구','이상 발견, 가설, 구별, 실험, 갱신','새 데이터 예측 정확도'],
- P12:['製品設計','需要、障壁、簡素化、反応、改善','操作完了率','제품 설계','수요, 장애물, 단순화, 피드백, 개선','작업 완료율']
-};
 const columns=[node('div'),node('div')];
 $('catalog').append(...columns);
-data.candidates.forEach(({id,zh,en},i)=>{
-  const [j,f,m,k,g,t]=translations[id]||[...en,...en];
+data.candidates.forEach(({id,zh,en,ja:[j,f,m],ko:[k,g,t]},i)=>{
   entry(columns[i<Math.ceil(data.candidates.length/2)?0:1],node('small',id),
     block(node('span'),[zh[0],en[0],j,k]),[zh[1],en[1],f,g],
     ['衡量方式為'+zh[2]+'，可用於'+zh[3]+(id==='P01'?'。以雙方意願為前提，不舒服就停止。':''),
@@ -211,7 +216,12 @@ translate('#start h2','Start exploring','探索を始める','탐구 시작');
 translate('#start p','Run these commands, then start a new Claude Code session in the project directory. Requires Git and Python 3.9 or later.','コマンドを実行後、プロジェクト内で新しい Claude Code セッションを開きます。Git と Python 3.9 以上が必要です。','명령을 실행한 후 프로젝트 폴더에서 새 Claude Code 세션을 시작하세요. Git과 Python 3.9 이상이 필요합니다.');
 const guide=q('#start p a');
 guide.parentElement.replaceChildren(block(node('span'),['選擇技能查看範例','Select a skill for an example','スキルを選んで例を表示','스킬을 선택해 예시 보기']),guide);
-label(guide,['繁體中文指南 ↗','Guide (Chinese) ↗','繁体字中国語ガイド ↗','중국어 번체 안내서 ↗']);
+const guides=['README.zh-TW.md','README.md','README.ja.md','README.ko.md'];
+label(guide,['快速開始指南 ↗','Quick start guide ↗','クイックスタートガイド ↗','빠른 시작 가이드 ↗']);
+labels.push(()=>{
+  guide.href='https://github.com/jaylooloomi/world-formula/blob/main/'+guides[locale]+'#quick-start';
+  guide.hreflang=languages[locale];
+});
 for(const [cmd,title,examples] of [
  ['seed',['自主探索','Explore','探索','탐구'],['城市氣候 最多 3 輪','Urban climate, up to 3 rounds','都市気候 最大3回','도시 기후 최대 3회']],
  ['find-rules',['發現規律','Find rules','法則の発見','규칙 발견'],['城市空氣品質 --from-seed','Urban air quality --from-seed','都市の大気質 --from-seed','도시 대기질 --from-seed']],
@@ -229,14 +239,10 @@ $('copy').onclick=async()=>{
 let code=new URLSearchParams(location.search).get('lang');
 try{code ||= localStorage.getItem('wf-language')}catch{}
 picker.value=code||'zh-Hant';
-if(!is3D){
-  const slides=all('#art img');
-  render=n=>slides.forEach((img,i)=>img.classList.toggle('active',i===n));
-}
 scene(0);
 if(is3D) import('./space.js').then(({universe})=>{
-  render=universe($('sky'));
-  render(index,paused);
+  pauseEarth=universe($('sky'));
+  render();
 }).catch(error=>{
   console.error(error);
   $('motion').remove();
@@ -245,4 +251,5 @@ if(is3D) import('./space.js').then(({universe})=>{
   $("home").append(message);
   label(message,['WebGL 2 無法使用，請切換原版','WebGL 2 unavailable. Choose Original.','WebGL 2 非対応。旧版をご利用ください。','WebGL 2 미지원. 기존 버전을 선택하세요.']);
   apply(picker.value);
+  render();
 });
