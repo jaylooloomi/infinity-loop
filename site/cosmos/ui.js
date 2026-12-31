@@ -227,7 +227,7 @@ import('./space.js').then(({universe})=>{
   $('motion').remove();
   const message=node('span');
   message.className='unsupported';
-  .append(message);
+  $("home").append(message);
   label(message,['WebGL 2 無法使用，請切換原版','WebGL 2 unavailable. Choose Original.','WebGL 2 非対応。旧版をご利用ください。','WebGL 2 미지원. 기존 버전을 선택하세요.']);
   apply(picker.value);
 });
