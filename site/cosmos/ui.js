@@ -23,6 +23,9 @@ import {data} from './data.js';
 const q=s=>document.querySelector(s);
 const languages=['zh-Hant','en','ja','ko'];
 const picker=$('language');
+const is3D=Boolean($('sky'));
+const switchLink=$('editionLink');
+const destination=new URL(switchLink.href);
 for(const el of all('.git,.brand,h1,#commands,.section>small')) el.lang='en';
 let locale=0;
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
@@ -49,12 +52,19 @@ function apply(code){
   locale=Math.max(0,languages.indexOf(code));
   picker.value=document.documentElement.lang=languages[locale];
   for(const el of all('.trans>span')) el.classList.toggle('selected',el.lang===picker.value);
+  destination.searchParams.set('lang',picker.value);
+  switchLink.href=destination.href;
   labels.forEach(fn=>fn());
   document.title='World Formula · '+scenes[index][0][locale];
   track();
 }
 picker.onchange=()=>{
   apply(picker.value);
+  const url=new URL(location.href);
+  if(url.searchParams.has('lang')){
+    url.searchParams.set('lang',picker.value);
+    history.replaceState(history.state,'',url);
+  }
   try{localStorage.setItem('wf-language',picker.value)}catch{}
 };
 const start=['快速開始','Get started','はじめに','시작하기'];
@@ -69,7 +79,7 @@ q('.eyebrow').childNodes[1].replaceWith(badge);
 q('.secondary').lastChild.replaceWith(cta);
 label(badge,world);
 label(cta,start);
-label($('classic'),['原版','Original','旧版','기존 버전']);
+if(is3D) label(switchLink,['原版','Original','旧版','기존 버전']);
 label(q('footer a:last-child'),['回到頂端 ↑','Back to top ↑','トップへ ↑','맨 위로 ↑']);
 for(const [el,words] of [
   [picker,['語言','Language','言語','언어']],
@@ -94,7 +104,7 @@ function motion(){
   $('motion').ariaLabel=(paused?['播放','Play','再生','재생']:['暫停','Pause','一時停止','일시 정지'])[locale];
 }
 labels.push(motion,()=>q('#enter span').textContent=scenes[index][2][locale]);
-$('motion').onclick=()=>{paused=!paused; motion(); render(index,paused)};
+if(is3D) $('motion').onclick=()=>{paused=!paused; motion(); render(index,paused)};
 function scene(n){
   index=(n+3)%3;
   const [title,body,,href]=scenes[index];
@@ -219,8 +229,12 @@ $('copy').onclick=async()=>{
 let code=new URLSearchParams(location.search).get('lang');
 try{code ||= localStorage.getItem('wf-language')}catch{}
 picker.value=code||'zh-Hant';
+if(!is3D){
+  const slides=all('#art img');
+  render=n=>slides.forEach((img,i)=>img.classList.toggle('active',i===n));
+}
 scene(0);
-import('./space.js').then(({universe})=>{
+if(is3D) import('./space.js').then(({universe})=>{
   render=universe($('sky'));
   render(index,paused);
 }).catch(error=>{
