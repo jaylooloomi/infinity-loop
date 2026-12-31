@@ -25,7 +25,7 @@ const languages=['zh-Hant','en','ja','ko'];
 const picker=$('language');
 const is3D=Boolean($('sky'));
 const switchLink=$('editionLink');
-const destination=new URL(switchLink.href);
+
 for(const el of all('.git,.brand,h1,#commands,.section>small')) el.lang='en';
 let locale=0;
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
@@ -52,8 +52,7 @@ function apply(code){
   locale=Math.max(0,languages.indexOf(code));
   picker.value=document.documentElement.lang=languages[locale];
   for(const el of all('.trans>span')) el.classList.toggle('selected',el.lang===picker.value);
-  destination.searchParams.set('lang',picker.value);
-  switchLink.href=destination.href;
+  if(switchLink) switchLink.href='./?lang='+picker.value;
   labels.forEach(fn=>fn());
   document.title='World Formula · '+scenes[index][0][locale];
   track();
@@ -79,7 +78,6 @@ q('.eyebrow').childNodes[1].replaceWith(badge);
 q('.secondary').lastChild.replaceWith(cta);
 label(badge,world);
 label(cta,start);
-if(is3D) label(switchLink,['原版','Original','旧版','기존 버전']);
 label(q('footer a:last-child'),['回到頂端 ↑','Back to top ↑','トップへ ↑','맨 위로 ↑']);
 for(const [el,words] of [
   [picker,['語言','Language','言語','언어']],
@@ -107,24 +105,19 @@ if(is3D){
   ]);
 }
 const slides=all('#art img');
-let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let index=0;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+if(is3D) reducedMotion.addEventListener('change',render);
 let pauseEarth=()=>{};
 function render(){
   const earth=is3D && index===0;
   slides.forEach((img,i)=>img.classList.toggle('active',i+Number(is3D)===index));
   if(!is3D)return;
   $('sky').classList.toggle('inactive',!earth);
-  if($('motion'))$('motion').hidden=!earth;
   q('.unsupported')?.toggleAttribute('hidden',!earth);
-  pauseEarth(paused || !earth);
+  pauseEarth(reducedMotion.matches || !earth);
 }
-function motion(){
-  if(!$("motion"))return;
-  $('motion').textContent=paused?'▶':'Ⅱ';
-  $('motion').ariaLabel=(paused?['播放','Play','再生','재생']:['暫停','Pause','一時停止','일시 정지'])[locale];
-}
-labels.push(motion,()=>q('#enter span').textContent=scenes[index][2][locale]);
-if(is3D) $('motion').onclick=()=>{paused=!paused; motion(); render()};
+labels.push(()=>q('#enter span').textContent=scenes[index][2][locale]);
 function scene(n){
   index=(n+scenes.length)%scenes.length;
   const [title,body,,href]=scenes[index];
@@ -245,8 +238,8 @@ if(is3D) import('./space.js').then(({universe})=>{
   render();
 }).catch(error=>{
   console.error(error);
-  $('motion').remove();
-  const message=node('span');
+  const message=node('a');
+  labels.push(()=>message.href='classic.html?lang='+picker.value);
   message.className='unsupported';
   $("home").append(message);
   label(message,['WebGL 2 無法使用，請切換原版','WebGL 2 unavailable. Choose Original.','WebGL 2 非対応。旧版をご利用ください。','WebGL 2 미지원. 기존 버전을 선택하세요.']);

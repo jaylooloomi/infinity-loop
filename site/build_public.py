@@ -66,9 +66,6 @@ classic = html[:hero] + '<div class="edition"><a href="./" id="editionLink" lang
 html = html.replace('<link rel="preload" as="image" href="site/mirror.webp">','')
 html = html.replace('class="active" fetchpriority="high"', 'loading="lazy"')
 html = html.replace('src="site/future.webp" alt=""></div>', 'src="site/future.webp" alt=""><canvas id="sky"></canvas></div>')
-html = html.replace('<div class="heroCopy">', """
-<div class="edition"><button id="motion" aria-label="Pause">Ⅱ</button><a href="classic.html" id="editionLink">原版</a></div>
-<div class="heroCopy">""")
 html = html.replace('<div id="steps">', '<div id="steps"><button aria-label="Earth"></button>')
 html = html.replace('<span>03</span>', '<span>04</span>')
 (out/'index.html').write_text(html,encoding='utf8')
