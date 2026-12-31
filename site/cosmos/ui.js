@@ -89,6 +89,7 @@ const scenes=[
 ];
 let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,render=()=>{};
 function motion(){
+  if(!$("motion"))return;
   $('motion').textContent=paused?'▶':'Ⅱ';
   $('motion').ariaLabel=(paused?['播放','Play','再生','재생']:['暫停','Pause','一時停止','일시 정지'])[locale];
 }
