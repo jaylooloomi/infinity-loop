@@ -95,6 +95,8 @@ summary>.trans:not(small){flex:1}
 @media(max-width:740px),(max-aspect-ratio:1/1){
   .unsupported{right:0;width:100%;text-align:center;font-size:14px}
 }
-#sky{position:absolute;inset:0;transition:opacity .85s}
+#sky{position:absolute;inset:0}
 #sky.inactive{opacity:0}
 @media(max-width:410px){#steps button{width:11px}#steps{gap:2px}}
+#home:has(#sky){touch-action:pan-y pinch-zoom}
+#art:has(#sky) img,#sky{transition:opacity .85s ease-in-out}

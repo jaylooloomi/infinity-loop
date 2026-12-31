@@ -54,10 +54,11 @@ function apply(code){
   for(const el of all('.trans>span')) el.classList.toggle('selected',el.lang===picker.value);
   if(switchLink) switchLink.href='./?lang='+picker.value;
   labels.forEach(fn=>fn());
-  document.title='World Formula · '+scenes[index][0][locale];
+  document.title='World Formula · '+scenes[0][0][locale];
   track();
 }
 picker.onchange=()=>{
+  schedule();
   apply(picker.value);
   const url=new URL(location.href);
   if(url.searchParams.has('lang')){
@@ -118,7 +119,43 @@ function render(){
   pauseEarth(reducedMotion.matches || !earth);
 }
 labels.push(()=>q('#enter span').textContent=scenes[index][2][locale]);
+const home=$('home');
+let timer, touch, inView=false;
+function schedule(){
+  clearTimeout(timer);
+  if(!is3D || !inView || document.hidden || reducedMotion.matches || touch ||
+     home.querySelector(':focus-visible')) return;
+  timer=setTimeout(()=>scene(index+1),8000);
+}
+if(is3D){
+  new IntersectionObserver(([entry])=>{
+    inView=entry.intersectionRatio>=0.25;
+    schedule();
+  },{threshold:0.25}).observe(home);
+  document.addEventListener('visibilitychange',schedule);
+  reducedMotion.addEventListener('change',schedule);
+  home.addEventListener('focusin',schedule);
+  home.addEventListener('focusout',()=>queueMicrotask(schedule));
+  // Leave vertical scrolling and pinch zoom to the browser.
+  home.addEventListener('touchstart',e=>{
+    touch=e.touches.length===1 ? e.touches[0] : null;
+    schedule();
+  },{passive:true});
+  home.addEventListener('touchcancel',()=>{touch=null; schedule()});
+  home.addEventListener('touchend',e=>{
+    const start=touch;
+    touch=null;
+    schedule();
+    if(!start || e.touches.length)return;
+    const end=e.changedTouches[0];
+    const dx=end.clientX-start.clientX, dy=end.clientY-start.clientY;
+    if(Math.abs(dx)<48 || Math.abs(dx)<1.5*Math.abs(dy))return;
+    if(e.cancelable)e.preventDefault();
+    scene(index+(dx<0?1:-1));
+  },{passive:false});
+}
 function scene(n){
+  const previous=index;
   index=(n+scenes.length)%scenes.length;
   const [title,body,,href]=scenes[index];
   block($('headline'),title);
@@ -131,6 +168,10 @@ function scene(n){
   });
   apply(picker.value);
   render();
+  if(is3D && previous!==index && !reducedMotion.matches){
+    q('.lead').animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'});
+  }
+  schedule();
 }
 $('prev').onclick=()=>scene(index-1);
 $('next').onclick=()=>scene(index+1);
@@ -232,6 +273,7 @@ $('copy').onclick=async()=>{
 let code=new URLSearchParams(location.search).get('lang');
 try{code ||= localStorage.getItem('wf-language')}catch{}
 picker.value=code||'zh-Hant';
+if(is3D) q('.lead').setAttribute('aria-live','off');
 scene(0);
 if(is3D) import('./space.js').then(({universe})=>{
   pauseEarth=universe($('sky'));
