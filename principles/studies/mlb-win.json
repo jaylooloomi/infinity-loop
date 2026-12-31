@@ -1,0 +1,58 @@
+{
+  "timing": "forward",
+  "horizon": "next season",
+  "lead_days": [
+    365,
+    366
+  ],
+  "known_by": "2017-12-31",
+  "domain": "Baseball",
+  "target": "Next season wins exceed losses",
+  "scope": "MLB franchises, 1999–2014 target seasons, validation 2015–2017",
+  "limits": "Franchises recur across seasons. Roster and schedule changes unobserved.",
+  "method": "Use only preceding regular season win percentage and total runs scored, allowed and margin. Join on franchID.",
+  "sources": {
+    "teams": "https://github.com/vincentarelbundock/Rdatasets/blob/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/Lahman/Teams.csv"
+  },
+  "data_sha256": "21f258dafbaf48f41e8ca920a2a6ec7850fe4ef8234a2358b1122477a1f91db6",
+  "rule": {
+    "feature": "win_pct",
+    "op": ">",
+    "threshold": 51.55,
+    "hits": 344,
+    "candidates": 1274,
+    "baseline": 0,
+    "n": 480,
+    "baseline_hits": 241
+  },
+  "holdout": {
+    "n": 90,
+    "hits": 60,
+    "baseline_hits": 48,
+    "wins": 26,
+    "losses": 14,
+    "examples": [
+      [
+        "teams",
+        "2015-BAL"
+      ],
+      [
+        "teams",
+        "2015-CHC"
+      ],
+      [
+        "teams",
+        "2015-DET"
+      ],
+      [
+        "teams",
+        "2015-HOU"
+      ],
+      [
+        "teams",
+        "2015-MIN"
+      ]
+    ],
+    "status": "observed-gain"
+  }
+}

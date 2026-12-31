@@ -2,7 +2,7 @@
 
 ### Discover the formulas behind everything.
 
-**探索世界，萃取規律，濃縮智慧。**
+**探索世界，萃取規律，濃縮智慧，推演未來。**
 
 > Millions of observations. Thousands of principles. One quest to understand how the world works.
 
@@ -16,7 +16,7 @@
 
 [Principles](#principles) · [Research plan](research/laws/README.md) · [Run Seed](#seed) · [INFINITY archive](research/raw/README.md)
 
-## Find a rule
+## From discovery to forecasts
 
 Start in a World Formula checkout with Python 3.9+ and a skill-aware agent. Install once for Claude Code, then open the checkout in a new session.
 
@@ -24,15 +24,22 @@ Start in a World Formula checkout with Python 3.9+ and a skill-aware agent. Inst
 git clone https://github.com/jaylooloomi/world-formula
 cd world-formula
 mkdir -p ~/.claude/skills
-cp -R skills/find-rules skills/seed ~/.claude/skills/
+cp -R skills/find-rules skills/seed skills/predict skills/simulate skills/optimize ~/.claude/skills/
 ```
 
 ```text
 /find-rules urban air quality
 /find-rules debugging --from-seed
+/predict next winning season --from-seed
+/simulate mlb-win at 50%, 51.55% and 52%
+/optimize mlb-win goal 1 with budget 3
 ```
 
 [Find Rules](skills/find-rules/SKILL.md) investigates a specific domain, looks for traceable cases, tests a rule and refreshes the [library](principles/README.md) and both indexes locally. With `--from-seed`, prior rounds suggest questions. They never count as test cases. Use [Seed](#seed) for open-ended exploration. [Replay the example](principles/README.md) without an AI service.
+
+**Make a forecast today that someone can check tomorrow.** [Predict](skills/predict/SKILL.md) records the rule and assumptions, [Simulate](skills/simulate/SKILL.md) compares scenarios, and [Optimize](skills/optimize/SKILL.md) finds the cheapest supplied option meeting a binary goal within budget. Record outcomes when due and use misses to guide the next study.
+
+Currently limited to single-feature thresholds. Scenario changes do not establish causation. [Ledger and examples](docs/forecast.md) · [90 historical forecasts](research/forecast/README.md) found one extra hit with a rule hint, too little to establish a reliable gain.
 
 <a id="principles"></a>
 
@@ -63,6 +70,7 @@ The first table lists hypotheses. The second compares each rule with the trainin
 
 | Study | Condition → prediction | Hits / total | Baseline hits | Outcome |
 |---|---|---|---|---|
+| [Baseball · mlb-win](principles/studies/mlb-win.json) | `win_pct > 51.55` → Next season wins exceed losses | 60 / 90 | 48 | observed-gain |
 | [NYC air quality · nyc-air-1973](principles/studies/nyc-air-1973.json) | `temp_F > 82` → Ozone above 50 ppb | 48 / 55 | 38 | observed-gain |
 
 <!-- /world-formula:index -->

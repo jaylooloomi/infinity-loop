@@ -1,5 +1,6 @@
 """Mine one threshold on discovery data, score once, maintain World Formula indexes."""
 import argparse
+from datetime import date
 import hashlib
 import json
 import math
@@ -105,8 +106,22 @@ def score(rule, test):
 
 def study(data):
     train, test = validate(data)
+    timing = {}
+    if data.get('timing') == 'forward':
+        bounds = data['lead_days']
+        require(len(bounds) == 2 and all(type(v) is int for v in bounds)
+                and 0 < bounds[0] <= bounds[1], 'lead_days')
+        require(isinstance(data['horizon'], str) and data['horizon'].strip(), 'horizon')
+        last = {}
+        for part, rows in [('train', train), ('test', test)]:
+            dates = [(date.fromisoformat(r['as_of']), date.fromisoformat(r['target_date'])) for r in rows]
+            require(all(bounds[0] <= (b-a).days <= bounds[1] for a,b in dates), 'invalid time order')
+            last[part] = max(b for a,b in dates)
+        require(last['train'] <= min(date.fromisoformat(r['as_of']) for r in test), 'temporal overlap')
+        timing = dict(timing='forward', horizon=data['horizon'], lead_days=bounds,
+                      known_by=last['test'].isoformat())
     rule = discover(train)
-    return {k: data[k] for k in ('domain','target','scope','limits','method','sources')} | {
+    return timing | {k: data[k] for k in ('domain','target','scope','limits','method','sources')} | {
         'data_sha256': digest(data), 'rule': rule, 'holdout': score(rule, test)}
 
 

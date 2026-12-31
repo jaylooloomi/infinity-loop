@@ -2,7 +2,7 @@
 
 ### Discover the formulas behind everything.
 
-**探索世界，萃取規律，濃縮智慧。**
+**探索世界，萃取規律，濃縮智慧，推演未來。**
 
 > Millions of observations. Thousands of principles. One quest to understand how the world works.
 
@@ -18,7 +18,7 @@
 
 [多領域索引](#principles) · [研究方向](research/laws/README.md) · [開始使用 Seed](#seed) · [歷史研究](research/raw/README.md)
 
-## 開始發現規律
+## 從規律推演未來
 
 使用 Python 3.9 以上版本。在 Claude Code 安裝兩個技能，然後在這份專案內開新工作階段。
 
@@ -26,15 +26,22 @@
 git clone https://github.com/jaylooloomi/world-formula
 cd world-formula
 mkdir -p ~/.claude/skills
-cp -R skills/find-rules skills/seed ~/.claude/skills/
+cp -R skills/find-rules skills/seed skills/predict skills/simulate skills/optimize ~/.claude/skills/
 ```
 
 ```text
 /find-rules 城市空氣品質
 /find-rules 程式除錯 --from-seed
+/predict 下一季勝場會超過敗場嗎 --from-seed
+/simulate mlb-win 比較勝率 50%、51.55%、52%
+/optimize mlb-win 目標 1 預算 3
 ```
 
 [Find Rules](skills/find-rules/SKILL.md) 主動尋找可追溯案例，萃取規律，做留出測試，再更新本機[原理庫](principles/README.md)與中英文索引。`--from-seed` 讓既有探索紀錄提供研究線索，這些紀錄不計入測試樣本。想自由探索可使用 [Seed](#seed)。你也可以[離線重跑範例](principles/README.md)。
+
+**從過去找出規律，對未來提出可核對的預測。** [預測](skills/predict/SKILL.md) 保存當時的證據與假設，[情境模擬](skills/simulate/SKILL.md) 比較不同輸入，[反向求解](skills/optimize/SKILL.md) 在指定選項與預算內尋找符合目標的最低成本方案。結果到期後再登記實況，讓誤差成為下一輪研究的起點。
+
+目前支援單變數門檻和二元結果。模擬不代表因果。[預測帳本與範例](docs/forecast.md) · [90 筆歷史盲測](research/forecast/README.md) 中，規律輔助 AI 比原生 AI 多答對一題，仍需複驗。
 
 <a id="principles"></a>
 
@@ -65,6 +72,7 @@ cp -R skills/find-rules skills/seed ~/.claude/skills/
 
 | 研究 | 條件 → 預測 | 命中 / 總數 | 基準命中 | 觀察結果 |
 |---|---|---|---|---|
+| [Baseball · mlb-win](principles/studies/mlb-win.json) | `win_pct > 51.55` → Next season wins exceed losses | 60 / 90 | 48 | 本批有提升 |
 | [NYC air quality · nyc-air-1973](principles/studies/nyc-air-1973.json) | `temp_F > 82` → Ozone above 50 ppb | 48 / 55 | 38 | 本批有提升 |
 
 <!-- /world-formula:index -->

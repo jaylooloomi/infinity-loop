@@ -2,7 +2,7 @@
 
 ### Discover the formulas behind everything.
 
-**探索世界，萃取規律，濃縮智慧。**
+**探索世界，萃取規律，濃縮智慧，推演未來。**
 
 > Millions of observations. Thousands of principles. One quest to understand how the world works.
 
@@ -17,6 +17,8 @@ World Formula는 사람과 AI가 여러 분야의 경험에서 규칙을 찾고 
 [분야별 가설](README.md#principles) · [연구 계획](research/laws/README.md) · [이전 연구](research/raw/README.md)
 
 저장소에서 `/find-rules 도시 대기질`을 실행해 [규칙을 탐색하고 검증](skills/find-rules/SKILL.md)합니다. 기존 Seed 기록을 단서로 쓰려면 `--from-seed`를 추가합니다.
+
+[/predict · /simulate · /optimize](docs/forecast.md) · [MLB backtest](research/forecast/README.md)
 
 ## Seed로 탐구하기
 
@@ -51,7 +53,7 @@ World Formula는 사람과 AI가 여러 분야의 경험에서 규칙을 찾고 
 ```bash
 git clone https://github.com/jaylooloomi/world-formula
 mkdir -p ~/.claude/skills
-cp -r world-formula/skills/find-rules world-formula/skills/seed ~/.claude/skills/
+cp -r world-formula/skills/find-rules world-formula/skills/seed world-formula/skills/predict world-formula/skills/simulate world-formula/skills/optimize ~/.claude/skills/
 ```
 
 그다음 Claude Code에서 기록을 남길 프로젝트를 열고 입력하세요.

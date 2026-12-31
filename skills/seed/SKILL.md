@@ -206,3 +206,5 @@ Then reply to the user with a short summary: rounds run, statuses, the findings 
 ## Optional follow-up in World Formula
 
 If a round suggests a measurable regularity, include a falsifiable question and a public source lead in its normal findings. In the final summary suggest `/find-rules <domain> --from-seed` when the companion skill is installed. That separate invocation queries the local graph for leads and tests independent records. Never run a library write from a Seed round. All existing budget, archive and memory restrictions still apply.
+
+If the next question concerns a future event, put the measurable event, forecast horizon and possible failure conditions in a normal finding. Suggest a separate `/predict <event> --from-seed`, `/simulate` or `/optimize` call. Do not touch the ledger during Seed.
