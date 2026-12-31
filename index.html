@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Formula 世界公式 · 探索世界，萃取規律，推演未來</title>
+<meta name="description" content="從真實案例萃取可驗證的規律。探索多領域原理庫、親自推演，並用歷史資料核對預測。">
+<link rel="icon" href="site/mark.svg">
+<link rel="preload" as="image" href="site/mirror.webp">
+<link rel="stylesheet" href="site/main.css">
+<script defer src="site/main.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="#home"><img src="site/mark.svg" alt="">World Formula</a>
+<nav id="nav"><a href="#home" aria-current="location">首頁</a><a href="#library">原理庫</a><a href="#lab">推演實驗室</a><a href="#research">研究紀錄</a><a href="#start">快速開始</a></nav>
+<a class="git" href="https://github.com/jaylooloomi/world-formula" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.79.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.37.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub <span>↗</span></a>
+<button id="menu" aria-label="選單" aria-controls="nav" aria-expanded="false">☰</button>
+</header>
+<main>
+<section id="home">
+<div id="art" aria-hidden="true"><img src="site/mirror.webp" alt="" class="active" fetchpriority="high"><img src="site/library.webp" alt=""><img src="site/future.webp" alt=""></div>
+<div class="heroCopy">
+<div class="eyebrow"><i></i>世界公式<i></i></div>
+<h1>World<br>Formula</h1>
+<div class="lead" aria-live="polite"><h2 id="headline">探索世界，萃取規律，濃縮智慧，推演未來。</h2><p id="intro">與 AI 一起，從人類累積的知識與經驗中，<br>找出解釋世界的底層原理。</p></div>
+<div class="actions"><a class="primary" id="enter" href="#library"><span>探索原理庫</span><b>⟶</b></a><a class="secondary" href="#start"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 5 6 6-6 6m8 0h9"/></svg>快速開始</a></div>
+</div>
+<div class="slidebar"><span id="count">01</span><div id="steps"><button class="on" aria-label="世界公式"></button><button aria-label="原理庫"></button><button aria-label="推演未來"></button></div><span>03</span></div>
+<a class="scroll" href="#library" aria-label="向下探索">SCROLL<i></i></a>
+<div class="arrows"><button id="prev" aria-label="上一幕">‹</button><button id="next" aria-label="下一幕">›</button></div>
+</section>
+<section id="library" class="section">
+<small>01　/　Principles Library</small><h2>原理庫</h2>
+<p>選一個領域，看看經驗如何濃縮成一句口訣。這些方法都還是候選假設，展開即可查看驗證指標。</p>
+<div id="catalog"></div>
+</section>
+<section id="lab" class="section">
+<small>02　/　Simulation</small><h2>推演實驗室</h2>
+<p>試著改變一個條件，觀察模型何時改變判斷。</p>
+<div class="tabs"><button data-case="mlb-win" class="on">職棒勝率</button><button data-case="nyc-air-1973">城市空氣品質</button></div>
+<div id="model">
+<label for="value" id="feature"></label><output id="number" for="value"></output>
+<input type="range" id="value">
+<div class="bounds"><span id="lo"></span><span id="hi"></span></div>
+<div id="verdict" aria-live="polite"></div><p id="note"></p>
+<a id="source" class="link">查閱研究資料 ↗</a>
+</div>
+</section>
+<section id="research" class="section">
+<small>03　/　Field Notes</small><h2>研究紀錄</h2>
+<h3>多給 AI 一條規律，預測會更準嗎？</h3>
+<p>我們遮蔽隊名和年份，用 2019、2022、2025 三個球季的 90 筆資料，測試能否根據上季表現推測下一季勝場是否多於敗場。</p>
+<div id="scores"></div>
+<p>規律輔助組多答對一題。兩組只有三次判斷不同，仍不足以證明規律能穩定改善預測。</p>
+<a href="https://github.com/jaylooloomi/world-formula/tree/main/research/forecast" class="link">完整實驗與逐題紀錄 ↗</a>
+</section>
+<section id="start" class="section">
+<small>04　/　Get Started</small><h2>開始你的探索</h2>
+<p>在終端機執行下方指令，然後在專案目錄開啟新的 Claude Code 工作階段。需要 Git 和 Python 3.9 以上版本。</p>
+<div class="terminal"><button id="copy">複製指令</button><pre id="commands">git clone https://github.com/jaylooloomi/world-formula
+cd world-formula
+mkdir -p ~/.claude/skills
+cp -R skills/seed skills/find-rules skills/predict skills/simulate skills/optimize ~/.claude/skills/</pre></div>
+<p>選擇技能查看範例，或開啟 <a class="link" href="https://github.com/jaylooloomi/world-formula/blob/main/README.zh-TW.md">繁體中文指南 ↗</a></p>
+<div id="skills"></div>
+</section>
+</main>
+<footer><a class="brand" href="#home"><img src="site/mark.svg" alt="">World Formula</a><a href="#home">回到頂端 ↑</a></footer>
+</body></html>
