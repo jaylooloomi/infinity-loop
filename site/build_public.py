@@ -44,3 +44,34 @@ for asset in ('site/main.css', 'site/main.js'):
     version = hashlib.sha256((out/asset).read_bytes()).hexdigest()[:12]
     html = html.replace(f'"{asset}"', f'"{asset}?v={version}"')
 (out/'index.html').write_text(html, encoding='utf8')
+
+# Keep the default page intact. Build the WebGL edition from the same markup.
+cosmos = out/'site/cosmos'
+cosmos.mkdir()
+for name in ('three.module.min.js','LICENSE','space.js','ui.js','layout.css'):
+    shutil.copyfile(root/'site/cosmos'/name, cosmos/name)
+for item, source in zip(display[catalog], read(catalog)):
+    item['en'] = source['en'][:3]
+(cosmos/'data.js').write_text('export const data = '+json.dumps(dict(
+    candidates=display[catalog], baseball=display['principles/studies/mlb-win.json'],
+    air=display['principles/studies/nyc-air-1973.json'], summary=summary))+';', encoding='utf8')
+version = hashlib.sha256(b''.join(p.read_bytes() for p in sorted(cosmos.iterdir()))).hexdigest()[:12]
+for module in ('ui.js','space.js'):
+    text = (cosmos/module).read_text(encoding='utf8')
+    for dep in ('data.js','space.js','three.module.min.js'):
+        text = text.replace('./'+dep, './'+dep+'?v='+version)
+    (cosmos/module).write_text(text, encoding='utf8')
+html = html.replace('<link rel="preload" as="image" href="site/mirror.webp">','')
+html = html[:html.index('<script defer')] + f"""
+<link rel="stylesheet" href="site/cosmos/layout.css?v={version}">
+<script type="module" src="site/cosmos/ui.js?v={version}"></script>
+""" + html[html.index('</head>'):]
+html = html.replace('<a class="git"', '''<select id="language" aria-label="Language">
+<option value="zh-Hant">繁中</option><option value="en">EN</option>
+<option value="ja">日本語</option><option value="ko">한국어</option>
+</select><a class="git"''')
+html = html[:html.index('<div id="art"')] + '''
+<div id="art" aria-hidden="true"><canvas id="sky"></canvas></div>
+<div class="edition"><button id="motion" aria-label="Pause">Ⅱ</button><a href="./" id="classic">原版</a></div>
+''' + html[html.index('<div class="heroCopy"'):]
+(out/'three.html').write_text(html,encoding='utf8')
