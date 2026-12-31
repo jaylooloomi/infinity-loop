@@ -1,5 +1,6 @@
 """Publish the landing page only, without copying study cards or case records."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -9,7 +10,6 @@ root = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1])
 out.mkdir(exist_ok=False)
 (out/'site').mkdir()
-shutil.copyfile(root/'index.html', out/'index.html')
 for name in ('main.css', 'mark.svg', 'Cinzel.ttf', 'OFL.txt', 'mirror.webp', 'library.webp', 'future.webp'):
     shutil.copyfile(root/'site'/name, out/'site'/name)
 
@@ -37,3 +37,10 @@ render = render.replace('rows.filter(r=>r[3+i]===r[8]).length','summary.hits[i]'
 js = js[:start] + 'const summary = ' + json.dumps(summary) + ';\n' + render + js[end:]
 js = 'const display = ' + json.dumps(display) + ';\n' + js.replace('await fetch(path)', 'new Response(JSON.stringify(display[path]))')
 (out/'site/main.js').write_text(js,encoding='utf8')
+
+# Version the final assets, including data embedded in JS during this build.
+html = (root/'index.html').read_text(encoding='utf8')
+for asset in ('site/main.css', 'site/main.js'):
+    version = hashlib.sha256((out/asset).read_bytes()).hexdigest()[:12]
+    html = html.replace(f'"{asset}"', f'"{asset}?v={version}"')
+(out/'index.html').write_text(html, encoding='utf8')
