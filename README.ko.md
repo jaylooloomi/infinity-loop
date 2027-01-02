@@ -8,9 +8,17 @@
 
 수많은 관찰과 원리로 세상이 움직이는 방식을 이해합니다.
 
-![World Formula ｜성운 속에서 마주 보는 사람과 AI](assets/world-formula.png)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="license MIT"></a>
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/Claude_Code-skills-D97757" alt="Claude Code skills">
+  <a href="tests"><img src="https://img.shields.io/badge/tests-15%20passing-brightgreen" alt="tests 15 passing"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/lang-English-green" alt="English"></a>
+  <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/lang-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-green" alt="繁體中文"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/lang-%E6%97%A5%E6%9C%AC%E8%AA%9E-green" alt="日本語"></a>
+</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></p>
+<p align="center"><img src="assets/hero.webp" alt="World Formula ｜성운 속에서 마주 보는 사람과 AI" width="100%"></p>
 
 [빠른 시작](#quick-start) · [웹에서 체험하기](https://jaylooloomi.github.io/world-formula/?lang=ko)
 
@@ -208,4 +216,8 @@ flowchart LR
 | [`docs/graph.ko.md`](docs/graph.ko.md) | 지식 그래프 작동 방식 |
 | [`research/raw/`](research/raw/README.md) | 이전 연구 결과와 대화 기록 원문 (개인정보 가림) |
 
-라이선스는 아직 정하지 않았습니다.
+## 라이선스
+
+MIT입니다. 작성자 표시와 원본 링크만 남기면 자유롭게 사용, 수정, 상업적 이용을 할 수 있습니다. 전문은 [LICENSE](LICENSE)를 참고하세요.
+
+MIT는 이 프로젝트 자체의 코드와 글에만 적용됩니다. 서드파티 파일은 원래 라이선스를 유지합니다. `site/`의 Cinzel 글꼴은 [SIL Open Font License](site/OFL.txt), `site/cosmos/`에 포함된 three.js는 해당 [MIT 라이선스](site/cosmos/LICENSE)를 따릅니다.

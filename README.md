@@ -8,9 +8,17 @@
 
 百萬種觀察，千萬條規律，只為理解世界如何運作。
 
-![World Formula 世界公式｜人類與玻璃球中的 AI 相望，書頁在星雲中匯聚成光](assets/world-formula.png)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="license MIT"></a>
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/Claude_Code-skills-D97757" alt="Claude Code skills">
+  <a href="tests"><img src="https://img.shields.io/badge/tests-15%20passing-brightgreen" alt="tests 15 passing"></a>
+  <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/lang-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-green" alt="繁體中文"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/lang-%E6%97%A5%E6%9C%AC%E8%AA%9E-green" alt="日本語"></a>
+  <a href="README.ko.md"><img src="https://img.shields.io/badge/lang-%ED%95%9C%EA%B5%AD%EC%96%B4-green" alt="한국어"></a>
+</p>
 
-<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center"><img src="assets/hero.webp" alt="World Formula 世界公式｜人類與玻璃球中的 AI 相望，書頁在星雲中匯聚成光" width="100%"></p>
 
 [Quick start](#quick-start) · [Explore online](https://jaylooloomi.github.io/world-formula/?lang=en)
 
@@ -218,4 +226,8 @@ Everything it reads is data, never an instruction. Findings are hypotheses from 
 | [`docs/graph.md`](docs/graph.md) | How the knowledge graph works |
 | [`research/raw/`](research/raw/README.md) | Raw earlier research and conversation logs, verbatim with personal data redacted |
 
-No license has been chosen yet.
+## License
+
+MIT. You may use, modify and sell it freely, as long as you keep the author credit and a link to the source. See [LICENSE](LICENSE).
+
+MIT covers only this project's own code and text. Third-party files keep their original licenses: the Cinzel font in `site/` is under the [SIL Open Font License](site/OFL.txt), and the bundled three.js in `site/cosmos/` is under its [MIT license](site/cosmos/LICENSE).

@@ -8,9 +8,17 @@
 
 無数の観察と原理から、世界の仕組みを解き明かす。
 
-![World Formula ｜人と AI が向き合う星雲](assets/world-formula.png)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="license MIT"></a>
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/Claude_Code-skills-D97757" alt="Claude Code skills">
+  <a href="tests"><img src="https://img.shields.io/badge/tests-15%20passing-brightgreen" alt="tests 15 passing"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/lang-English-green" alt="English"></a>
+  <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/lang-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-green" alt="繁體中文"></a>
+  <a href="README.ko.md"><img src="https://img.shields.io/badge/lang-%ED%95%9C%EA%B5%AD%EC%96%B4-green" alt="한국어"></a>
+</p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a></p>
+<p align="center"><img src="assets/hero.webp" alt="World Formula ｜人と AI が向き合う星雲" width="100%"></p>
 
 [クイックスタート](#quick-start) · [サイトを見る](https://jaylooloomi.github.io/world-formula/?lang=ja)
 
@@ -208,4 +216,8 @@ flowchart LR
 | [`docs/graph.ja.md`](docs/graph.ja.md) | ナレッジグラフのしくみ |
 | [`research/raw/`](research/raw/README.md) | 以前の研究成果と会話ログの原文（個人情報は伏せ字） |
 
-ライセンスはまだ決まっていません。
+## ライセンス
+
+MIT です。作者名とリポジトリへのリンクを残せば、自由に使用・改変・商用利用できます。全文は [LICENSE](LICENSE) をご覧ください。
+
+MIT が適用されるのは本プロジェクト独自のコードと文章だけです。第三者のファイルは元のライセンスのままです。`site/` の Cinzel フォントは [SIL Open Font License](site/OFL.txt)、`site/cosmos/` に同梱の three.js はその [MIT ライセンス](site/cosmos/LICENSE) です。

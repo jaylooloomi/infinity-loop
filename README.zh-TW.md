@@ -8,9 +8,17 @@
 
 百萬種觀察，千萬條規律，只為理解世界如何運作。
 
-![World Formula 世界公式｜人類與玻璃球中的 AI 相望，書頁在星雲中匯聚成光](assets/world-formula.png)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="license MIT"></a>
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/Claude_Code-skills-D97757" alt="Claude Code skills">
+  <a href="tests"><img src="https://img.shields.io/badge/tests-15%20passing-brightgreen" alt="tests 15 passing"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/lang-English-green" alt="English"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/lang-%E6%97%A5%E6%9C%AC%E8%AA%9E-green" alt="日本語"></a>
+  <a href="README.ko.md"><img src="https://img.shields.io/badge/lang-%ED%95%9C%EA%B5%AD%EC%96%B4-green" alt="한국어"></a>
+</p>
 
-<p align="center"><a href="README.md">English</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center"><img src="assets/hero.webp" alt="World Formula 世界公式｜人類與玻璃球中的 AI 相望，書頁在星雲中匯聚成光" width="100%"></p>
 
 [快速開始](#quick-start) · [線上體驗](https://jaylooloomi.github.io/world-formula/?lang=zh-Hant)
 
@@ -220,4 +228,8 @@ flowchart LR
 | [`docs/graph.zh-TW.md`](docs/graph.zh-TW.md) | 知識圖譜怎麼運作 |
 | [`research/raw/`](research/raw/README.md) | 先前的研究成果和對話紀錄原文，個資已遮蔽 |
 
-授權方式尚未決定。
+## 授權
+
+MIT，可自由使用、修改、商用，只要附上作者與來源連結即可。全文見 [LICENSE](LICENSE)。
+
+MIT 只適用本專案自有的程式碼與文字，第三方檔案照原授權保留：`site/` 的 Cinzel 字型採 [SIL Open Font License](site/OFL.txt)，`site/cosmos/` 內附的 three.js 採其 [MIT 授權](site/cosmos/LICENSE)。
